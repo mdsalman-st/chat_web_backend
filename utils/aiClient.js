@@ -17,9 +17,9 @@ const NVIDIA_MODEL = process.env.NVIDIA_MODEL || 'meta/muse-glimmer-30b';
 const providerCooldowns = new Map();
 const providerFamilyCooldowns = new Map();
 const providerTokenAverages = new Map();
-let nextProviderIndex = 0;
+let nextGeminiIndex = 0;
 const MAX_INLINE_COOLDOWN_WAIT_MS = 10_000;
-const TIMEOUT_MS = 60000; // 60s for question generation
+const TIMEOUT_MS = 180000; // 3 minutes for question generation
 
 function providerFamily(providerName) {
   // Each key is treated independently so one key's limit never locks out sibling keys
@@ -232,6 +232,7 @@ async function callGemini(apiKey, keyIdentifier, prompt, systemInstruction, time
     generationConfig: {
       responseMimeType: 'application/json',
       temperature: 0.3,
+      maxOutputTokens: 8192,
     },
   };
 
@@ -418,7 +419,8 @@ export async function executeAiJsonWithFailover({
   taskType = 'heavy',
   timeoutMs = TIMEOUT_MS,
 }) {
-  const providers = [];
+  const geminiProviders = [];
+  const fallbackProviders = [];
   const groq = process.env.GROQ_KEY;
   const gemini1 = process.env.GEMINI_KEY_1;
   const gemini2 = process.env.GEMINI_KEY_2;
@@ -427,25 +429,50 @@ export async function executeAiJsonWithFailover({
   const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID;
   const nvidiaKey = process.env.NVIDIA_NIM_API_KEY;
 
-  // 1. Groq (Fastest & Reliable)
+  function buildSafeFallbackPrompt(rawPrompt) {
+    let safePrompt = rawPrompt;
+    if (safePrompt.length > 12000) {
+      safePrompt = safePrompt.slice(0, 12000) + '\n\n[Note: Text truncated due to API limits.]';
+    }
+    const fallbackCount = safePrompt.includes('short-answer') ? 3 : safePrompt.includes('long-answer') ? 1 : 5;
+    safePrompt += '\n\nCRITICAL OVERRIDE: Due to API rate limits, generate UP TO ' + fallbackCount + ' questions only.';
+    return safePrompt;
+  }
+
+  // 1. Primary: Gemini Multi-Keys in strict circular order (1 -> 2 -> 3 -> 1)
+  if (gemini1) geminiProviders.push({ name: 'gemini_1', fn: () => callGemini(gemini1, 'gemini_1', prompt, systemInstruction, timeoutMs) });
+  if (gemini2) geminiProviders.push({ name: 'gemini_2', fn: () => callGemini(gemini2, 'gemini_2', prompt, systemInstruction, timeoutMs) });
+  if (gemini3) geminiProviders.push({ name: 'gemini_3', fn: () => callGemini(gemini3, 'gemini_3', prompt, systemInstruction, timeoutMs) });
+
+  const geminiStart = geminiProviders.length ? nextGeminiIndex % geminiProviders.length : 0;
+  const rotatedGemini = geminiProviders.map(
+    (_, idx) => geminiProviders[(geminiStart + idx) % geminiProviders.length],
+  );
+
+  // 2. Fallback: Groq & Cloudflare (only used when all Gemini keys fail or cool down)
   if (groq) {
-    providers.push({ name: 'groq', fn: () => callGroq(groq, prompt, systemInstruction, timeoutMs) });
+    fallbackProviders.push({
+      name: 'groq',
+      fn: () => callGroq(groq, buildSafeFallbackPrompt(prompt), systemInstruction, timeoutMs),
+    });
   }
 
-  // 2. Gemini Multi-Keys (Smart & High Context)
-  if (gemini1) providers.push({ name: 'gemini_1', fn: () => callGemini(gemini1, 'gemini_1', prompt, systemInstruction, timeoutMs) });
-  if (gemini2) providers.push({ name: 'gemini_2', fn: () => callGemini(gemini2, 'gemini_2', prompt, systemInstruction, timeoutMs) });
-  if (gemini3) providers.push({ name: 'gemini_3', fn: () => callGemini(gemini3, 'gemini_3', prompt, systemInstruction, timeoutMs) });
-
-  // 3. Cloudflare Workers AI (Free Emergency Backup)
   if (cfKey && cfAccount) {
-    providers.push({ name: 'cloudflare', fn: () => callCloudflare(cfKey, cfAccount, prompt, systemInstruction, timeoutMs) });
+    fallbackProviders.push({
+      name: 'cloudflare',
+      fn: () => callCloudflare(cfKey, cfAccount, buildSafeFallbackPrompt(prompt), systemInstruction, timeoutMs),
+    });
   }
 
-  // 4. NVIDIA NIM (Disabled by default to avoid slow timeout locks; enable via ENABLE_NVIDIA=true)
+  // 3. NVIDIA NIM (Disabled by default to avoid slow timeout locks; enable via ENABLE_NVIDIA=true)
   if (nvidiaKey && process.env.ENABLE_NVIDIA === 'true') {
-    providers.push({ name: 'nvidia', fn: () => callNvidia(nvidiaKey, prompt, systemInstruction, Math.min(timeoutMs, 10000)) });
+    fallbackProviders.push({
+      name: 'nvidia',
+      fn: () => callNvidia(nvidiaKey, prompt, systemInstruction, Math.min(timeoutMs, 10000)),
+    });
   }
+
+  const providers = [...rotatedGemini, ...fallbackProviders];
 
   const errors = [];
   if (!providers.length) {
@@ -478,13 +505,8 @@ export async function executeAiJsonWithFailover({
     throw error;
   }
 
-  // Fair Round-Robin Rotation
-  const rotationStart = nextProviderIndex % providers.length;
-  const orderedProviders = [...availableProviders].sort((a, b) => {
-    const aIndex = (providers.indexOf(a) - rotationStart + providers.length) % providers.length;
-    const bIndex = (providers.indexOf(b) - rotationStart + providers.length) % providers.length;
-    return aIndex - bIndex;
-  });
+  // Preserve priority order: circular Gemini keys first, then Groq/Cloudflare fallbacks
+  const orderedProviders = availableProviders;
 
   for (let i = 0; i < orderedProviders.length; i++) {
     const provider = orderedProviders[i];
@@ -501,7 +523,9 @@ export async function executeAiJsonWithFailover({
     try {
       console.log(`🤖 Invoking AI provider: ${provider.name} for task: ${taskType}`);
       const result = await provider.fn();
-      nextProviderIndex = (providers.indexOf(provider) + 1) % providers.length;
+      if (geminiProviders.length) {
+        nextGeminiIndex = (geminiStart + 1) % geminiProviders.length;
+      }
       return { result, providerName: provider.name };
     } catch (err) {
       console.warn(`⚠️ Provider ${provider.name} failed: ${err.message}.`);
@@ -513,7 +537,9 @@ export async function executeAiJsonWithFailover({
     }
   }
 
-  nextProviderIndex = (rotationStart + 1) % providers.length;
+  if (geminiProviders.length) {
+    nextGeminiIndex = (geminiStart + 1) % geminiProviders.length;
+  }
   const retryDelays = errors.map((e) => e.retryAfterMs).filter((d) => d > 0);
   const retryAfterMs = retryDelays.length ? Math.min(...retryDelays) : 0;
   const friendlyError = new Error('The AI question engine is experiencing high demand right now. Please try again shortly.');

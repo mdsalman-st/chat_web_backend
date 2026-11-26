@@ -5,24 +5,35 @@ import TestAttempt from '../models/TestAttempt.js';
 import { executeAiJsonWithFailover } from '../utils/aiClient.js';
 import { getChapterForMedium, getResolvedBoardConfig } from '../utils/boardEngine.js';
 import { chapterTitleForMedium, normalizeMedium } from '../utils/medium.js';
+import { extractTextFromPdf } from './pdfTextExtractor.js';
 
 const LEASE_MS = 2 * 60 * 1000;
 const HEARTBEAT_MS = 30 * 1000;
-const INITIAL_MCQ_BATCH_SIZE = 5;
-const FOLLOW_UP_MCQ_BATCH_SIZE = 5;
-const SUBJECTIVE_BATCH_SIZE = 2;
+const MAX_SOURCE_TEXT_CHARS = 500_000;
+const INITIAL_MCQ_BATCH_SIZE = 10;
+const FOLLOW_UP_MCQ_BATCH_SIZE = 20;
+const SHORT_BATCH_SIZE = 8;
+const LONG_BATCH_SIZE = 4;
 const MAX_EMPTY_BATCHES = 6; // ⭐ BUG FIX 1: 3 se badhakar 6 kiya taaki AI ko zyada chances mile
 const AUTOMATIC_RETRY_BASE_DELAY_MS = 30 * 1000;
 const AUTOMATIC_RETRY_MAX_DELAY_MS = 5 * 60 * 1000;
 const MAX_AUTOMATIC_RETRIES = 5;
-const MAX_SOURCE_TEXT_CHARS = 18_000;
 
 let workerScheduled = false;
 let workerRunning = false;
 let recoveryTimer = null;
 
+function extractRawSourceText(sourceText) {
+  if (!sourceText) return '';
+  if (typeof sourceText === 'string') return sourceText;
+  if (typeof sourceText === 'object' && typeof sourceText.text === 'string') {
+    return sourceText.text;
+  }
+  return '';
+}
+
 function buildSourceTextExcerpt(sourceText) {
-  const normalized = String(sourceText || '').replace(/\s+/g, ' ').trim();
+  const normalized = extractRawSourceText(sourceText).replace(/\s+/g, ' ').trim();
   if (!normalized) return '';
   if (normalized.length <= MAX_SOURCE_TEXT_CHARS) return normalized;
 
@@ -54,8 +65,8 @@ export function getNextGenerationBatch(counts, targets) {
   for (const stage of ['mcq', 'short', 'long']) {
     if (counts[stage] >= targets[stage]) continue;
     const batchLimit = stage === 'mcq'
-      ? counts.mcq === 0 ? INITIAL_MCQ_BATCH_SIZE : FOLLOW_UP_MCQ_BATCH_SIZE
-      : SUBJECTIVE_BATCH_SIZE;
+      ? (counts.mcq === 0 ? INITIAL_MCQ_BATCH_SIZE : FOLLOW_UP_MCQ_BATCH_SIZE)
+      : (stage === 'short' ? SHORT_BATCH_SIZE : LONG_BATCH_SIZE);
     return {
       stage,
       batchSize: Math.min(batchLimit, targets[stage] - counts[stage]),
@@ -322,7 +333,7 @@ async function runWorker() {
         continue;
       } finally {
         clearInterval(heartbeat);
-        await new Promise(resolve => setTimeout(resolve, 6000));
+        await new Promise(resolve => setTimeout(resolve, 10000));
       }
     }
   } finally {
@@ -351,19 +362,43 @@ export function startQuestionGenerationWorker() {
 async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, boardName, scope }) {
   const isMcq = stage === 'mcq';
   const typeLabel = isMcq ? 'multiple-choice questions' : `${stage}-answer subjective questions`;
+
+  // Token-optimised duplicate avoidance: fetch subtopics + short stems instead of full question texts
   const previousQuestions = await Question.find({
     ...scope,
     type: stage,
     isActive: true,
     status: 'verified',
   })
-    .select('questionText')
+    .select('questionText subtopic')
     .sort({ createdAt: -1 })
-    .limit(20)
+    .limit(50)
     .lean();
+
   const previousQuestionTexts = previousQuestions
     .map((question) => String(question.questionText || '').trim())
     .filter(Boolean);
+
+  // Collect unique covered subtopics for the prompt (very few tokens)
+  const coveredSubtopics = [...new Set(
+    previousQuestions
+      .map((q) => String(q.subtopic || '').trim())
+      .filter(Boolean),
+  )];
+
+  // Build short stems: first 80 chars of each question (saves 70-80% tokens vs full text)
+  const shortStems = previousQuestionTexts
+    .slice(0, 20)
+    .map((text) => text.slice(0, 80) + (text.length > 80 ? '…' : ''));
+
+  // Build the dedup section for the prompt
+  let dedupSection = '';
+  if (coveredSubtopics.length) {
+    dedupSection += `Already covered subtopics (create questions on OTHER subtopics first):\n${coveredSubtopics.join(', ')}\n\n`;
+  }
+  if (shortStems.length) {
+    dedupSection += `Do not repeat or paraphrase these already generated questions:\n${shortStems.map((s) => `- ${s}`).join('\n')}`;
+  }
 
   // ⭐ BUG FIX 2: Sirf single language ka schema
   const schema = isMcq
@@ -375,10 +410,8 @@ async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, 
     throw new Error(`No extracted NCERT source text is available for ${chapterTitle}.`);
   }
 
-  // ⭐ BUG FIX 3: Strict Language Instruction
-  const langInstruction = job.medium === 'Hindi'
-    ? 'सभी प्रश्न और विकल्प केवल हिंदी में लिखें। कोई अंग्रेज़ी अनुवाद न दें।'
-    : 'Write all questions and options ONLY in English. Do not provide any Hindi translation.';
+  // Dynamic Language Instruction based on student's selected medium
+  const langInstruction = `Write all questions, options, explanations, and answers strictly in ${job.medium} language only. Do not include translations in any other language.`;
 
   const prompt = `Generate EXACTLY ${batchSize} new ${typeLabel} for the selected board and chapter.
 Board: ${boardName}
@@ -391,14 +424,15 @@ NCERT chapter source:
 ---
 ${chapterSource}
 ---
-${previousQuestionTexts.length ? `Do not repeat or paraphrase these already generated questions:\n${previousQuestionTexts.map((question) => `- ${question.slice(0, 250)}`).join('\n')}` : ''}
-Return strict JSON: { "questions": [ ${schema} ] }`;
+${dedupSection}
+Schema: { "questions": [ ${schema} ] }
+Return strict JSON format only. Do not add any markdown, backticks, or extra text.`;
 
   const aiResponse = await executeAiJsonWithFailover({
     prompt,
     systemInstruction: `Create clear, syllabus-bound examination questions for ${boardName}.`,
     taskType: 'heavy',
-    timeoutMs: 90_000,
+    timeoutMs: 180_000,
   });
 
   const candidates = aiResponse.result?.questions;
@@ -526,12 +560,24 @@ async function runGenerationAndVerification(job) {
 
   const nextBatch = getNextGenerationBatch(counts, targets);
   if (nextBatch) {
+    let effectiveSourceText = extractRawSourceText(chapter?.sourceText);
+    if (!effectiveSourceText.trim() && chapter?.cloudinaryUrl) {
+      console.log(`[QuestionGeneration] Extracting source text from Cloudinary PDF for ${chapterTitle}...`);
+      effectiveSourceText = await extractTextFromPdf(chapter.cloudinaryUrl);
+      if (effectiveSourceText.trim()) {
+        await Chapter.updateOne(
+          { _id: chapter._id },
+          { $set: { sourceText: effectiveSourceText } },
+        ).catch((err) => console.warn('[QuestionGeneration] Failed to cache extracted sourceText:', err.message));
+      }
+    }
+
     const inserted = await generateBatch({
       job,
       stage: nextBatch.stage,
       batchSize: nextBatch.batchSize,
       chapterTitle,
-      sourceText: chapter?.sourceText, // ⭐ SEEDHA DB SE SOURCE TEXT USE KAR RAHA HAI
+      sourceText: effectiveSourceText,
       boardName: boardConfig.name,
       scope,
     });

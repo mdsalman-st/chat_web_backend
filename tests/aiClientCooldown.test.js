@@ -11,7 +11,8 @@ const originalFetch = globalThis.fetch;
 const originalUsageUpdate = AiKeyUsage.findOneAndUpdate;
 const originalUsageFind = AiKeyUsage.find;
 const originalKeys = Object.fromEntries(
-  ['GROQ_KEY', 'GEMINI_KEY_1', 'GEMINI_KEY_2', 'GEMINI_KEY_3'].map((key) => [key, process.env[key]]),
+  ['GROQ_KEY', 'GEMINI_KEY_1', 'GEMINI_KEY_2', 'GEMINI_KEY_3', 'CLOUDFLARE_API_KEY', 'CLOUDFLARE_ACCOUNT_ID', 'NVIDIA_NIM_API_KEY', 'ENABLE_NVIDIA']
+    .map((key) => [key, process.env[key]]),
 );
 
 afterEach(() => {
@@ -72,6 +73,11 @@ test('rate-limited providers are skipped on subsequent generation requests', asy
   process.env.GEMINI_KEY_1 = 'test-gemini-1';
   process.env.GEMINI_KEY_2 = 'test-gemini-2';
   process.env.GEMINI_KEY_3 = 'test-gemini-3';
+  delete process.env.CLOUDFLARE_API_KEY;
+  delete process.env.CLOUDFLARE_ACCOUNT_ID;
+  delete process.env.NVIDIA_NIM_API_KEY;
+  delete process.env.ENABLE_NVIDIA;
+
   const persistedCooldowns = new Map();
   AiKeyUsage.findOneAndUpdate = async (query, update) => {
     if (update.$set.cooldownUntil) {
@@ -101,15 +107,19 @@ test('rate-limited providers are skipped on subsequent generation requests', asy
     executeAiJsonWithFailover({ prompt: 'generate one question' }),
     (error) => error.retryAfterMs >= 59_000,
   );
-  assert.equal(requests.length, 2);
-  assert.match(requests[0], /groq\.com/);
-  assert.match(requests[1], /key=test-gemini-1/);
-  assert.ok(persistedCooldowns.has('groq'));
+  assert.equal(requests.length, 4);
+  assert.match(requests[0], /key=test-gemini-1/);
+  assert.match(requests[1], /key=test-gemini-2/);
+  assert.match(requests[2], /key=test-gemini-3/);
+  assert.match(requests[3], /groq\.com/);
   assert.ok(persistedCooldowns.has('gemini_1'));
+  assert.ok(persistedCooldowns.has('gemini_2'));
+  assert.ok(persistedCooldowns.has('gemini_3'));
+  assert.ok(persistedCooldowns.has('groq'));
 
   await assert.rejects(
     executeAiJsonWithFailover({ prompt: 'generate another question' }),
     (error) => error.retryAfterMs > 0,
   );
-  assert.equal(requests.length, 2);
+  assert.equal(requests.length, 4);
 });

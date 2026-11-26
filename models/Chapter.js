@@ -78,6 +78,16 @@ const chapterSchema = new mongoose.Schema(
       type: String,
       default: '', // Chapter syllabus or NCERT textbook excerpt for strict AI generation
     },
+    cloudinaryUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    cloudinaryPublicId: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     questionCount: {
       type: Number,
       default: 0,

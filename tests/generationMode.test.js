@@ -60,11 +60,11 @@ test('generation retries indefinitely with exponential backoff capped at five mi
 test('generation schedules one bounded batch at a time, prioritizing exam MCQs', () => {
   assert.deepEqual(
     getNextGenerationBatch({ mcq: 0, short: 0, long: 0 }, { mcq: 100, short: 30, long: 8 }),
-    { stage: 'mcq', batchSize: 3 },
+    { stage: 'mcq', batchSize: 10 },
   );
   assert.deepEqual(
-    getNextGenerationBatch({ mcq: 3, short: 0, long: 0 }, { mcq: 100, short: 30, long: 8 }),
-    { stage: 'mcq', batchSize: 8 },
+    getNextGenerationBatch({ mcq: 10, short: 0, long: 0 }, { mcq: 100, short: 30, long: 8 }),
+    { stage: 'mcq', batchSize: 20 },
   );
   assert.deepEqual(
     getNextGenerationBatch({ mcq: 99, short: 0, long: 0 }, { mcq: 100, short: 30, long: 8 }),
@@ -72,7 +72,11 @@ test('generation schedules one bounded batch at a time, prioritizing exam MCQs',
   );
   assert.deepEqual(
     getNextGenerationBatch({ mcq: 100, short: 0, long: 0 }, { mcq: 100, short: 30, long: 8 }),
-    { stage: 'short', batchSize: 2 },
+    { stage: 'short', batchSize: 8 },
+  );
+  assert.deepEqual(
+    getNextGenerationBatch({ mcq: 100, short: 30, long: 0 }, { mcq: 100, short: 30, long: 8 }),
+    { stage: 'long', batchSize: 4 },
   );
   assert.equal(
     getNextGenerationBatch({ mcq: 100, short: 30, long: 8 }, { mcq: 100, short: 30, long: 8 }),
