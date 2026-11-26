@@ -27,7 +27,7 @@ router.post('/', async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Thank you for your valuable feedback! We are constantly improving Nexus.',
+      message: 'Thank you for your valuable feedback! We are constantly improving MAJID.',
       feedbackId: feedback._id
     });
   } catch (error) {

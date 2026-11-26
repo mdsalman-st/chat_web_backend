@@ -107,7 +107,7 @@ if (process.env.NODE_ENV !== 'production') {
 /* ---------- Root ---------- */
 app.get('/', (req, res) => {
   res.json({
-    name: 'Nexus Backend',
+    name: 'MAJID Backend',
     status: 'running',
     version: '1.0.0',
     endpoints: { /* ... */ },
@@ -154,7 +154,7 @@ app.use((err, req, res, next) => {
 
 /* ---------- Boot ---------- */
 async function start() {
-  console.log('\n🚀 Starting Nexus Backend...\n');
+  console.log('\n🚀 Starting MAJID Backend...\n');
   await connectDB();
   startQuestionGenerationWorker();
   startSubjectiveEvaluationWorker();

@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 /**
  * BoardConfig Schema
- * Dynamic board configuration for Nexus Student Test Module.
+ * Dynamic board configuration for MAJID Student Test Module.
  * No board names, classes, subjects, exam phases or patterns are hardcoded.
  */
 const examPhaseSchema = new mongoose.Schema(

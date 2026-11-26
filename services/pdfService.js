@@ -54,8 +54,8 @@ export function buildTestReportPdf(attempt, questions = [], student = {}, wrongO
         size: 'A4',
         margins: { top: 40, bottom: 40, left: 45, right: 45 },
         info: {
-          Title: `Nexus Test Report - ${attempt.subjectName || attempt.subjectCode}`,
-          Author: 'Nexus Adaptive Learning System',
+          Title: `MAJID Test Report - ${attempt.subjectName || attempt.subjectCode}`,
+          Author: 'MAJID Adaptive Learning System',
           Subject: 'Academic Diagnostic Test Report',
         },
       });
@@ -78,7 +78,7 @@ export function buildTestReportPdf(attempt, questions = [], student = {}, wrongO
 
       // ── Header Bar ──
       doc.rect(45, 40, 505, 54).fill('#0f172a');
-      doc.fillColor('#06b6d4').font(fontBold).fontSize(16).text('NEXUS ACADEMIC TEST REPORT', 60, 52);
+      doc.fillColor('#06b6d4').font(fontBold).fontSize(16).text('MAJID ACADEMIC TEST REPORT', 60, 52);
       doc.fillColor('#94a3b8').font(fontRegular).fontSize(9).text('Adaptive Performance & Diagnostic Evaluation', 60, 72);
 
       const percent = score.percentage || 0;

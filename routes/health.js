@@ -9,7 +9,7 @@ router.get('/', (req, res) => {
 
   res.json({
     status: 'ok',
-    service: 'nexus-backend',
+    service: 'majid-backend',
     version: '1.0.0',
     timestamp: new Date().toISOString(),
     uptime: Math.floor(process.uptime()) + 's',

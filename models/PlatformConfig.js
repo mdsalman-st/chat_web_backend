@@ -8,10 +8,10 @@ const PlatformConfigSchema = new mongoose.Schema({
     default: 'default_platform_config'
   },
   socialLinks: {
-    telegram: { type: String, default: 'https://t.me/nexus_edtech' },
-    whatsapp: { type: String, default: 'https://whatsapp.com/channel/nexus' },
-    youtube: { type: String, default: 'https://youtube.com/@nexusedtech' },
-    instagram: { type: String, default: 'https://instagram.com/nexus_edtech' }
+    telegram: { type: String, default: 'https://t.me/majid_edtech' },
+    whatsapp: { type: String, default: 'https://whatsapp.com/channel/majid' },
+    youtube: { type: String, default: 'https://youtube.com/@majidedtech' },
+    instagram: { type: String, default: 'https://instagram.com/majid_edtech' }
   },
   supportEmail: {
     type: String,
@@ -23,7 +23,7 @@ const PlatformConfigSchema = new mongoose.Schema({
   },
   announcement: {
     type: String,
-    default: 'Welcome to Nexus 2026 Board Exam Portal!'
+    default: 'Welcome to MAJID 2026 Board Exam Portal!'
   }
 }, {
   timestamps: true

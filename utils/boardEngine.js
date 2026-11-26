@@ -4,7 +4,7 @@ import { normalizeMedium } from './medium.js';
 import { withResolvedSubjectiveAttemptLimits } from '../config/boardSubjectiveAttemptLimits.js';
 
 /**
- * Board Engine — The core dynamic engine for Nexus Test Module.
+ * Board Engine — The core dynamic engine for MAJID Test Module.
  * ZERO board names, subjects, classes or patterns are hardcoded here.
  * Everything is resolved dynamically from the BoardConfig database collection.
  */

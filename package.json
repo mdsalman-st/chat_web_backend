@@ -1,7 +1,7 @@
 {
-  "name": "nexus-backend",
+  "name": "majid-backend",
   "version": "1.0.0",
-  "description": "Nexus Adaptive AI Workspace — Backend API",
+  "description": "MAJID Adaptive AI Workspace — Backend API",
   "main": "server.js",
   "type": "module",
   "scripts": {

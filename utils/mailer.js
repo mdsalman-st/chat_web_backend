@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * MAILER UTILITY — Nexus OTP & Notification Delivery
+ * MAILER UTILITY — MAJID OTP & Notification Delivery
  * ============================================================================
  */
 
@@ -11,10 +11,10 @@ export async function sendOtpEmail(toEmail, otp, type = 'password_reset') {
     'admin_password_change': 'Security Alert: Password Change Request'
   };
 
-  const subject = titles[type] || 'Your Nexus Verification Code';
+  const subject = titles[type] || 'Your MAJID Verification Code';
 
   console.log(`\n=================================================`);
-  console.log(`🔐 [NEXUS OTP SERVICE]`);
+  console.log(`🔐 [MAJID OTP SERVICE]`);
   console.log(`📩 To: ${toEmail}`);
   console.log(`🔑 OTP Code: ${otp}`);
   console.log(`⏳ Valid for: 10 Minutes`);
@@ -38,13 +38,13 @@ export async function sendOtpEmail(toEmail, otp, type = 'password_reset') {
       });
 
       await transporter.sendMail({
-        from: `"Nexus Education" <${smtpUser}>`,
+        from: `"MAJID Education" <${smtpUser}>`,
         to: toEmail,
-        subject: `[Nexus] ${subject}: ${otp}`,
+        subject: `[MAJID] ${subject}: ${otp}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 25px; border-radius: 12px; background: #05070d; color: #f8fafc; border: 1px solid #1e293b;">
             <div style="text-align: center; margin-bottom: 20px;">
-              <h2 style="color: #22d3ee; margin: 0;">⚡ Nexus Education</h2>
+              <h2 style="color: #22d3ee; margin: 0;">⚡ MAJID Education</h2>
               <p style="color: #94a3b8; font-size: 13px;">Adaptive AI Exam Preparation</p>
             </div>
             <p style="font-size: 15px; color: #cbd5e1;">Hello,</p>
