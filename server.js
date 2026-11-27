@@ -153,6 +153,47 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: msg });
 });
 
+/* ---------- CRASH PROTECTION ---------- */
+// Ye dono handlers ensure karte hain ki koi bhi unexpected error aaye,
+// server crash NAHI hoga — sirf log karega aur chalta rahega.
+
+process.on('uncaughtException', (err) => {
+  console.error('🔴 Uncaught Exception (server safe):', err.message);
+  console.error(err.stack);
+  // Server crash nahi hoga — Render pe restart loop se bachega
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('🟡 Unhandled Promise Rejection (server safe):', reason);
+  // Async errors bhi catch ho jayenge — no crash
+});
+
+/* ---------- GRACEFUL SHUTDOWN ---------- */
+// Jab Render ya hosting provider server band kare (deploy/restart),
+// to pehle existing requests complete hone do, phir band karo.
+
+let httpServer;
+
+function gracefulShutdown(signal) {
+  console.log(`\n⚠️ ${signal} received. Graceful shutdown starting...`);
+  if (httpServer) {
+    httpServer.close(() => {
+      console.log('✅ HTTP server closed. Exiting.');
+      process.exit(0);
+    });
+    // Agar 10 sec me close na ho to force exit
+    setTimeout(() => {
+      console.error('❌ Forced exit after timeout.');
+      process.exit(1);
+    }, 10000);
+  } else {
+    process.exit(0);
+  }
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+
 /* ---------- Boot ---------- */
 async function start() {
   console.log('\n🚀 Starting MAJID Backend...\n');
@@ -160,7 +201,7 @@ async function start() {
   startQuestionGenerationWorker();
   startSubjectiveEvaluationWorker();
   initSmartQuestionCleaner();
-  const httpServer = http.createServer(app);
+  httpServer = http.createServer(app);
 
   httpServer.listen(PORT, () => {
     console.log(`\n✅ Server running on port ${PORT}\n`);
