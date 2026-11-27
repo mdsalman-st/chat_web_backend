@@ -15,7 +15,7 @@ const PlatformConfigSchema = new mongoose.Schema({
   },
   supportEmail: {
     type: String,
-    default: 'alimdrahul01@gmail.com'
+    default: 'majid.edtech@gmail.com'
   },
   supportPhone: {
     type: String,
