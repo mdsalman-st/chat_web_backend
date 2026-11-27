@@ -43,9 +43,10 @@ app.use(helmet());
 
 /* ---------- 2. CORS (Strict Whitelist - SECURE) ---------- */
 const ALLOWED_ORIGINS = [
+  'https://majidstudy.vercel.app',              // ✅ Primary production URL
   'https://chat-web.alimdrahul01.workers.dev',
   'https://chatweb-olive-theta.vercel.app',
-  'https://chat-osj33xvvq-majid-d224.vercel.app', // 👈 Naya Vercel URL yahan add kiya
+  'https://chat-osj33xvvq-majid-d224.vercel.app',
   'http://localhost:3000',
   'http://localhost:5500',
   'http://127.0.0.1:5500',
