@@ -10,8 +10,8 @@ const PlatformConfigSchema = new mongoose.Schema({
   socialLinks: {
     telegram: { type: String, default: 'https://t.me/majid_edtech' },
     whatsapp: { type: String, default: 'https://whatsapp.com/channel/majid' },
-    youtube: { type: String, default: 'https://youtube.com/@majidedtech' },
-    instagram: { type: String, default: 'https://instagram.com/majid_edtech' }
+    youtube: { type: String, default: 'https://youtube.com/@MAJID.EdTech' },
+    instagram: { type: String, default: 'https://instagram.com/majid.edtech' }
   },
   supportEmail: {
     type: String,
