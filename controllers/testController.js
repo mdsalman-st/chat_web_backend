@@ -315,7 +315,7 @@ export async function prepareChapterQuestions(req, res) {
       boardCode, classLevel, subjectCode, chapterNumber, stream, medium,
     }).catch(() => null);
 
-    if (chapterMeta?.isTopicBankComplete && existingCount >= minStartCount) {
+    if (chapterMeta?.isTopicBankComplete && existingCount >= targetCount) {
       return res.json({
         success: true,
         ready: true,
@@ -447,7 +447,7 @@ export async function prepareChapterMcqPractice(req, res) {
       boardCode, classLevel, subjectCode, chapterNumber, stream, medium,
     }).catch(() => null);
 
-    if (chapterMeta?.isTopicBankComplete && existingCount >= minStartCount) {
+    if (chapterMeta?.isTopicBankComplete && existingCount >= MCQ_PRACTICE_QUESTION_COUNT) {
       return res.json({
         success: true,
         ready: true,

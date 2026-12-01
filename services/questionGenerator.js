@@ -3,7 +3,7 @@ import Question from '../models/Question.js';
 import GenerationJob from '../models/GenerationJob.js';
 import TestAttempt from '../models/TestAttempt.js';
 import { executeAiJsonWithFailover } from '../utils/aiClient.js';
-import { getChapterForMedium, getResolvedBoardConfig } from '../utils/boardEngine.js';
+import { getChapterForMedium, getChapterPracticePattern, getResolvedBoardConfig } from '../utils/boardEngine.js';
 import { chapterTitleForMedium, normalizeMedium } from '../utils/medium.js';
 import { extractTextFromPdf } from './pdfTextExtractor.js';
 
@@ -584,7 +584,7 @@ async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, 
   // Build the dedup + uncovered-topic targeting section for the prompt
   let dedupSection = '';
   if (Array.isArray(uncoveredTopics) && uncoveredTopics.length > 0) {
-    dedupSection += `Priority UNCOVERED chapter topics (focus on creating questions from these topics first):\n${uncoveredTopics.slice(0, 20).map((t) => `- ${t}`).join('\n')}\n\n`;
+    dedupSection += `Priority UNCOVERED chapter topics (focus on creating questions from these topics first, and set each question's "subtopic" field to the EXACT matching topic string from this list):\n${uncoveredTopics.slice(0, 20).map((t) => `- ${t}`).join('\n')}\n\n`;
   }
   if (coveredSubtopics.length) {
     dedupSection += `Already covered subtopics (avoid repeating these):\n${coveredSubtopics.join(', ')}\n\n`;
@@ -762,11 +762,21 @@ async function runGenerationAndVerification(job) {
     long: await countQuestions(scope, 'long'),
   };
 
+  const boardPattern = getChapterPracticePattern(boardConfig);
+  const minFullBank = {
+    mcq: Math.max(targets.mcq, Number(boardPattern.mcqCount) || 20),
+    short: boardPattern.hasShortAnswer ? Math.max(targets.short, Number(boardPattern.shortCount) || 0) : targets.short,
+    long: boardPattern.hasLongAnswer ? Math.max(targets.long, Number(boardPattern.longCount) || 0) : targets.long,
+  };
+  const hasFull40MarkBank = counts.mcq >= minFullBank.mcq
+    && counts.short >= minFullBank.short
+    && counts.long >= minFullBank.long;
+
   let nextBatch = getNextGenerationBatch(counts, targets);
 
-  // If minimum 40-mark test counts are met, check whether 100% of chapter topics are covered.
+  // If minimum 40-mark test counts are met (board_exam mode), check whether 100% of chapter topics are covered.
   // Once isTopicBankComplete is true, we stop calling AI permanently for this chapter.
-  if (!nextBatch && chapter && !chapter.isTopicBankComplete && Array.isArray(chapter.topics) && chapter.topics.length > 0) {
+  if (!nextBatch && job.generationMode !== 'mcq_practice' && hasFull40MarkBank && chapter && !chapter.isTopicBankComplete && Array.isArray(chapter.topics) && chapter.topics.length > 0) {
     const coveredSubtopics = await Question.distinct('subtopic', { ...scope, isActive: true, status: 'verified' });
     const uncovered = findUncoveredTopics(chapter.topics, coveredSubtopics);
     if (uncovered.length > 0 && counts.mcq < MAX_TOPIC_BANK_MCQS) {
@@ -800,6 +810,12 @@ async function runGenerationAndVerification(job) {
           { $set: { sourceText: effectiveSourceText } },
         ).catch((err) => console.warn('[QuestionGeneration] Failed to cache extracted sourceText:', err.message));
       }
+    }
+
+    if (!effectiveSourceText.trim()) {
+      const sourceError = new Error(`No valid textbook source text is available for ${chapterTitle}. Add chapter source text or upload a valid PDF.`);
+      sourceError.retryable = false;
+      throw sourceError;
     }
 
     // Re-check before spending AI API quota in case student left during PDF extraction
