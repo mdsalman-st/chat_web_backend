@@ -11,6 +11,91 @@ const LEASE_MS = 2 * 60 * 1000;
 const HEARTBEAT_MS = 30 * 1000;
 const CLIENT_ACTIVITY_TIMEOUT_MS = 90 * 1000;
 const MAX_SOURCE_TEXT_CHARS = 500_000;
+const MAX_TOPIC_BANK_MCQS = 140;
+
+export function shuffleArray(items) {
+  const arr = [...(items || [])];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function normalizeTopicName(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isTopicCovered(topic, normalizedCoveredList) {
+  const normTopic = normalizeTopicName(topic);
+  if (!normTopic) return true;
+  if (normalizedCoveredList.includes(normTopic)) return true;
+  const topicWords = normTopic.split(' ').filter((w) => w.length > 2);
+  return normalizedCoveredList.some((cov) => {
+    if (cov.includes(normTopic) || normTopic.includes(cov)) return true;
+    if (topicWords.length >= 2) {
+      const matched = topicWords.filter((w) => cov.includes(w));
+      return matched.length >= Math.ceil(topicWords.length * 0.65);
+    }
+    return false;
+  });
+}
+
+function findUncoveredTopics(chapterTopics = [], coveredSubtopics = []) {
+  const normalizedCovered = coveredSubtopics.map(normalizeTopicName).filter(Boolean);
+  return chapterTopics.filter((topic) => !isTopicCovered(topic, normalizedCovered));
+}
+
+async function ensureChapterTopics(chapter, sourceText) {
+  if (!chapter) return [];
+  if (Array.isArray(chapter.topics) && chapter.topics.length > 0) {
+    return chapter.topics;
+  }
+  const excerpt = buildSourceTextExcerpt(sourceText);
+  if (!excerpt) return [];
+
+  try {
+    const prompt = `Read the following NCERT chapter text and list ALL distinct syllabus topics, concepts, laws, formulas, or sub-sections that can be tested in a board exam.
+Return ONLY a JSON object with this schema: { "topics": ["Topic 1", "Topic 2", ...] }
+Keep topic names concise (2-6 words each), non-overlapping, and cover 100% of the chapter.
+
+Chapter Text:
+---
+${excerpt.slice(0, 60_000)}
+---`;
+
+    const aiResp = await executeAiJsonWithFailover({
+      prompt,
+      systemInstruction: 'Extract a clean, complete list of chapter topics in JSON only.',
+      taskType: 'fast',
+      timeoutMs: 60_000,
+    });
+    const rawTopics = Array.isArray(aiResp.result?.topics) ? aiResp.result.topics : [];
+    const seen = new Set();
+    const topics = [];
+    for (const item of rawTopics) {
+      const clean = String(item || '').trim();
+      const norm = normalizeTopicName(clean);
+      if (clean && norm && !seen.has(norm)) {
+        seen.add(norm);
+        topics.push(clean);
+      }
+      if (topics.length >= 45) break;
+    }
+    if (topics.length > 0) {
+      await Chapter.updateOne({ _id: chapter._id }, { $set: { topics } }).catch(() => {});
+      chapter.topics = topics;
+    }
+    return topics;
+  } catch (err) {
+    console.warn('[QuestionGeneration] Topic extraction skipped:', err.message);
+    return [];
+  }
+}
 const INITIAL_MCQ_BATCH_SIZE = 10;
 const FOLLOW_UP_MCQ_BATCH_SIZE = 20;
 const SHORT_BATCH_SIZE = 8;
@@ -464,7 +549,7 @@ export function startQuestionGenerationWorker() {
   recoveryTimer.unref?.();
 }
 
-async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, boardName, scope }) {
+async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, boardName, scope, uncoveredTopics = [] }) {
   const isMcq = stage === 'mcq';
   const typeLabel = isMcq ? 'multiple-choice questions' : `${stage}-answer subjective questions`;
 
@@ -496,10 +581,13 @@ async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, 
     .slice(0, 20)
     .map((text) => text.slice(0, 80) + (text.length > 80 ? '…' : ''));
 
-  // Build the dedup section for the prompt
+  // Build the dedup + uncovered-topic targeting section for the prompt
   let dedupSection = '';
+  if (Array.isArray(uncoveredTopics) && uncoveredTopics.length > 0) {
+    dedupSection += `Priority UNCOVERED chapter topics (focus on creating questions from these topics first):\n${uncoveredTopics.slice(0, 20).map((t) => `- ${t}`).join('\n')}\n\n`;
+  }
   if (coveredSubtopics.length) {
-    dedupSection += `Already covered subtopics (create questions on OTHER subtopics first):\n${coveredSubtopics.join(', ')}\n\n`;
+    dedupSection += `Already covered subtopics (avoid repeating these):\n${coveredSubtopics.join(', ')}\n\n`;
   }
   if (shortStems.length) {
     dedupSection += `Do not repeat or paraphrase these already generated questions:\n${shortStems.map((s) => `- ${s}`).join('\n')}`;
@@ -674,9 +762,28 @@ async function runGenerationAndVerification(job) {
     long: await countQuestions(scope, 'long'),
   };
 
-  const nextBatch = getNextGenerationBatch(counts, targets);
+  let nextBatch = getNextGenerationBatch(counts, targets);
+
+  // If minimum 40-mark test counts are met, check whether 100% of chapter topics are covered.
+  // Once isTopicBankComplete is true, we stop calling AI permanently for this chapter.
+  if (!nextBatch && chapter && !chapter.isTopicBankComplete && Array.isArray(chapter.topics) && chapter.topics.length > 0) {
+    const coveredSubtopics = await Question.distinct('subtopic', { ...scope, isActive: true, status: 'verified' });
+    const uncovered = findUncoveredTopics(chapter.topics, coveredSubtopics);
+    if (uncovered.length > 0 && counts.mcq < MAX_TOPIC_BANK_MCQS) {
+      nextBatch = {
+        stage: 'mcq',
+        batchSize: Math.min(10, MAX_TOPIC_BANK_MCQS - counts.mcq),
+        uncoveredTopics: uncovered,
+      };
+    } else {
+      await Chapter.updateOne({ _id: chapter._id }, { $set: { isTopicBankComplete: true } }).catch(() => {});
+      chapter.isTopicBankComplete = true;
+    }
+  }
+
   if (nextBatch && nextBatch.batchSize > 0) {
-    const stageTarget = targets[nextBatch.stage];
+    const isTopicFill = Array.isArray(nextBatch.uncoveredTopics) && nextBatch.uncoveredTopics.length > 0;
+    const stageTarget = isTopicFill ? MAX_TOPIC_BANK_MCQS : targets[nextBatch.stage];
     const remainingNeeded = Math.max(0, stageTarget - counts[nextBatch.stage]);
     const cappedBatchSize = Math.min(nextBatch.batchSize, remainingNeeded);
     if (cappedBatchSize <= 0) {
@@ -705,6 +812,12 @@ async function runGenerationAndVerification(job) {
       return;
     }
 
+    const chapterTopics = await ensureChapterTopics(chapter, effectiveSourceText);
+    const coveredSubtopics = chapterTopics.length
+      ? await Question.distinct('subtopic', { ...scope, isActive: true, status: 'verified' })
+      : [];
+    const uncoveredTopics = nextBatch.uncoveredTopics || findUncoveredTopics(chapterTopics, coveredSubtopics);
+
     const inserted = await generateBatch({
       job,
       stage: nextBatch.stage,
@@ -713,6 +826,7 @@ async function runGenerationAndVerification(job) {
       sourceText: effectiveSourceText,
       boardName: boardConfig.name,
       scope,
+      uncoveredTopics,
     });
     counts[nextBatch.stage] = await countQuestions(scope, nextBatch.stage);
     const emptyBatchCount = inserted ? 0 : (Number(job.emptyBatchCount) || 0) + 1;

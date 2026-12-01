@@ -8,7 +8,7 @@ import TestAttempt from '../models/TestAttempt.js';
 import SubjectiveSubmission from '../models/SubjectiveSubmission.js';
 import Notification from '../models/Notification.js';
 import OfficialPaper from '../models/OfficialPaper.js';
-import { cancelJobIfNoActiveStudents, ensureChapterSourceAvailable, queueOrGetChapterJob } from '../services/questionGenerator.js';
+import { cancelJobIfNoActiveStudents, ensureChapterSourceAvailable, queueOrGetChapterJob, shuffleArray } from '../services/questionGenerator.js';
 import { autoGenerateChapters } from '../services/chapterGenerator.js';
 import analysisQueue from '../services/analysisQueue.js';
 import { generatePdfToken, verifyPdfToken, buildTestReportPdf } from '../services/pdfService.js';
@@ -311,7 +311,33 @@ export async function prepareChapterQuestions(req, res) {
 
     const minStartCount = Math.max(1, Math.min(3, targetCount));
 
-    if (existingCount < targetCount) {
+    const chapterMeta = await getChapterForMedium({
+      boardCode, classLevel, subjectCode, chapterNumber, stream, medium,
+    }).catch(() => null);
+
+    if (chapterMeta?.isTopicBankComplete && existingCount >= minStartCount) {
+      return res.json({
+        success: true,
+        ready: true,
+        isGenerating: false,
+        count: existingCount,
+        minStartCount,
+        pattern: {
+          mcqCount: targetCount,
+          attemptLimit: pattern.attemptLimit,
+          marksPerMcq: pattern.marksPerMcq,
+          shortCount: targetShortCount,
+          shortMarks: pattern.shortMarks,
+          longCount: targetLongCount,
+          longMarks: pattern.longMarks,
+          durationMinutes: pattern.durationMinutes,
+          totalMarks: pattern.totalMarks,
+        },
+        message: 'Your exam is ready with 100% topic-covered questions.',
+      });
+    }
+
+    if (existingCount < targetCount && !chapterMeta?.isTopicBankComplete) {
       try {
         await ensureChapterSourceAvailable({
           boardCode,
@@ -417,7 +443,33 @@ export async function prepareChapterMcqPractice(req, res) {
     });
     const minStartCount = Math.min(3, MCQ_PRACTICE_QUESTION_COUNT);
 
-    if (existingCount < MCQ_PRACTICE_QUESTION_COUNT) {
+    const chapterMeta = await getChapterForMedium({
+      boardCode, classLevel, subjectCode, chapterNumber, stream, medium,
+    }).catch(() => null);
+
+    if (chapterMeta?.isTopicBankComplete && existingCount >= minStartCount) {
+      return res.json({
+        success: true,
+        ready: true,
+        isGenerating: false,
+        progressPercent: 100,
+        progressMessage: '100% topic-covered MCQ practice is ready.',
+        availableCount: existingCount,
+        verifiedCount: existingCount,
+        minStartCount,
+        pattern: {
+          mcqCount: MCQ_PRACTICE_QUESTION_COUNT,
+          attemptLimit: MCQ_PRACTICE_QUESTION_COUNT,
+          marksPerMcq: 1,
+          shortCount: 0,
+          longCount: 0,
+          durationMinutes: 0,
+          totalMarks: MCQ_PRACTICE_QUESTION_COUNT,
+        },
+      });
+    }
+
+    if (existingCount < MCQ_PRACTICE_QUESTION_COUNT && !chapterMeta?.isTopicBankComplete) {
       try {
         await ensureChapterSourceAvailable({
           boardCode,
@@ -1236,6 +1288,22 @@ export async function startTest(req, res) {
       }
     }
 
+    const chapterDoc = chapterNumber
+      ? await getChapterForMedium({ boardCode, classLevel, subjectCode, chapterNumber, stream, medium }).catch(() => null)
+      : null;
+
+    // If chapter has 100% topic coverage complete and user already attempted most questions,
+    // reuse & shuffle the existing question bank with 0 AI calls!
+    if (chapterDoc?.isTopicBankComplete && questions.filter((q) => q.type === 'mcq').length < requiredMcqCount) {
+      const seenIds = new Set(questions.map((q) => q._id.toString()));
+      const allPool = await Question.find({
+        boardCode: { $in: [boardCode.toLowerCase(), 'ncert_default'] },
+        ...query,
+      }).lean();
+      const extraShuffled = shuffleArray(allPool.filter((q) => !seenIds.has(q._id.toString())));
+      questions = [...questions, ...extraShuffled];
+    }
+
     // --- CACHE HIT: If we have enough questions, return them immediately ---
     const mcqQuestionsAvailable = questions.filter((q) => q.type === 'mcq');
     let mcqQuestions = [];
@@ -1262,11 +1330,11 @@ export async function startTest(req, res) {
         short: configuredTargets.short,
         long: configuredTargets.long,
       };
-      mcqQuestions = questions.filter((question) => question.type === 'mcq')
+      mcqQuestions = shuffleArray(questions.filter((question) => question.type === 'mcq'))
         .slice(0, questionTargets.mcq);
-      const shortQuestions = questions.filter((question) => question.type === 'short')
+      const shortQuestions = shuffleArray(questions.filter((question) => question.type === 'short'))
         .slice(0, questionTargets.short);
-      const longQuestions = questions.filter((question) => question.type === 'long')
+      const longQuestions = shuffleArray(questions.filter((question) => question.type === 'long'))
         .slice(0, questionTargets.long);
       if (isMcqPractice && mcqQuestions.length < Math.min(3, MCQ_PRACTICE_QUESTION_COUNT)) {
         return res.status(409).json({ error: 'At least three MCQs must be ready before starting chapter practice.' });
@@ -1359,11 +1427,11 @@ export async function startTest(req, res) {
         short: configuredTargets.short,
         long: configuredTargets.long,
       };
-      mcqQuestions = questions.filter((question) => question.type === 'mcq')
+      mcqQuestions = shuffleArray(questions.filter((question) => question.type === 'mcq'))
         .slice(0, questionTargets.mcq);
-      const shortQuestions = questions.filter((question) => question.type === 'short')
+      const shortQuestions = shuffleArray(questions.filter((question) => question.type === 'short'))
         .slice(0, questionTargets.short);
-      const longQuestions = questions.filter((question) => question.type === 'long')
+      const longQuestions = shuffleArray(questions.filter((question) => question.type === 'long'))
         .slice(0, questionTargets.long);
       if (isMcqPractice && mcqQuestions.length < Math.min(3, MCQ_PRACTICE_QUESTION_COUNT)) {
         return res.status(409).json({ error: 'At least three MCQs must be ready before starting chapter practice.' });

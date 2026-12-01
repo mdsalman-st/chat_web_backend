@@ -96,6 +96,14 @@ const chapterSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    topics: {
+      type: [String],
+      default: [],
+    },
+    isTopicBankComplete: {
+      type: Boolean,
+      default: false,
+    },
     isLive: {
       type: Boolean,
       default: false,
