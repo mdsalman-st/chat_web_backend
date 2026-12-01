@@ -20,6 +20,10 @@ export async function extractTextFromPdf(input) {
         const resp = await fetch(input);
         if (!resp.ok) throw new Error(`Failed to fetch PDF: ${resp.status}`);
         pdfBuffer = Buffer.from(await resp.arrayBuffer());
+        if (pdfBuffer.length < 5
+          || pdfBuffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
+          throw new Error('Downloaded file is not a valid PDF');
+        }
       } else {
         pdfBuffer = await fs.promises.readFile(input);
       }

@@ -4,6 +4,7 @@ import {
   BOARD_SUBJECTIVE_ATTEMPT_LIMITS,
   withResolvedSubjectiveAttemptLimits,
 } from '../config/boardSubjectiveAttemptLimits.js';
+import { getChapterPracticePattern } from '../utils/boardEngine.js';
 
 const BOARD_MARKS = {
   ncert_default: { mcqCount: 40, attemptLimit: 40, marksPerMcq: 1, shortMarks: 2, longMarks: 5, totalMarks: 80 },
@@ -51,4 +52,30 @@ test('missing limits resolve for known boards only when their section counts mat
 
   const unknownBoard = { code: 'custom_board', paperPattern: { shortCount: 12, longCount: 4 } };
   assert.equal(withResolvedSubjectiveAttemptLimits(unknownBoard), unknownBoard);
+});
+
+test('chapter practice never inherits the full-paper MCQ count', () => {
+  const bsebChapter = getChapterPracticePattern({
+    code: 'bseb',
+    chapterWisePattern: {
+      mcqCount: 100,
+      attemptLimit: 50,
+      marksPerMcq: 1,
+      totalMarks: 40,
+    },
+  });
+  assert.equal(bsebChapter.mcqCount, 40);
+  assert.equal(bsebChapter.attemptLimit, 40);
+
+  const cbseChapter = getChapterPracticePattern({
+    code: 'cbse',
+    chapterWisePattern: {
+      mcqCount: 100,
+      attemptLimit: 100,
+      marksPerMcq: 1,
+      totalMarks: 40,
+    },
+  });
+  assert.equal(cbseChapter.mcqCount, 20);
+  assert.equal(cbseChapter.attemptLimit, 20);
 });
