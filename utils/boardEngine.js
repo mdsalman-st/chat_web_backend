@@ -122,6 +122,17 @@ async function findChaptersForBoard({ boardCode, query, medium }) {
   return preferredChapters(chapters, medium);
 }
 
+const BOARD_SPECIFIC_LANGUAGE_SUBJECTS = new Set(['hin', 'eng', 'skt', 'urd']);
+
+function allowsNcertFallback(normalizedBoardCode, subjectCode) {
+  if (normalizedBoardCode === 'ncert_default') return false;
+  const normalizedSubject = String(subjectCode || '').toLowerCase().trim();
+  if (BOARD_SPECIFIC_LANGUAGE_SUBJECTS.has(normalizedSubject) && normalizedBoardCode !== 'cbse') {
+    return false;
+  }
+  return true;
+}
+
 export async function getChapterForMedium({
   boardCode,
   classLevel,
@@ -142,9 +153,9 @@ export async function getChapterForMedium({
   if (stream) query.stream = stream;
 
   const normalizedBoardCode = String(boardCode).toLowerCase().trim();
-  const boardCodes = normalizedBoardCode === 'ncert_default'
-    ? ['ncert_default']
-    : [normalizedBoardCode, 'ncert_default'];
+  const boardCodes = allowsNcertFallback(normalizedBoardCode, subjectCode)
+    ? [normalizedBoardCode, 'ncert_default']
+    : [normalizedBoardCode];
 
   const candidates = [];
   for (const code of boardCodes) {
@@ -192,9 +203,9 @@ export async function getChaptersForSubject({
     });
   }
 
-  // Fallback to ncert_default
+  // Fallback to ncert_default (skipped for non-CBSE language subjects until board-specific books are added)
   let fallbackChapters = [];
-  if (normalizedBoardCode !== 'ncert_default') {
+  if (allowsNcertFallback(normalizedBoardCode, subjectCode)) {
     fallbackChapters = await findChaptersForBoard({
       boardCode: 'ncert_default',
       query: queryWithStream,

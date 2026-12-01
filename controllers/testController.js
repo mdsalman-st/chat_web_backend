@@ -166,6 +166,7 @@ export async function getChapters(req, res) {
 
     res.json({
       success: true, count: chapters.length, boardCode, classLevel, subjectCode, medium, usedFallbackChapters,
+      comingSoon: chapters.length === 0,
       chapters: chapters.map((c) => ({
         id: c._id, chapterNumber: c.chapterNumber, title: chapterTitleForMedium(c, medium),
         hindiTitle: c.hindiTitle || '', phaseCutoff: c.phaseCutoff,
