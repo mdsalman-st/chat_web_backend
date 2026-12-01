@@ -8,7 +8,7 @@ import TestAttempt from '../models/TestAttempt.js';
 import SubjectiveSubmission from '../models/SubjectiveSubmission.js';
 import Notification from '../models/Notification.js';
 import OfficialPaper from '../models/OfficialPaper.js';
-import { ensureChapterSourceAvailable, queueOrGetChapterJob } from '../services/questionGenerator.js';
+import { cancelJobIfNoActiveStudents, ensureChapterSourceAvailable, queueOrGetChapterJob } from '../services/questionGenerator.js';
 import { autoGenerateChapters } from '../services/chapterGenerator.js';
 import analysisQueue from '../services/analysisQueue.js';
 import { generatePdfToken, verifyPdfToken, buildTestReportPdf } from '../services/pdfService.js';
@@ -485,7 +485,11 @@ export async function prepareChapterMcqPractice(req, res) {
 export async function getGenerationJobStatus(req, res) {
   try {
     const { jobId } = req.params;
-    const job = await GenerationJob.findById(jobId).lean();
+    const job = await GenerationJob.findByIdAndUpdate(
+      jobId,
+      { $set: { lastClientPingAt: new Date() } },
+      { new: true },
+    ).lean();
     if (!job) return res.status(404).json({ error: 'Generation job not found' });
 
     const availableCount = await Question.countDocuments({
@@ -515,6 +519,23 @@ export async function getGenerationJobStatus(req, res) {
   } catch (err) {
     console.error('getGenerationJobStatus error:', err);
     res.status(500).json({ error: 'Failed to fetch job status' });
+  }
+}
+
+/* --------------------------------------------------------------------------
+   POST /api/tests/jobs/:jobId/cancel
+   -------------------------------------------------------------------------- */
+export async function cancelGenerationJob(req, res) {
+  try {
+    const { jobId } = req.params;
+    if (!/^[\da-f]{24}$/i.test(String(jobId || ''))) {
+      return res.status(400).json({ error: 'Invalid job ID' });
+    }
+    const cancelled = await cancelJobIfNoActiveStudents(jobId);
+    res.json({ success: true, cancelled });
+  } catch (err) {
+    console.error('cancelGenerationJob error:', err);
+    res.status(500).json({ error: 'Failed to cancel generation job' });
   }
 }
 
@@ -616,7 +637,7 @@ export async function syncAttemptQuestions(req, res) {
       return res.json({ success: true, addedQuestions: [], addedSubjectiveQuestions: [], generationJob: null });
     }
 
-    const job = await GenerationJob.findOne({
+    const job = await GenerationJob.findOneAndUpdate({
       _id: attempt.generationJobId,
       boardCode: attempt.boardCode,
       classLevel: attempt.classLevel,
@@ -626,7 +647,7 @@ export async function syncAttemptQuestions(req, res) {
       medium: attempt.medium,
       isHardMode: attempt.isHardMode,
       generationMode: attempt.testType === 'chapter_mcq_practice' ? 'mcq_practice' : { $ne: 'mcq_practice' },
-    }).lean();
+    }, { $set: { lastClientPingAt: new Date() } }, { new: true }).lean();
     if (!job) return res.status(409).json({ error: 'Question generation job does not match this test attempt' });
 
     const existingIds = new Set(attempt.questionIds.map((id) => id.toString()));
@@ -1725,6 +1746,11 @@ export async function finishTest(req, res) {
     attempt.aiAnalysisEta = isMcqPractice ? '' : '2 min';
 
     await attempt.save();
+    if (attempt.generationJobId) {
+      cancelJobIfNoActiveStudents(attempt.generationJobId).catch((err) =>
+        console.warn('Cancel generation job warning:', err?.message),
+      );
+    }
     if (!isMcqPractice) {
       analysisQueue.enqueueAttempt(attempt._id).catch((err) => console.warn('Auto analysis enqueue warning:', err?.message));
     }

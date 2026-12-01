@@ -9,6 +9,7 @@ import { extractTextFromPdf } from './pdfTextExtractor.js';
 
 const LEASE_MS = 2 * 60 * 1000;
 const HEARTBEAT_MS = 30 * 1000;
+const CLIENT_ACTIVITY_TIMEOUT_MS = 90 * 1000;
 const MAX_SOURCE_TEXT_CHARS = 500_000;
 const INITIAL_MCQ_BATCH_SIZE = 10;
 const FOLLOW_UP_MCQ_BATCH_SIZE = 20;
@@ -218,7 +219,9 @@ export async function queueOrGetChapterJob({
         targetCount: targets.mcq,
         targetShortCount: targets.short,
         targetLongCount: targets.long,
-        status: job.status === 'completed' ? 'queued' : job.status,
+        status: (job.status === 'completed' || job.status === 'cancelled') ? 'queued' : job.status,
+        lastClientPingAt: new Date(),
+        nonRetryable: false,
         marksPerMcq: Number(marksPerMcq) || 1,
         shortMarks: Number(shortMarks) || 2,
         longMarks: Number(longMarks) || 5,
@@ -251,6 +254,7 @@ export async function queueOrGetChapterJob({
           automaticRetryCount: 0,
           emptyBatchCount: 0,
           nextRetryAt: null,
+          lastClientPingAt: new Date(),
           nonRetryable: false,
           startedAt: null,
           completedAt: null,
@@ -285,6 +289,41 @@ function scheduleWorker() {
     workerScheduled = false;
     runWorker().catch((error) => console.error('[QuestionGeneration] Worker error:', error));
   });
+}
+
+export async function hasActiveDemandForJob(job) {
+  if (!job || job.status === 'cancelled') return false;
+
+  // Both test-select.js (every 2s) and test-live.js (every 4s) ping the server.
+  // If no student has pinged within 90s, they left/closed the tab — stop AI generation.
+  const lastPing = job.lastClientPingAt ? new Date(job.lastClientPingAt).getTime() : 0;
+  const lastTouch = Math.max(lastPing, job.createdAt ? new Date(job.createdAt).getTime() : 0);
+  if ((Date.now() - lastTouch) > CLIENT_ACTIVITY_TIMEOUT_MS) {
+    return false;
+  }
+
+  return true;
+}
+
+export async function cancelJobIfNoActiveStudents(jobId) {
+  if (!jobId) return false;
+  const activeAttemptCount = await TestAttempt.countDocuments({
+    generationJobId: jobId,
+    status: 'in_progress',
+  });
+  if (activeAttemptCount > 0) return false;
+
+  const result = await GenerationJob.updateOne(
+    { _id: jobId, status: { $in: ['queued', 'running'] } },
+    {
+      $set: {
+        status: 'cancelled',
+        workerLeaseUntil: null,
+        progressMessage: 'Test ended — AI question generation stopped.',
+      },
+    },
+  );
+  return (result.modifiedCount || 0) > 0;
 }
 
 export async function recoverFailedActiveAttemptJobs() {
@@ -340,6 +379,20 @@ async function runWorker() {
         new: true,
       });
       if (!job) break;
+      if (!(await hasActiveDemandForJob(job))) {
+        console.log(`[QuestionGeneration] Job ${job._id} has no active student waiting. Stopping generation.`);
+        await GenerationJob.updateOne(
+          { _id: job._id, status: 'running' },
+          {
+            $set: {
+              status: 'cancelled',
+              workerLeaseUntil: null,
+              progressMessage: 'Student exited — AI question generation stopped.',
+            },
+          },
+        );
+        continue;
+      }
       if (!job.startedAt) {
         await GenerationJob.updateOne({ _id: job._id }, { $set: { startedAt: now } });
       }
@@ -566,7 +619,7 @@ Return strict JSON format only. Do not add any markdown, backticks, or extra tex
 async function updateJobProgress(job, stage, counts, targets, emptyBatchCount) {
   const stageTarget = targets[stage];
   const stageCount = counts[stage];
-  await GenerationJob.updateOne({ _id: job._id }, {
+  await GenerationJob.updateOne({ _id: job._id, status: { $ne: 'cancelled' } }, {
     $set: {
       status: 'queued',
       generationStage: stage,
@@ -588,6 +641,15 @@ async function updateJobProgress(job, stage, counts, targets, emptyBatchCount) {
 }
 
 async function runGenerationAndVerification(job) {
+  const freshJob = await GenerationJob.findById(job._id).lean();
+  if (!freshJob || freshJob.status === 'cancelled' || !(await hasActiveDemandForJob(freshJob))) {
+    await GenerationJob.updateOne(
+      { _id: job._id, status: { $in: ['queued', 'running'] } },
+      { $set: { status: 'cancelled', workerLeaseUntil: null, progressMessage: 'Student exited — AI question generation stopped.' } },
+    );
+    return;
+  }
+
   const boardConfig = await getResolvedBoardConfig(job.boardCode);
   const chapter = await getChapterForMedium({
     boardCode: job.boardCode,
@@ -613,7 +675,14 @@ async function runGenerationAndVerification(job) {
   };
 
   const nextBatch = getNextGenerationBatch(counts, targets);
-  if (nextBatch) {
+  if (nextBatch && nextBatch.batchSize > 0) {
+    const stageTarget = targets[nextBatch.stage];
+    const remainingNeeded = Math.max(0, stageTarget - counts[nextBatch.stage]);
+    const cappedBatchSize = Math.min(nextBatch.batchSize, remainingNeeded);
+    if (cappedBatchSize <= 0) {
+      return;
+    }
+
     let effectiveSourceText = extractRawSourceText(chapter?.sourceText);
     if (!effectiveSourceText.trim() && chapter?.cloudinaryUrl) {
       console.log(`[QuestionGeneration] Extracting source text from Cloudinary PDF for ${chapterTitle}...`);
@@ -626,10 +695,20 @@ async function runGenerationAndVerification(job) {
       }
     }
 
+    // Re-check before spending AI API quota in case student left during PDF extraction
+    const preAiJob = await GenerationJob.findById(job._id).lean();
+    if (!preAiJob || preAiJob.status === 'cancelled' || !(await hasActiveDemandForJob(preAiJob))) {
+      await GenerationJob.updateOne(
+        { _id: job._id, status: { $in: ['queued', 'running'] } },
+        { $set: { status: 'cancelled', workerLeaseUntil: null, progressMessage: 'Student exited — AI question generation stopped.' } },
+      );
+      return;
+    }
+
     const inserted = await generateBatch({
       job,
       stage: nextBatch.stage,
-      batchSize: nextBatch.batchSize,
+      batchSize: cappedBatchSize,
       chapterTitle,
       sourceText: effectiveSourceText,
       boardName: boardConfig.name,

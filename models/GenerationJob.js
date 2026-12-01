@@ -27,7 +27,7 @@ const generationJobSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['queued', 'running', 'completed', 'failed'],
+      enum: ['queued', 'running', 'completed', 'failed', 'cancelled'],
       default: 'queued',
       index: true,
     },
@@ -52,6 +52,7 @@ const generationJobSchema = new mongoose.Schema(
     automaticRetryCount: { type: Number, default: 0 },
     emptyBatchCount: { type: Number, default: 0 },
     nextRetryAt: { type: Date, default: null, index: true },
+    lastClientPingAt: { type: Date, default: Date.now },
     nonRetryable: { type: Boolean, default: false },
     error: { type: String, default: null },
     startedAt: { type: Date, default: null },

@@ -9,6 +9,7 @@ import {
   prepareChapterQuestions,
   prepareChapterMcqPractice,
   getGenerationJobStatus,
+  cancelGenerationJob,
   getAttemptState,
   syncAttemptQuestions,
   retryAttemptGeneration,
@@ -55,6 +56,7 @@ router.put('/profile', protect, updateStudentProfile);
 router.post('/chapters/prepare', protect, prepareChapterQuestions);
 router.post('/chapters/prepare-mcq-practice', protect, prepareChapterMcqPractice);
 router.get('/jobs/:jobId', getGenerationJobStatus);
+router.post('/jobs/:jobId/cancel', cancelGenerationJob);
 router.get('/chapters/:chapterNumber/questions', protect, getChapterPracticeQuestions);
 router.post('/questions/:questionId/flag', protect, flagQuestion);
 
