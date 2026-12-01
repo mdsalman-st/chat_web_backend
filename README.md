@@ -79,7 +79,9 @@ Built with **Node.js + Express**, powered by **MongoDB Atlas** for data storage 
 
 ### 📝 Test Management
 - Board-aware test creation with official exam patterns
-- 40-mark chapter tests and full-length mock tests
+- Strictly enforced 40-mark chapter tests and full-length mock tests
+- Source-availability guard before AI calls (blocks generation without spending API quota if DB & Cloudinary lack chapter source)
+- Coming Soon handling for non-CBSE board-specific language subjects until state textbooks are uploaded
 - Timed test sessions with auto-submission
 - Detailed result analytics with percentile calculation
 - Question flagging system for quality control
@@ -226,8 +228,8 @@ backend/
 
 ```bash
 # Clone the repository
-git clone https://github.com/mdsalman-st/majid-backend.git
-cd majid-backend
+git clone https://github.com/mdsalman-st/chat_web_backend.git
+cd chat_web_backend
 
 # Install dependencies
 npm install
