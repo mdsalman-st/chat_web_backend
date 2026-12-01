@@ -32,6 +32,52 @@ function extractRawSourceText(sourceText) {
   return '';
 }
 
+export async function ensureChapterSourceAvailable({
+  boardCode,
+  classLevel,
+  stream = null,
+  subjectCode,
+  chapterNumber,
+  medium = 'Hindi',
+}) {
+  const chapter = await getChapterForMedium({
+    boardCode,
+    classLevel,
+    stream,
+    subjectCode,
+    chapterNumber,
+    medium,
+  });
+
+  if (!chapter) {
+    const err = new Error('Is chapter ka data database mein available nahi hai. AI question generation nahi kiya ja sakta.');
+    err.statusCode = 404;
+    err.retryable = false;
+    throw err;
+  }
+
+  let effectiveSourceText = extractRawSourceText(chapter.sourceText).trim();
+  if (!effectiveSourceText && chapter.cloudinaryUrl) {
+    console.log(`[QuestionGeneration] Checking & extracting source text from Cloudinary PDF for Chapter ${chapterNumber}...`);
+    effectiveSourceText = (await extractTextFromPdf(chapter.cloudinaryUrl) || '').trim();
+    if (effectiveSourceText) {
+      await Chapter.updateOne(
+        { _id: chapter._id },
+        { $set: { sourceText: effectiveSourceText } },
+      ).catch((err) => console.warn('[QuestionGeneration] Failed to cache extracted sourceText:', err.message));
+    }
+  }
+
+  if (!effectiveSourceText) {
+    const err = new Error('Is chapter ka study material database aur Cloudinary dono par available nahi hai, isliye AI test generate nahi ho sakta.');
+    err.statusCode = 422;
+    err.retryable = false;
+    throw err;
+  }
+
+  return { chapter, sourceText: effectiveSourceText };
+}
+
 function buildSourceTextExcerpt(sourceText) {
   const normalized = extractRawSourceText(sourceText).replace(/\s+/g, ' ').trim();
   if (!normalized) return '';
@@ -168,12 +214,10 @@ export async function queueOrGetChapterJob({
 
   if (job && job.status !== 'failed') {
     job = await GenerationJob.findByIdAndUpdate(job._id, {
-      $max: {
+      $set: {
         targetCount: targets.mcq,
         targetShortCount: targets.short,
         targetLongCount: targets.long,
-      },
-      $set: {
         status: job.status === 'completed' ? 'queued' : job.status,
         marksPerMcq: Number(marksPerMcq) || 1,
         shortMarks: Number(shortMarks) || 2,
@@ -217,12 +261,10 @@ export async function queueOrGetChapterJob({
       const existingJob = await GenerationJob.findOne({ jobKey });
       if (!existingJob) throw error;
       job = await GenerationJob.findByIdAndUpdate(existingJob._id, {
-        $max: {
+        $set: {
           targetCount: targets.mcq,
           targetShortCount: targets.short,
           targetLongCount: targets.long,
-        },
-        $set: {
           marksPerMcq: Number(marksPerMcq) || 1,
           shortMarks: Number(shortMarks) || 2,
           longMarks: Number(longMarks) || 5,
@@ -308,9 +350,12 @@ async function runWorker() {
         await runGenerationAndVerification(job);
       } catch (error) {
         const retryCount = Number(job.automaticRetryCount) || 0;
-        const nextRetryAt = getAutomaticGenerationRetryAt(retryCount, Date.now(), error.retryAfterMs);
+        const isNonRetryable = error?.retryable === false;
+        const nextRetryAt = isNonRetryable
+          ? null
+          : getAutomaticGenerationRetryAt(retryCount, Date.now(), error.retryAfterMs);
         const nextRetryCount = retryCount + 1;
-        const willRetry = nextRetryCount < MAX_AUTOMATIC_RETRIES;
+        const willRetry = !isNonRetryable && nextRetryCount < MAX_AUTOMATIC_RETRIES;
         const errorMessage = error instanceof Error ? error.message : String(error);
         console.error(
           `[QuestionGeneration] Job ${job._id} generation attempt ${nextRetryCount} failed; ${
@@ -407,7 +452,9 @@ async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, 
     
   const chapterSource = buildSourceTextExcerpt(sourceText);
   if (!chapterSource) {
-    throw new Error(`No extracted NCERT source text is available for ${chapterTitle}.`);
+    const sourceError = new Error(`No valid textbook source text is available for ${chapterTitle}. Add chapter source text or upload a valid PDF.`);
+    sourceError.retryable = false;
+    throw sourceError;
   }
 
   // Dynamic Language Instruction based on student's selected medium

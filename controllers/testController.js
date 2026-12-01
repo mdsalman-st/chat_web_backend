@@ -8,7 +8,7 @@ import TestAttempt from '../models/TestAttempt.js';
 import SubjectiveSubmission from '../models/SubjectiveSubmission.js';
 import Notification from '../models/Notification.js';
 import OfficialPaper from '../models/OfficialPaper.js';
-import { queueOrGetChapterJob } from '../services/questionGenerator.js';
+import { ensureChapterSourceAvailable, queueOrGetChapterJob } from '../services/questionGenerator.js';
 import { autoGenerateChapters } from '../services/chapterGenerator.js';
 import analysisQueue from '../services/analysisQueue.js';
 import { generatePdfToken, verifyPdfToken, buildTestReportPdf } from '../services/pdfService.js';
@@ -310,6 +310,23 @@ export async function prepareChapterQuestions(req, res) {
 
     const minStartCount = Math.max(1, Math.min(3, targetCount));
 
+    if (existingCount < targetCount) {
+      try {
+        await ensureChapterSourceAvailable({
+          boardCode,
+          classLevel,
+          stream,
+          subjectCode,
+          chapterNumber,
+          medium,
+        });
+      } catch (sourceErr) {
+        if (existingCount < minStartCount) {
+          return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
+        }
+      }
+    }
+
     const job = await queueOrGetChapterJob({
       boardCode,
       classLevel,
@@ -398,6 +415,24 @@ export async function prepareChapterMcqPractice(req, res) {
       type: 'mcq', isActive: true, status: 'verified',
     });
     const minStartCount = Math.min(3, MCQ_PRACTICE_QUESTION_COUNT);
+
+    if (existingCount < MCQ_PRACTICE_QUESTION_COUNT) {
+      try {
+        await ensureChapterSourceAvailable({
+          boardCode,
+          classLevel,
+          stream,
+          subjectCode,
+          chapterNumber,
+          medium,
+        });
+      } catch (sourceErr) {
+        if (existingCount < minStartCount) {
+          return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
+        }
+      }
+    }
+
     const job = await queueOrGetChapterJob({
       boardCode,
       classLevel,
@@ -966,8 +1001,10 @@ export async function flagQuestion(req, res) {
 export async function startTest(req, res) {
   try {
     const studentProf = req.user?.studentProfile || {};
-    const { subjectCode, chapterNumber, testType = 'chapter_practice', isHardMode = false, paperId, generationJobId } = req.body;
-    const isMcqPractice = testType === 'chapter_mcq_practice';
+    const { subjectCode, chapterNumber, isHardMode = false, paperId, generationJobId } = req.body;
+    const rawTestType = req.body.testType || 'chapter_practice';
+    const isMcqPractice = rawTestType === 'chapter_mcq_practice';
+    const testType = (!isMcqPractice && chapterNumber && !paperId) ? 'chapter_practice' : rawTestType;
 
     const boardCode = req.body.boardCode || studentProf.board || 'bseb';
     const classLevel = req.body.classLevel || studentProf.classLevel || '10';
@@ -1058,10 +1095,21 @@ export async function startTest(req, res) {
       const currentMcqQuestions = freshQuestions.filter((question) => question.type === 'mcq');
       const subjectiveQuestions = freshQuestions.filter((question) => question.type === 'short' || question.type === 'long');
 
+      const isOversizedChapterAttempt = testType === 'chapter_practice' && (
+        currentMcqQuestions.length > (Number(activePattern.mcqCount) || 40)
+        || Number(attempt.boardPatternSnapshot?.totalMarks) > 40
+      );
+
       if (currentMcqQuestions.length === 0 && subjectiveQuestions.length === 0) {
         console.warn(`[startTest] Attempt ${attempt._id} has 0 valid questions in DB. Abandoning stale attempt.`);
         attempt.status = 'abandoned';
         attempt.abandonReason = 'questions_missing';
+        await attempt.save();
+        attempt = null;
+      } else if (isOversizedChapterAttempt) {
+        console.warn(`[startTest] Attempt ${attempt._id} exceeds 40-mark chapter test pattern (${currentMcqQuestions.length} MCQs). Abandoning stale attempt.`);
+        attempt.status = 'abandoned';
+        attempt.abandonReason = 'pattern_updated_to_40_marks';
         await attempt.save();
         attempt = null;
       } else {
@@ -1189,8 +1237,8 @@ export async function startTest(req, res) {
       };
       questionTargets = {
         mcq: requiredMcqCount,
-        short: configuredTargets.short || questions.filter((question) => question.type === 'short').length,
-        long: configuredTargets.long || questions.filter((question) => question.type === 'long').length,
+        short: configuredTargets.short,
+        long: configuredTargets.long,
       };
       mcqQuestions = questions.filter((question) => question.type === 'mcq')
         .slice(0, questionTargets.mcq);
@@ -1207,13 +1255,20 @@ export async function startTest(req, res) {
       // --- CACHE MISS: Need to generate questions ---
       if (!chapterNumber) return res.status(404).json({ error: 'No questions available.' });
 
+      try {
+        await ensureChapterSourceAvailable({
+          boardCode,
+          classLevel,
+          stream,
+          subjectCode,
+          chapterNumber: Number(chapterNumber),
+          medium,
+        });
+      } catch (sourceErr) {
+        return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
+      }
+
       const generationMode = isMcqPractice ? 'mcq_practice' : 'board_exam';
-      const attemptedMcqCount = await Question.countDocuments({
-        boardCode: boardCode.toLowerCase(),
-        ...query,
-        type: 'mcq',
-        _id: { $in: Array.from(attemptedQuestionIds) },
-      });
 
       // The unique jobKey and worker lease ensure concurrent misses share one generation job.
       const generationJob = await queueOrGetChapterJob({
@@ -1225,7 +1280,9 @@ export async function startTest(req, res) {
         medium,
         isHardMode,
         generationMode,
-        targetCount: requiredMcqCount + attemptedMcqCount,
+        // Generate exactly the chapter pattern. Past attempted questions are
+        // excluded from selection, not added to the generation target.
+        targetCount: requiredMcqCount,
         targetShortCount: activePattern.hasShortAnswer ? activePattern.shortCount : 0,
         targetLongCount: activePattern.hasLongAnswer ? activePattern.longCount : 0,
         marksPerMcq: activePattern.marksPerMcq || 1,
@@ -1277,8 +1334,8 @@ export async function startTest(req, res) {
       };
       questionTargets = {
         mcq: requiredMcqCount,
-        short: configuredTargets.short || questions.filter((question) => question.type === 'short').length,
-        long: configuredTargets.long || questions.filter((question) => question.type === 'long').length,
+        short: configuredTargets.short,
+        long: configuredTargets.long,
       };
       mcqQuestions = questions.filter((question) => question.type === 'mcq')
         .slice(0, questionTargets.mcq);
