@@ -251,6 +251,7 @@ export async function queueOrGetChapterJob({
           automaticRetryCount: 0,
           emptyBatchCount: 0,
           nextRetryAt: null,
+          nonRetryable: false,
           startedAt: null,
           completedAt: null,
           error: null,
@@ -294,7 +295,12 @@ export async function recoverFailedActiveAttemptJobs() {
   if (!activeJobIds.length) return 0;
 
   const result = await GenerationJob.updateMany(
-    { _id: { $in: activeJobIds }, status: 'failed' },
+    {
+      _id: { $in: activeJobIds },
+      status: 'failed',
+      nonRetryable: { $ne: true },
+      error: { $not: /No valid textbook source text|study material.*available nahi|database mein available nahi/i },
+    },
     {
       $set: {
         status: 'queued',
@@ -368,6 +374,7 @@ async function runWorker() {
             status: willRetry ? 'queued' : 'failed',
             automaticRetryCount: nextRetryCount,
             nextRetryAt: willRetry ? nextRetryAt : null,
+            nonRetryable: isNonRetryable,
             error: errorMessage,
             progressMessage: willRetry
               ? `Question generation is temporarily unavailable. Automatically retrying in ${Math.ceil((nextRetryAt.getTime() - Date.now()) / 1000)} seconds. Existing questions are preserved.`

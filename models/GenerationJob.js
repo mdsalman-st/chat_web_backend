@@ -52,6 +52,7 @@ const generationJobSchema = new mongoose.Schema(
     automaticRetryCount: { type: Number, default: 0 },
     emptyBatchCount: { type: Number, default: 0 },
     nextRetryAt: { type: Date, default: null, index: true },
+    nonRetryable: { type: Boolean, default: false },
     error: { type: String, default: null },
     startedAt: { type: Date, default: null },
     completedAt: { type: Date, default: null },
