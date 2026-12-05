@@ -13,8 +13,8 @@ const BCRYPT_ROUNDS = 12;
 
 // NAYA: Strong Password Checker
 const isStrongPassword = (password) => {
-  const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/;
-  return regex.test(password);
+  return typeof password === 'string' && password.trim().length >= 6;
+  // Minimum 6 non-whitespace characters for student-friendly signup
 };
 
 function validateSignup({ name, email, phone, password }) {
@@ -24,7 +24,7 @@ function validateSignup({ name, email, phone, password }) {
   
   // NAYA: Apply Strong Password Check
   if (!password || !isStrongPassword(password)) {
-    return 'Password must be 8+ chars with at least 1 Uppercase, 1 Lowercase, 1 Number & 1 Special character (@$!%*?&#)';
+    return 'Password must be at least 6 characters long';
   }
   return null;
 }
@@ -264,7 +264,7 @@ export async function updateProfile(req, res) {
     if (password) {
       if (!isStrongPassword(password)) {
         return res.status(400).json({ 
-          error: 'Password must be 8+ chars with at least 1 Uppercase, 1 Lowercase, 1 Number & 1 Special character' 
+          error: 'Password must be at least 6 characters long' 
         });
       }
       
@@ -333,7 +333,7 @@ export async function resetPassword(req, res) {
 
     if (!isStrongPassword(newPassword)) {
       return res.status(400).json({
-        error: 'Password must be 8+ chars with at least 1 Uppercase, 1 Lowercase, 1 Number & 1 Special character (@$!%*?&#)'
+        error: 'Password must be at least 6 characters long'
       });
     }
 
@@ -486,7 +486,7 @@ export async function verifyPasswordOtp(req, res) {
 
     if (!isStrongPassword(newPassword)) {
       return res.status(400).json({
-        error: 'Password must be 8+ chars with at least 1 Uppercase, 1 Lowercase, 1 Number & 1 Special character'
+        error: 'Password must be at least 6 characters long'
       });
     }
 
