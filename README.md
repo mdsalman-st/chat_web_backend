@@ -80,6 +80,8 @@ Built with **Node.js + Express**, powered by **MongoDB Atlas** for data storage 
 ### 📝 Test Management
 - Board-aware test creation with official exam patterns
 - Strictly enforced 40-mark chapter tests and full-length mock tests
+- 100% chapter topic-coverage question bank with smart MCQ shuffling and automatic stop on student exit
+- Multi-field DB & Cloudinary mapping (`boardCode`/`board`, `classLevel`/`class`, `subjectCode`/`subject`, `chapterNumber`/`chapterNo`, `sourceText`/`extractedText`/`text`)
 - Source-availability guard before AI calls (blocks generation without spending API quota if DB & Cloudinary lack chapter source)
 - Coming Soon handling for non-CBSE board-specific language subjects until state textbooks are uploaded
 - Timed test sessions with auto-submission
