@@ -10,6 +10,7 @@ import {
   countQuestionsWithFallback,
   distinctQuestionsWithFallback,
   findChapterByScope,
+  findQuestionsWithFallback,
   getChapterSourceText,
   isSourceTextUsable,
 } from '../utils/bookScope.js';
