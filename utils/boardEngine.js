@@ -117,13 +117,16 @@ const SUBJECT_ALIASES = {
   pol: ['pol', 'political science', 'political_science'],
   psy: ['psy', 'psychology'],
   soc: ['soc', 'sociology'],
+  evs: ['evs', 'the world around us', 'environmental studies'],
+  cs: ['cs', 'computer science', 'computer_science'],
+  pe: ['pe', 'physical education', 'physical_education'],
 };
 
 function escapeRegex(value) {
   return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function buildSubjectFilter(subjectCode) {
+function buildSubjectCondition(subjectCode) {
   const raw = String(subjectCode || '').trim().toLowerCase();
   const aliases = SUBJECT_ALIASES[raw] || [raw];
   const regexes = aliases.map((alias) => new RegExp(`^${escapeRegex(alias)}$`, 'i'));
@@ -135,6 +138,62 @@ function buildSubjectFilter(subjectCode) {
   };
 }
 
+function buildClassCondition(classLevel) {
+  const str = String(classLevel || '').trim();
+  const num = Number(str);
+  const values = Number.isFinite(num) ? [str, num] : [str];
+  return {
+    $or: [
+      { classLevel: { $in: values } },
+      { class: { $in: values } },
+    ],
+  };
+}
+
+function buildChapterNumberCondition(chapterNumber) {
+  const num = Number(chapterNumber);
+  const str = String(chapterNumber).trim();
+  const values = Number.isFinite(num) ? [num, str] : [str];
+  return {
+    $or: [
+      { chapterNumber: { $in: values } },
+      { chapterNo: { $in: values } },
+      { sourceChapterNumber: { $in: values } },
+    ],
+  };
+}
+
+function buildBoardCondition(boardCode) {
+  const code = String(boardCode || '').trim().toLowerCase();
+  const codeRegex = new RegExp(`^${escapeRegex(code)}$`, 'i');
+  if (code === 'ncert_default') {
+    return {
+      $or: [
+        { boardCode: codeRegex },
+        { board: /^ncert$/i },
+      ],
+    };
+  }
+  return {
+    $or: [
+      { boardCode: codeRegex },
+      { board: codeRegex },
+    ],
+  };
+}
+
+function buildChapterBaseAndConditions({ classLevel, subjectCode, chapterNumber = null }) {
+  const conditions = [
+    buildClassCondition(classLevel),
+    buildSubjectCondition(subjectCode),
+    { isActive: { $ne: false } },
+  ];
+  if (chapterNumber !== null && chapterNumber !== undefined) {
+    conditions.push(buildChapterNumberCondition(chapterNumber));
+  }
+  return conditions;
+}
+
 function buildStreamValues(stream) {
   const raw = String(stream || '').trim().toLowerCase();
   if (!raw) return [];
@@ -143,31 +202,40 @@ function buildStreamValues(stream) {
   return [...new Set(candidates)].map((val) => new RegExp(`^${escapeRegex(val)}$`, 'i'));
 }
 
+function resolveChapterNumber(chapter) {
+  const n = Number(chapter?.chapterNumber ?? chapter?.chapterNo ?? chapter?.sourceChapterNumber ?? 0);
+  return Number.isFinite(n) ? n : 0;
+}
+
 function preferredChapters(chapters, medium) {
   const targetMedium = String(medium || '').toLowerCase();
   const byChapterNumber = new Map();
   for (const chapter of chapters) {
-    const current = byChapterNumber.get(chapter.chapterNumber);
+    const chNum = resolveChapterNumber(chapter);
+    const normalizedChapter = chapter.chapterNumber != null ? chapter : { ...chapter, chapterNumber: chNum };
+    const current = byChapterNumber.get(chNum);
     const chMed = String(chapter.medium || '').toLowerCase();
     const curMed = String(current?.medium || '').toLowerCase();
     const rank = chMed === targetMedium ? 2 : chMed === 'both' ? 1 : 0;
     const currentRank = current
       ? (curMed === targetMedium ? 2 : curMed === 'both' ? 1 : 0)
       : -1;
-    if (rank > currentRank) byChapterNumber.set(chapter.chapterNumber, chapter);
+    if (rank > currentRank) byChapterNumber.set(chNum, normalizedChapter);
   }
-  return [...byChapterNumber.values()].sort((a, b) => a.chapterNumber - b.chapterNumber);
+  return [...byChapterNumber.values()].sort((a, b) => resolveChapterNumber(a) - resolveChapterNumber(b));
 }
 
-async function findChaptersForBoard({ boardCode, query, medium }) {
+async function findChaptersForBoard({ boardCode, andConditions, medium }) {
   const mediumRegex = new RegExp(`^${escapeRegex(medium)}$`, 'i');
   const bothRegex = /^both$/i;
   const chapters = await Chapter.find({
-    boardCode: new RegExp(`^${escapeRegex(boardCode)}$`, 'i'),
-    ...query,
-    medium: { $in: [mediumRegex, bothRegex, null] },
+    $and: [
+      buildBoardCondition(boardCode),
+      ...andConditions,
+      { medium: { $in: [mediumRegex, bothRegex, null] } },
+    ],
   })
-    .sort({ chapterNumber: 1 })
+    .sort({ chapterNumber: 1, chapterNo: 1 })
     .lean();
   return preferredChapters(chapters, medium);
 }
@@ -194,15 +262,12 @@ export async function getChapterForMedium({
   const normalizedMedium = normalizeMedium(medium);
   if (!normalizedMedium) throw new Error(`Unsupported medium: ${medium}`);
 
-  const baseQuery = {
-    classLevel: String(classLevel),
-    ...buildSubjectFilter(subjectCode),
-    chapterNumber: Number(chapterNumber),
-    isActive: true,
-  };
+  const baseConditions = buildChapterBaseAndConditions({ classLevel, subjectCode, chapterNumber });
   const streamRegexes = buildStreamValues(stream);
-  const queryWithStream = streamRegexes.length ? { ...baseQuery, stream: { $in: streamRegexes } } : baseQuery;
-  const queryNoStream = { ...baseQuery, stream: { $in: [null, undefined, ''] } };
+  const withStreamConditions = streamRegexes.length
+    ? [...baseConditions, { stream: { $in: streamRegexes } }]
+    : baseConditions;
+  const noStreamConditions = [...baseConditions, { stream: { $in: [null, undefined, ''] } }];
 
   const normalizedBoardCode = String(boardCode).toLowerCase().trim();
   const boardCodes = allowsNcertFallback(normalizedBoardCode, subjectCode)
@@ -211,12 +276,12 @@ export async function getChapterForMedium({
 
   const candidates = [];
   for (const code of boardCodes) {
-    candidates.push(...await findChaptersForBoard({ boardCode: code, query: queryWithStream, medium: normalizedMedium }));
+    candidates.push(...await findChaptersForBoard({ boardCode: code, andConditions: withStreamConditions, medium: normalizedMedium }));
   }
 
   if (candidates.length === 0 && stream) {
     for (const code of boardCodes) {
-      candidates.push(...await findChaptersForBoard({ boardCode: code, query: queryNoStream, medium: normalizedMedium }));
+      candidates.push(...await findChaptersForBoard({ boardCode: code, andConditions: noStreamConditions, medium: normalizedMedium }));
     }
   }
   return preferredChapters(candidates, normalizedMedium)[0] || null;
@@ -233,23 +298,20 @@ export async function getChaptersForSubject({
   const normalizedMedium = normalizeMedium(medium);
   if (!normalizedMedium) throw new Error(`Unsupported medium: ${medium}`);
 
-  const baseQuery = {
-    classLevel: String(classLevel),
-    ...buildSubjectFilter(subjectCode),
-    isActive: true,
-  };
-
+  const baseConditions = buildChapterBaseAndConditions({ classLevel, subjectCode });
   const normalizedBoardCode = String(boardCode).toLowerCase().trim();
 
   // Build query WITH stream first, then fallback to WITHOUT stream (for common subjects like Hindi/English)
   const streamRegexes = buildStreamValues(stream);
-  const queryWithStream = streamRegexes.length ? { ...baseQuery, stream: { $in: streamRegexes } } : baseQuery;
-  const queryNoStream = { ...baseQuery, stream: { $in: [null, undefined, ''] } };
+  const withStreamConditions = streamRegexes.length
+    ? [...baseConditions, { stream: { $in: streamRegexes } }]
+    : baseConditions;
+  const noStreamConditions = [...baseConditions, { stream: { $in: [null, undefined, ''] } }];
 
   // First try board-specific chapters with stream
   let boardChapters = await findChaptersForBoard({
     boardCode: normalizedBoardCode,
-    query: queryWithStream,
+    andConditions: withStreamConditions,
     medium: normalizedMedium,
   });
 
@@ -257,7 +319,7 @@ export async function getChaptersForSubject({
   if (boardChapters.length === 0 && stream) {
     boardChapters = await findChaptersForBoard({
       boardCode: normalizedBoardCode,
-      query: queryNoStream,
+      andConditions: noStreamConditions,
       medium: normalizedMedium,
     });
   }
@@ -267,13 +329,13 @@ export async function getChaptersForSubject({
   if (allowsNcertFallback(normalizedBoardCode, subjectCode)) {
     fallbackChapters = await findChaptersForBoard({
       boardCode: 'ncert_default',
-      query: queryWithStream,
+      andConditions: withStreamConditions,
       medium: normalizedMedium,
     });
     if (fallbackChapters.length === 0 && stream) {
       fallbackChapters = await findChaptersForBoard({
         boardCode: 'ncert_default',
-        query: queryNoStream,
+        andConditions: noStreamConditions,
         medium: normalizedMedium,
       });
     }
