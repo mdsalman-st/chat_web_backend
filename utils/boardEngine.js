@@ -144,13 +144,14 @@ export async function getChapterForMedium({
   const normalizedMedium = normalizeMedium(medium);
   if (!normalizedMedium) throw new Error(`Unsupported medium: ${medium}`);
 
-  const query = {
+  const baseQuery = {
     classLevel: String(classLevel),
     subjectCode: String(subjectCode).toLowerCase().trim(),
     chapterNumber: Number(chapterNumber),
     isActive: true,
   };
-  if (stream) query.stream = stream;
+  const queryWithStream = stream ? { ...baseQuery, stream } : baseQuery;
+  const queryNoStream = { ...baseQuery, stream: { $in: [null, undefined, ''] } };
 
   const normalizedBoardCode = String(boardCode).toLowerCase().trim();
   const boardCodes = allowsNcertFallback(normalizedBoardCode, subjectCode)
@@ -159,7 +160,13 @@ export async function getChapterForMedium({
 
   const candidates = [];
   for (const code of boardCodes) {
-    candidates.push(...await findChaptersForBoard({ boardCode: code, query, medium: normalizedMedium }));
+    candidates.push(...await findChaptersForBoard({ boardCode: code, query: queryWithStream, medium: normalizedMedium }));
+  }
+
+  if (candidates.length === 0 && stream) {
+    for (const code of boardCodes) {
+      candidates.push(...await findChaptersForBoard({ boardCode: code, query: queryNoStream, medium: normalizedMedium }));
+    }
   }
   return preferredChapters(candidates, normalizedMedium)[0] || null;
 }
