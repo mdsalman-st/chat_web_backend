@@ -1,0 +1,247 @@
+=====================================================
+📊 MONGODB CHAPTERS AUDIT REPORT (Total: 1196 Docs)
+=====================================================
+
+1️⃣ FIELDS & DATA TYPES:
+   - _id: [object]
+   - chapterNumber: [number]
+   - medium: [string]
+   - classLevel: [string]
+   - boardCode: [string]
+   - subjectCode: [string]
+   - board: [string]
+   - chapterName: [string]
+   - chapterNo: [number]
+   - class: [number]
+   - cloudinaryPublicId: [string]
+   - cloudinaryUrl: [string]
+   - createdAt: [object]
+   - extractedText: [string]
+   - hindiTitle: [string]
+   - isActive: [boolean]
+   - isLive: [boolean]
+   - isPublished: [boolean]
+   - ncertBookCode: [string]
+   - needsOCR: [boolean]
+   - order: [number]
+   - phaseCutoff: [string]
+   - source: [string]
+   - sourceChapterNumber: [number]
+   - sourceText: [string]
+   - stream: [string]
+   - subject: [string]
+   - textLength: [number]
+   - textbookTitle: [string]
+   - title: [string]
+   - updatedAt: [object]
+   - pdfUrl: [string]
+   - syllabusType: [string]
+   - text: [string]
+   - isLargeFileSaved: [boolean]
+
+2️⃣ SUBJECT-WISE BREAKDOWN (All 1.2K Docs):
+-----------------------------------------------------
+Board: ncert_default | Class: 6 | Subject: eng | Medium: English
+   -> Count: 5 | Chapters: [1, 2, 3, 4, 5]
+Board: ncert_default | Class: 6 | Subject: hin | Medium: Hindi
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 6 | Subject: math | Medium: English
+   -> Count: 10 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Board: ncert_default | Class: 6 | Subject: math | Medium: Hindi
+   -> Count: 10 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Board: ncert_default | Class: 6 | Subject: sci | Medium: English
+   -> Count: 12 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+Board: ncert_default | Class: 6 | Subject: sci | Medium: Hindi
+   -> Count: 12 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+Board: ncert_default | Class: 6 | Subject: sst | Medium: English
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 6 | Subject: sst | Medium: Hindi
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 7 | Subject: eng | Medium: English
+   -> Count: 5 | Chapters: [1, 2, 3, 4, 5]
+Board: ncert_default | Class: 7 | Subject: hin | Medium: Hindi
+   -> Count: 10 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Board: ncert_default | Class: 7 | Subject: sci | Medium: English
+   -> Count: 12 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+Board: ncert_default | Class: 7 | Subject: sci | Medium: Hindi
+   -> Count: 12 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+Board: ncert_default | Class: 8 | Subject: eng | Medium: English
+   -> Count: 5 | Chapters: [1, 2, 3, 4, 5]
+   -> ⚠️ Missing Text: 2, Missing URL: 0
+Board: ncert_default | Class: 8 | Subject: hin | Medium: Hindi
+   -> Count: 10 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Board: ncert_default | Class: 8 | Subject: sci | Medium: English
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 8 | Subject: sci | Medium: Hindi
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 8 | Subject: sst | Medium: Hindi
+   -> Count: 7 | Chapters: [1, 2, 3, 4, 5, 6, 7]
+   -> ⚠️ Missing Text: 1, Missing URL: 0
+Board: ncert_default | Class: 9 | Subject: eng | Medium: English
+   -> Count: 8 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8]
+Board: ncert_default | Class: 9 | Subject: hin | Medium: Hindi
+   -> Count: 12 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+Board: ncert_default | Class: 9 | Subject: math | Medium: Hindi
+   -> Count: 8 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8]
+Board: ncert_default | Class: 9 | Subject: sci | Medium: English
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 9 | Subject: sci | Medium: Hindi
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 10 | Subject: eng | Medium: English
+   -> Count: 25 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26]
+Board: ncert_default | Class: 10 | Subject: hin | Medium: Hindi
+   -> Count: 32 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+Board: ncert_default | Class: 10 | Subject: math | Medium: English
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 10 | Subject: math | Medium: Hindi
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 10 | Subject: sci | Medium: English
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 10 | Subject: sci | Medium: Hindi
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 10 | Subject: sst | Medium: English
+   -> Count: 22 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+Board: ncert_default | Class: 10 | Subject: sst | Medium: Hindi
+   -> Count: 22 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+Board: ncert_default | Class: 11 | Subject: acc | Medium: English
+   -> Count: 9 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Board: ncert_default | Class: 11 | Subject: acc | Medium: Hindi
+   -> Count: 9 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Board: ncert_default | Class: 11 | Subject: bio | Medium: English
+   -> Count: 19 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+Board: ncert_default | Class: 11 | Subject: bio | Medium: Hindi
+   -> Count: 19 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+Board: ncert_default | Class: 11 | Subject: bst | Medium: English
+   -> Count: 11 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+Board: ncert_default | Class: 11 | Subject: bst | Medium: Hindi
+   -> Count: 11 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+Board: ncert_default | Class: 11 | Subject: chem | Medium: English
+   -> Count: 9 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Board: ncert_default | Class: 11 | Subject: chem | Medium: Hindi
+   -> Count: 9 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Board: ncert_default | Class: 11 | Subject: eco | Medium: English
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 11 | Subject: eco | Medium: Hindi
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 11 | Subject: eng | Medium: English
+   -> Count: 35 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 28, 29, 30, 31, 32, 33, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+Board: ncert_default | Class: 11 | Subject: geo | Medium: English
+   -> Count: 26 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+Board: ncert_default | Class: 11 | Subject: geo | Medium: Hindi
+   -> Count: 26 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+Board: ncert_default | Class: 11 | Subject: hin | Medium: Hindi
+   -> Count: 39 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+Board: ncert_default | Class: 11 | Subject: hist | Medium: English
+   -> Count: 7 | Chapters: [1, 2, 3, 4, 5, 6, 7]
+Board: ncert_default | Class: 11 | Subject: hist | Medium: Hindi
+   -> Count: 7 | Chapters: [1, 2, 3, 4, 5, 6, 7]
+Board: ncert_default | Class: 11 | Subject: math | Medium: English
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 11 | Subject: math | Medium: Hindi
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 11 | Subject: phy | Medium: English
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 11 | Subject: phy | Medium: Hindi
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 11 | Subject: pol | Medium: English
+   -> Count: 18 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+Board: ncert_default | Class: 11 | Subject: pol | Medium: Hindi
+   -> Count: 18 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+Board: ncert_default | Class: 11 | Subject: psy | Medium: English
+   -> Count: 8 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8]
+Board: ncert_default | Class: 11 | Subject: psy | Medium: Hindi
+   -> Count: 8 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8]
+Board: ncert_default | Class: 11 | Subject: soc | Medium: English
+   -> Count: 10 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Board: ncert_default | Class: 11 | Subject: soc | Medium: Hindi
+   -> Count: 10 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Board: ncert_default | Class: 12 | Subject: acc | Medium: English
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 12 | Subject: acc | Medium: Hindi
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 12 | Subject: bio | Medium: English
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 12 | Subject: bio | Medium: Hindi
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 12 | Subject: bst | Medium: English
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 12 | Subject: bst | Medium: Hindi
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 12 | Subject: chem | Medium: English
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 12 | Subject: chem | Medium: Hindi
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 12 | Subject: eco | Medium: English
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 12 | Subject: eco | Medium: Hindi
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Board: ncert_default | Class: 12 | Subject: eng | Medium: English
+   -> Count: 26 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 21, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+Board: ncert_default | Class: 12 | Subject: geo | Medium: English
+   -> Count: 20 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+Board: ncert_default | Class: 12 | Subject: geo | Medium: Hindi
+   -> Count: 20 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+Board: ncert_default | Class: 12 | Subject: hin | Medium: Hindi
+   -> Count: 34 | Chapters: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
+Board: ncert_default | Class: 12 | Subject: hist | Medium: English
+   -> Count: 15 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Board: ncert_default | Class: 12 | Subject: hist | Medium: Hindi
+   -> Count: 15 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Board: ncert_default | Class: 12 | Subject: math | Medium: English
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 12 | Subject: math | Medium: Hindi
+   -> Count: 13 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+Board: ncert_default | Class: 12 | Subject: phy | Medium: English
+   -> Count: 14 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Board: ncert_default | Class: 12 | Subject: phy | Medium: Hindi
+   -> Count: 15 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Board: ncert_default | Class: 12 | Subject: pol | Medium: English
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17]
+Board: ncert_default | Class: 12 | Subject: pol | Medium: Hindi
+   -> Count: 16 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17]
+Board: ncert_default | Class: 12 | Subject: psy | Medium: English
+   -> Count: 9 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Board: ncert_default | Class: 12 | Subject: psy | Medium: Hindi
+   -> Count: 9 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Board: ncert_default | Class: 12 | Subject: soc | Medium: English
+   -> Count: 15 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Board: ncert_default | Class: 12 | Subject: soc | Medium: Hindi
+   -> Count: 15 | Chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+
+3️⃣ SAMPLE DOCUMENT STRUCTURE (Without extractedText):
+-----------------------------------------------------
+{
+  "_id": "6b09a1935c70264626d0fc99",
+  "chapterNumber": 1,
+  "medium": "English",
+  "classLevel": "10",
+  "boardCode": "ncert_default",
+  "subjectCode": "math",
+  "board": "NCERT",
+  "chapterName": "Mathematics - Chapter 1",
+  "chapterNo": 1,
+  "class": 10,
+  "cloudinaryPublicId": "nexus/ncert/mathematics10english01",
+  "cloudinaryUrl": "https://res.cloudinary.com/w47pqerg/raw/upload/v1795793298/nexus/ncert/mathematics10english01",
+  "createdAt": "2026-11-27T15:28:19.870Z",
+  "hindiTitle": "",
+  "isActive": true,
+  "isLive": true,
+  "isPublished": true,
+  "ncertBookCode": "jemh1",
+  "needsOCR": false,
+  "order": 1,
+  "phaseCutoff": "annual",
+  "source": "ncert",
+  "sourceChapterNumber": 1,
+  "sourceText": "REAL N\nUMBERS1\n1\n1.1Introduction\nIn Class IX, you began your exploration of the world of real numbers and encountered\nirrational numbers. We continue our discussion on real numbers in this chapter. We\nbegin with very important properties of positive integers in Sections 1.2, namely the\nEuclid’s division algorithm and the Fundamental Theorem of Arithmetic.\nEuclid’s division algorithm, as the name suggests, has to do with divisibility of\nintegers. Stated simply, it says any positive integer a can be divided by another positive\ninteger b in such a way that it leaves a remainder r that is smaller than b. Many of you\nprobably recognise this as the usual long division process. Although this result is quite\neasy to state and understand, it has many applications related to the divisibility properties\nof integers. We touch upon a few of them, and use it mainly to compute the HCF of\ntwo positive integers.\nThe Fundamental Theorem of Arithmetic, on the other hand, has to do something\nwith multiplication of positive integers. You already know that every composite number\ncan be expressed as a product of primes in a unique way—this important fact is the\nFundamental Theorem of Arithmetic. Again, while it is a result that is easy to state and\nunderstand, it has some very deep and significant applications in the field of mathematics.\nWe use the Fundamental Theorem of Arithmetic for two main applications. First, we\nuse it to prove the irrationality of many of the numbers you studied in Class IX, such as\n2 ,    3\n and \n5\n. Second, we apply this theorem to explore when exactly the decimal\nexpansion  of  a  rational  number,  say  \n(0)\np\nq\nq\n\n,  is  terminating  and  when  it  is  non-\nterminating repeating. We do so by looking at the prime factorisation of the denominator\nq of \np\nq\n. You will see that the prime factorisation of q will completely reveal the nature\nof the decimal expansion of \np\nq\n.\nSo let us begin our exploration.\nREAL NUMBERS\nReprint 2026-27\n\n2MATHEMATICS\n1.2The Fundamental Theorem of Arithmetic\nIn  your  earlier  classes,  you  have  seen  that  any  natural  number  can  be  written  as  a\nproduct of its prime factors. For instance, 2 = 2, 4 = 2 × 2, 253 = 11 × 23, and so on.\nNow, let us try and look at natural numbers from the other direction. That is, can any\nnatural number be obtained by multiplying prime numbers? Let us see.\nTake any collection of prime numbers, say 2, 3, 7, 11 and 23. If we multiply\nsome or all of these numbers, allowing them to repeat as many times as we wish,\nwe can produce a large collection of positive integers (In fact, infinitely many).\nLet us list a few :\n7 × 11 × 23 = 17713 × 7 × 11 × 23 = 5313\n2 × 3 × 7 × 11 × 23 = 106262\n3\n × 3 × 7\n3\n = 8232\n2\n2\n × 3 × 7 × 11 × 23 = 21252\nand so on.\nNow, let us suppose your collection of primes includes all the possible primes.\nWhat is your guess about the size of this collection? Does it contain only a finite\nnumber of integers, or infinitely many? Infact, there are infinitely many primes. So,\nif  we  combine  all  these  primes  in  all  possible  ways,  we  will  get  an  infinite\ncollection of numbers, all\nthe primes and all possible\nproducts  of  primes.  The\nquestion  is  –  can  we\nproduce all the composite\nnumbers this way? What\ndo  you  think?  Do  you\nthink that there may be a\ncomposite number which\nis  not  the  product  of\npowers    of    primes?\nBefore  we  answer  this,\nlet  us  factorise  positive\nintegers,  that  is,  do  the\nopposite of what we have\ndone so far.\nWe are going to use\nthe factor tree with which\nyou are all familiar. Let us\ntake  some  large  number,\nsay, 32760, and factorise\nit as shown.\nReprint 2026-27\n\nREAL NUMBERS3\nCarl  Friedrich  Gauss\n(1777  –  1855)\nAn equivalent version of Theorem 1.2 was probably\nfirst recorded as Proposition 14 of Book IX in Euclid’s\nElements,  before  it  came  to  be  known  as  the\nFundamental Theorem of Arithmetic. However, the\nfirst correct proof was given by Carl Friedrich Gauss\nin  his  Disquisitiones  Arithmeticae.\nCarl Friedrich Gauss is often referred to as the ‘Prince\nof Mathematicians’ and is considered one of the three\ngreatest  mathematicians  of  all  time,  along  with\nArchimedes and Newton. He has made fundamental\ncontributions to both mathematics and science.\nSo we have factorised 32760 as 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13 as a product of\nprimes, i.e., 32760 = 2\n3\n × 3\n2\n × 5 × 7 × 13 as a product of powers of primes. Let us try\nanother number, say, 123456789. This can be written as 3\n2\n × 3803 × 3607. Of course,\nyou have to check that 3803 and 3607 are primes! (Try it out for several other natural\nnumbers yourself.)   This leads us to a conjecture that every composite number can be\nwritten as the product of powers of primes. In fact, this statement is true, and is called\nthe Fundamental Theorem of Arithmetic because of its basic crucial importance\nto the study of integers. Let us now formally state this theorem.\nTheorem  1.1  (Fundamental  Theorem  of  Arithmetic)  :  Every  composite\nnumber can be expressed (factorised) as a product of primes, and this factorisation\nis  unique,  apart  from  the  order  in  which  the  prime  factors  occur.\nThe Fundamental Theorem of Arithmetic says that every composite number can\nbe  factorised  as  a  product  of  primes.  Actually  it  says  more.  It  says  that  given  any\ncomposite number it can be factorised as a product of prime numbers in a ‘unique’\nway, except for the order in which the primes occur. That is, given any composite\nnumber there is one and only one way to write it as a product of primes, as long as we\nare  not  particular  about  the  order  in  which  the  primes  occur.  So,  for  example,  we\nregard 2 × 3 × 5 × 7 as the same as 3 × 5 × 7 × 2, or any other possible order in which\nthese primes are written. This fact is also stated in the following form:\nThe  prime  factorisation  of  a  natural  number  is  unique,  except  for  the  order\nof  its  factors.\nReprint 2026-27\n\n4MATHEMATICS\nIn general, given a composite number x, we factorise it as x = p\n1\np\n2\n ... p\nn\n, where\np\n1\n, p\n2\n,..., p\nn\n are  primes  and  written  in  ascending  order,  i.e.,  p\n1\n  p\n2\n . . .  p\nn\n. If we combine the same primes, we will get powers of primes. For example,\n32760 = 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13 = 2\n3\n × 3\n2\n × 5 × 7 × 13\nOnce we have decided that the order will be ascending, then the way the number\nis factorised, is unique.\nThe  Fundamental  Theorem  of  Arithmetic  has  many  applications,  both  within\nmathematics and in other fields. Let us look at some examples.\nExample 1 : Consider the numbers 4\nn\n, where n is a natural number. Check whether\nthere is any value of n for which 4\nn\n ends with the digit zero.\nSolution : If the number 4\nn\n, for any n, were to end with the digit zero, then it would be\ndivisible by 5. That is, the prime factorisation of 4\nn\n would contain the prime 5. This is\nnot possible because 4\nn\n = (2)\n2n\n; so the only prime in the factorisation of 4\nn\n is 2. So, the\nuniqueness of the Fundamental Theorem of Arithmetic guarantees that there are no\nother primes in the factorisation of 4\nn\n. So, there is no natural number n for which 4\nn\nends with the digit zero.\nYou have already learnt how to find the HCF and LCM of two positive integers\nusing the Fundamental Theorem of Arithmetic in earlier classes, without realising it!\nThis method is also called the prime factorisation method. Let us recall this method\nthrough an example.\nExample 2 : Find the LCM and HCF  of 6 and 20 by the prime factorisation method.\nSolution : We have :6 = 2\n1\n × 3\n1\nand  20 = 2 × 2 × 5 = 2\n2\n × 5\n1\n.\nYou can find HCF(6, 20) = 2 and LCM(6, 20) = 2 × 2 × 3 × 5 = 60, as done in your\nearlier  classes.\nNote that HCF(6, 20) = 2\n1\n =Product  of  the  smallest  power  of  each  common\nprime  factor  in  the  numbers.\nLCM (6, 20) = 2\n2\n × 3\n1\n × 5\n1\n =Product of the greatest power of each prime factor,\ninvolved  in  the  numbers.\nFrom the example above, you might have noticed that HCF(6, 20) × LCM(6, 20)\n=  6  ×  20.  In  fact,  we  can  verify  that  for  any  two  positive  integers  a  and  b,\nHCF (a, b) × LCM (a, b) = a × b. We can use this result to find the LCM of two\npositive integers, if we have already found the HCF of the two positive integers.\nExample 3: Find the HCF of 96 and 404 by the prime factorisation method. Hence,\nfind their LCM.\nReprint 2026-27\n\nREAL NUMBERS5\nSolution : The prime factorisation of 96 and 404 gives :\n96 = 2\n5\n × 3,  404 = 2\n2\n × 101\nTherefore, the HCF of these two integers is 2\n2\n = 4.\nAlso,LCM (96, 404) =\n96    40496    404\n9696\nHCF(96, 404)4\n\n\nExample 4 : Find the HCF and LCM of 6, 72 and 120, using the prime factorisation\nmethod.\nSolution : We have :\n6 = 2 × 3,72 \n= 2\n3\n × 3\n2\n, 120 = 2\n3\n × 3 × 5\nHere, 2\n1\n and 3\n1\n are the smallest powers of the common factors 2 and 3, respectively.\nSo,HCF (6, 72, 120) =  2\n1\n × 3\n1\n = 2 × 3 = 6\n2\n3\n, 3\n2\n and 5\n1\n are the greatest powers of the prime factors 2, 3 and 5 respectively\ninvolved in the three numbers.\nSo,LCM (6, 72, 120) =  2\n3 \n× 3\n2\n × 5\n1\n = 360\nRemark  : Notice,  6  ×  72  ×  120    HCF  (6,  72,  120)  ×  LCM  (6,  72,  120).  So,  the\nproduct of three numbers is not equal to the product of their HCF and LCM.\nEXERCISE  1.1\n1.Express each number as a product of its prime factors:\n(i)   140(ii)  156(iii)3825(iv)  5005(v)  7429\n2.Find the LCM and HCF of the following pairs of integers and verify that LCM × HCF =\nproduct of the two numbers.\n(i)   26 and 91(ii)510 and 92(iii)336 and 54\n3.Find the LCM and HCF of the following integers by applying the prime factorisation\nmethod.\n(i)   12, 15 and 21(ii)  17, 23 and 29(iii)  8, 9 and 25\n4.Given that HCF (306, 657) = 9, find LCM (306, 657).\n5.Check whether 6\nn\n can end with the digit 0 for any natural number n.\n6.Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.\n7.There is a circular path around a sports field. Sonia takes 18 minutes to drive one round\nof the field, while Ravi takes 12 minutes for the same. Suppose they both start at the\nReprint 2026-27\n\n6MATHEMATICS\n* Not from the examination point of view.\nsame point and at the same time, and go in the same direction. After how many minutes\nwill they meet again at the starting point?\n1.3Revisiting Irrational Numbers\nIn Class IX, you were introduced to irrational numbers and many of their properties.\nYou studied about their existence and how the rationals and the irrationals together\nmade up the real numbers. You even studied how to locate irrationals on the number\nline. However, we did not prove that they were irrationals. In this section, we will\nprove that \n2 ,3 ,5\n and, in general, \np\n is irrational, where p is a prime. One of\nthe theorems, we use in our proof, is the Fundamental Theorem of Arithmetic.\nRecall, a number ‘s’ is called irrational if it cannot be written in the form \n,\np\nq\nwhere  p  and  q  are  integers  and  q  ¹  0.  Some  examples  of  irrational  numbers,  with\nwhich you are already familiar, are :\n2\n,\n2,    3 ,   15 ,   ,0.10110111011110 . . .\n3\n \n, etc.\nBefore we prove that \n2\n is irrational, we need the following theorem, whose\nproof is based on the Fundamental Theorem of Arithmetic.\nTheorem  1.2  :  Let  p  be  a  prime  number.  If  p  divides  a\n2\n,  then  p  divides  a,  where\na  is  a  positive  integer.\n*Proof : Let the prime factorisation of a be as follows :\na = p\n1\np\n2\n . . . p\nn\n, where p\n1\n,p\n2\n, . . ., p\nn\n are primes, not necessarily distinct.\nTherefore,  a\n2\n  =  (p\n1\np\n2\n  .  .  .  p\nn\n)(p\n1\np\n2\n  .  .  .  p\nn\n)  =  p\n2\n1\np\n2\n2\n  .  .  .  p\n2\nn\n.\nNow, we are given that p divides a\n2\n. Therefore, from the Fundamental Theorem of\nArithmetic,  it  follows  that  p  is  one  of  the  prime  factors  of  a\n2\n.  However,  using  the\nuniqueness part of the Fundamental Theorem of Arithmetic, we realise that the only\nprime factors of a\n2\n are p\n1\n, p\n2\n, . . ., p\nn\n. So p is one of p\n1\n, p\n2\n, . . ., p\nn\n.\nNow, since a = p\n1\n p\n2\n . . . p\nn\n, p divides a.\nWe are now ready to give a proof that \n2\n is irrational.\nThe proof is based on a technique called ‘proof by contradiction’. (This technique is\ndiscussed in some detail in Appendix 1).\nTheorem  1.3  :  \n2\n  is  irrational.\nProof : Let us assume, to the contrary, that \n2\n is rational.\nReprint 2026-27\n\nREAL N\nUMBERS7\nSo, we can find integers r and s (¹ 0) such that \n2\n = \nr\ns\n.\nSuppose r and s have a common factor other than 1. Then, we divide by the common\nfactor to get \n,\n2\na\nb\n\n where a and b are coprime.\nSo, b\n2\n = a.\nSquaring on both sides and rearranging, we get 2b\n2\n = a\n2\n. Therefore, 2 divides a\n2\n.\nNow, by Theorem 1.2, it follows that 2 divides a.\nSo, we can write a = 2c for some integer c.\nSubstituting for a, we get 2b\n2\n = 4c\n2\n, that is, b\n2\n = 2c\n2\n.\nThis means that 2 divides b\n2\n, and so 2 divides b (again using Theorem 1.2 with p = 2).\nTherefore, a and b have at least 2 as a common factor.\nBut this contradicts the fact that a and b have no common factors other than 1.\nThis contradiction has arisen because of our incorrect assumption that \n2\n is rational.\nSo, we conclude that \n2\n is irrational.\nExample 5 : Prove that \n3\n is irrational.\nSolution : Let us assume, to the contrary, that \n3\n is rational.\nThat is, we can find integers a and b (¹ 0) such that \n3\n = \na\nb\n\nSuppose  a  and  b  have  a  common  factor  other  than  1,  then  we  can  divide  by  the\ncommon factor, and assume that a and b are coprime.\nSo, \n3ba \nSquaring on both sides, and rearranging, we get 3b\n2\n = a\n2\n.\nTherefore, a\n2\n is divisible by 3, and by Theorem 1.2, it follows that a is also divisible\nby 3.\nSo, we can write a = 3c for some integer c.\nSubstituting for a, we get 3b\n2\n = 9c\n2\n, that is, b\n2\n = 3c\n2\n.\nThis means that b\n2\n is divisible by 3, and so b is also divisible by 3 (using Theorem 1.2\nwith p = 3).\nReprint 2026-27\n\n8MATHEMATICS\nTherefore, a and b have at least 3 as a common factor.\nBut this contradicts the fact that a and b are coprime.\nThis contradiction has arisen because of our incorrect assumption that \n3\n is rational.\nSo, we conclude that \n3\n is irrational.\nIn Class IX, we mentioned that :\nthe sum or difference of a rational and an irrational number is irrational and\nthe  product  and  quotient  of  a  non-zero  rational  and  irrational  number  is\nirrational.\nWe prove some particular cases here.\nExample 6 : Show that \n5–   3\n is irrational.\nSolution : Let us assume, to the contrary, that \n5–   3\n is rational.\nThat is, we can find coprime a and b (b  0) such that \n53\na\nb\n\nTherefore, \n53\na\nb\n \nRearranging this equation, we get \n5\n35–\naba\nbb\n\n \nSince a and b are integers, we get \n5–\na\nb\n is rational, and so \n3\n is rational.\nBut this contradicts the fact that \n3\n is irrational.\nThis  contradiction  has  arisen  because  of  our  incorrect  assumption  that  5  –  \n3\n  is\nrational.\nSo, we conclude that \n53\n is irrational.\nExample 7 : Show that \n32\n is irrational.\nSolution : Let us assume, to the contrary, that \n32\n is rational.\nThat is, we can find coprime a and b (b  0) such that \n32\na\nb\n\nRearranging, we get \n2\n3\na\nb\n\nSince 3, a and b are integers, \n3\na\nb\n is rational, and so \n2\n is rational.\nReprint 2026-27\n\nREAL NUMBERS9\nBut this contradicts the fact that \n2\n is irrational.\nSo, we conclude that \n32\n is irrational.\nEXERCISE  1.2\n1.Prove that \n5\n is irrational.\n2.Prove that \n325\n is irrational.\n3.Prove that the following are irrationals :\n(i)\n1\n2\n(ii)\n75\n(iii)\n62\n1.4  Summary\nIn this chapter, you have studied the following points:\n1.The Fundamental Theorem of Arithmetic :\nEvery composite number can be expressed (factorised) as a product of primes, and this\nfactorisation is unique, apart from the order in which the prime factors occur.\n2.If p is a prime and p divides a\n2\n, then p divides a, where a is a positive integer.\n3.To prove that \n2,    3\n are irrationals.\nA NOTE TO THE READER\nYou have seen that :\nHCF (p, q, r) × LCM (p, q, r)  p × q × r, where p, q, r are positive integers\n(see Example 8). However, the following results hold good for three numbers\np, q and r :\nLCM (p, q, r) =\nHCF (  ,   ,   )\nHCF(   ,   )   HCF(  ,  )   HCF(   ,  )\npqrp q r\np qqrpr\n\n\nHCF (p, q, r) =\nLCM (  ,   ,   )\nLCM(  ,   )  LCM(  ,   )  LCM(  ,  )\npqrp q r\npqq rpr\n\n\nReprint 2026-27",
+  "stream": "main",
+  "subject": "Mathematics",
+  "textLength": 16278,
+  "textbookTitle": "Mathematics",
+  "title": "Mathematics - Chapter 1",
+  "updatedAt": "2026-12-01T11:07:47.789Z",
+  "pdfUrl": "https://res.cloudinary.com/w47pqerg/raw/upload/v1795793298/nexus/ncert/mathematics10english01",
+  "syllabusType": "current",
+  "text": "REAL N\nUMBERS1\n1\n1.1Introduction\nIn Class IX, you began your exploration of the world of real numbers and encountered\nirrational numbers. We continue our discussion on real numbers in this chapter. We\nbegin with very important properties of positive integers in Sections 1.2, namely the\nEuclid’s division algorithm and the Fundamental Theorem of Arithmetic.\nEuclid’s division algorithm, as the name suggests, has to do with divisibility of\nintegers. Stated simply, it says any positive integer a can be divided by another positive\ninteger b in such a way that it leaves a remainder r that is smaller than b. Many of you\nprobably recognise this as the usual long division process. Although this result is quite\neasy to state and understand, it has many applications related to the divisibility properties\nof integers. We touch upon a few of them, and use it mainly to compute the HCF of\ntwo positive integers.\nThe Fundamental Theorem of Arithmetic, on the other hand, has to do something\nwith multiplication of positive integers. You already know that every composite number\ncan be expressed as a product of primes in a unique way—this important fact is the\nFundamental Theorem of Arithmetic. Again, while it is a result that is easy to state and\nunderstand, it has some very deep and significant applications in the field of mathematics.\nWe use the Fundamental Theorem of Arithmetic for two main applications. First, we\nuse it to prove the irrationality of many of the numbers you studied in Class IX, such as\n2 ,    3\n and \n5\n. Second, we apply this theorem to explore when exactly the decimal\nexpansion  of  a  rational  number,  say  \n(0)\np\nq\nq\n\n,  is  terminating  and  when  it  is  non-\nterminating repeating. We do so by looking at the prime factorisation of the denominator\nq of \np\nq\n. You will see that the prime factorisation of q will completely reveal the nature\nof the decimal expansion of \np\nq\n.\nSo let us begin our exploration.\nREAL NUMBERS\nReprint 2026-27\n\n2MATHEMATICS\n1.2The Fundamental Theorem of Arithmetic\nIn  your  earlier  classes,  you  have  seen  that  any  natural  number  can  be  written  as  a\nproduct of its prime factors. For instance, 2 = 2, 4 = 2 × 2, 253 = 11 × 23, and so on.\nNow, let us try and look at natural numbers from the other direction. That is, can any\nnatural number be obtained by multiplying prime numbers? Let us see.\nTake any collection of prime numbers, say 2, 3, 7, 11 and 23. If we multiply\nsome or all of these numbers, allowing them to repeat as many times as we wish,\nwe can produce a large collection of positive integers (In fact, infinitely many).\nLet us list a few :\n7 × 11 × 23 = 17713 × 7 × 11 × 23 = 5313\n2 × 3 × 7 × 11 × 23 = 106262\n3\n × 3 × 7\n3\n = 8232\n2\n2\n × 3 × 7 × 11 × 23 = 21252\nand so on.\nNow, let us suppose your collection of primes includes all the possible primes.\nWhat is your guess about the size of this collection? Does it contain only a finite\nnumber of integers, or infinitely many? Infact, there are infinitely many primes. So,\nif  we  combine  all  these  primes  in  all  possible  ways,  we  will  get  an  infinite\ncollection of numbers, all\nthe primes and all possible\nproducts  of  primes.  The\nquestion  is  –  can  we\nproduce all the composite\nnumbers this way? What\ndo  you  think?  Do  you\nthink that there may be a\ncomposite number which\nis  not  the  product  of\npowers    of    primes?\nBefore  we  answer  this,\nlet  us  factorise  positive\nintegers,  that  is,  do  the\nopposite of what we have\ndone so far.\nWe are going to use\nthe factor tree with which\nyou are all familiar. Let us\ntake  some  large  number,\nsay, 32760, and factorise\nit as shown.\nReprint 2026-27\n\nREAL NUMBERS3\nCarl  Friedrich  Gauss\n(1777  –  1855)\nAn equivalent version of Theorem 1.2 was probably\nfirst recorded as Proposition 14 of Book IX in Euclid’s\nElements,  before  it  came  to  be  known  as  the\nFundamental Theorem of Arithmetic. However, the\nfirst correct proof was given by Carl Friedrich Gauss\nin  his  Disquisitiones  Arithmeticae.\nCarl Friedrich Gauss is often referred to as the ‘Prince\nof Mathematicians’ and is considered one of the three\ngreatest  mathematicians  of  all  time,  along  with\nArchimedes and Newton. He has made fundamental\ncontributions to both mathematics and science.\nSo we have factorised 32760 as 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13 as a product of\nprimes, i.e., 32760 = 2\n3\n × 3\n2\n × 5 × 7 × 13 as a product of powers of primes. Let us try\nanother number, say, 123456789. This can be written as 3\n2\n × 3803 × 3607. Of course,\nyou have to check that 3803 and 3607 are primes! (Try it out for several other natural\nnumbers yourself.)   This leads us to a conjecture that every composite number can be\nwritten as the product of powers of primes. In fact, this statement is true, and is called\nthe Fundamental Theorem of Arithmetic because of its basic crucial importance\nto the study of integers. Let us now formally state this theorem.\nTheorem  1.1  (Fundamental  Theorem  of  Arithmetic)  :  Every  composite\nnumber can be expressed (factorised) as a product of primes, and this factorisation\nis  unique,  apart  from  the  order  in  which  the  prime  factors  occur.\nThe Fundamental Theorem of Arithmetic says that every composite number can\nbe  factorised  as  a  product  of  primes.  Actually  it  says  more.  It  says  that  given  any\ncomposite number it can be factorised as a product of prime numbers in a ‘unique’\nway, except for the order in which the primes occur. That is, given any composite\nnumber there is one and only one way to write it as a product of primes, as long as we\nare  not  particular  about  the  order  in  which  the  primes  occur.  So,  for  example,  we\nregard 2 × 3 × 5 × 7 as the same as 3 × 5 × 7 × 2, or any other possible order in which\nthese primes are written. This fact is also stated in the following form:\nThe  prime  factorisation  of  a  natural  number  is  unique,  except  for  the  order\nof  its  factors.\nReprint 2026-27\n\n4MATHEMATICS\nIn general, given a composite number x, we factorise it as x = p\n1\np\n2\n ... p\nn\n, where\np\n1\n, p\n2\n,..., p\nn\n are  primes  and  written  in  ascending  order,  i.e.,  p\n1\n  p\n2\n . . .  p\nn\n. If we combine the same primes, we will get powers of primes. For example,\n32760 = 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13 = 2\n3\n × 3\n2\n × 5 × 7 × 13\nOnce we have decided that the order will be ascending, then the way the number\nis factorised, is unique.\nThe  Fundamental  Theorem  of  Arithmetic  has  many  applications,  both  within\nmathematics and in other fields. Let us look at some examples.\nExample 1 : Consider the numbers 4\nn\n, where n is a natural number. Check whether\nthere is any value of n for which 4\nn\n ends with the digit zero.\nSolution : If the number 4\nn\n, for any n, were to end with the digit zero, then it would be\ndivisible by 5. That is, the prime factorisation of 4\nn\n would contain the prime 5. This is\nnot possible because 4\nn\n = (2)\n2n\n; so the only prime in the factorisation of 4\nn\n is 2. So, the\nuniqueness of the Fundamental Theorem of Arithmetic guarantees that there are no\nother primes in the factorisation of 4\nn\n. So, there is no natural number n for which 4\nn\nends with the digit zero.\nYou have already learnt how to find the HCF and LCM of two positive integers\nusing the Fundamental Theorem of Arithmetic in earlier classes, without realising it!\nThis method is also called the prime factorisation method. Let us recall this method\nthrough an example.\nExample 2 : Find the LCM and HCF  of 6 and 20 by the prime factorisation method.\nSolution : We have :6 = 2\n1\n × 3\n1\nand  20 = 2 × 2 × 5 = 2\n2\n × 5\n1\n.\nYou can find HCF(6, 20) = 2 and LCM(6, 20) = 2 × 2 × 3 × 5 = 60, as done in your\nearlier  classes.\nNote that HCF(6, 20) = 2\n1\n =Product  of  the  smallest  power  of  each  common\nprime  factor  in  the  numbers.\nLCM (6, 20) = 2\n2\n × 3\n1\n × 5\n1\n =Product of the greatest power of each prime factor,\ninvolved  in  the  numbers.\nFrom the example above, you might have noticed that HCF(6, 20) × LCM(6, 20)\n=  6  ×  20.  In  fact,  we  can  verify  that  for  any  two  positive  integers  a  and  b,\nHCF (a, b) × LCM (a, b) = a × b. We can use this result to find the LCM of two\npositive integers, if we have already found the HCF of the two positive integers.\nExample 3: Find the HCF of 96 and 404 by the prime factorisation method. Hence,\nfind their LCM.\nReprint 2026-27\n\nREAL NUMBERS5\nSolution : The prime factorisation of 96 and 404 gives :\n96 = 2\n5\n × 3,  404 = 2\n2\n × 101\nTherefore, the HCF of these two integers is 2\n2\n = 4.\nAlso,LCM (96, 404) =\n96    40496    404\n9696\nHCF(96, 404)4\n\n\nExample 4 : Find the HCF and LCM of 6, 72 and 120, using the prime factorisation\nmethod.\nSolution : We have :\n6 = 2 × 3,72 \n= 2\n3\n × 3\n2\n, 120 = 2\n3\n × 3 × 5\nHere, 2\n1\n and 3\n1\n are the smallest powers of the common factors 2 and 3, respectively.\nSo,HCF (6, 72, 120) =  2\n1\n × 3\n1\n = 2 × 3 = 6\n2\n3\n, 3\n2\n and 5\n1\n are the greatest powers of the prime factors 2, 3 and 5 respectively\ninvolved in the three numbers.\nSo,LCM (6, 72, 120) =  2\n3 \n× 3\n2\n × 5\n1\n = 360\nRemark  : Notice,  6  ×  72  ×  120    HCF  (6,  72,  120)  ×  LCM  (6,  72,  120).  So,  the\nproduct of three numbers is not equal to the product of their HCF and LCM.\nEXERCISE  1.1\n1.Express each number as a product of its prime factors:\n(i)   140(ii)  156(iii)3825(iv)  5005(v)  7429\n2.Find the LCM and HCF of the following pairs of integers and verify that LCM × HCF =\nproduct of the two numbers.\n(i)   26 and 91(ii)510 and 92(iii)336 and 54\n3.Find the LCM and HCF of the following integers by applying the prime factorisation\nmethod.\n(i)   12, 15 and 21(ii)  17, 23 and 29(iii)  8, 9 and 25\n4.Given that HCF (306, 657) = 9, find LCM (306, 657).\n5.Check whether 6\nn\n can end with the digit 0 for any natural number n.\n6.Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.\n7.There is a circular path around a sports field. Sonia takes 18 minutes to drive one round\nof the field, while Ravi takes 12 minutes for the same. Suppose they both start at the\nReprint 2026-27\n\n6MATHEMATICS\n* Not from the examination point of view.\nsame point and at the same time, and go in the same direction. After how many minutes\nwill they meet again at the starting point?\n1.3Revisiting Irrational Numbers\nIn Class IX, you were introduced to irrational numbers and many of their properties.\nYou studied about their existence and how the rationals and the irrationals together\nmade up the real numbers. You even studied how to locate irrationals on the number\nline. However, we did not prove that they were irrationals. In this section, we will\nprove that \n2 ,3 ,5\n and, in general, \np\n is irrational, where p is a prime. One of\nthe theorems, we use in our proof, is the Fundamental Theorem of Arithmetic.\nRecall, a number ‘s’ is called irrational if it cannot be written in the form \n,\np\nq\nwhere  p  and  q  are  integers  and  q  ¹  0.  Some  examples  of  irrational  numbers,  with\nwhich you are already familiar, are :\n2\n,\n2,    3 ,   15 ,   ,0.10110111011110 . . .\n3\n \n, etc.\nBefore we prove that \n2\n is irrational, we need the following theorem, whose\nproof is based on the Fundamental Theorem of Arithmetic.\nTheorem  1.2  :  Let  p  be  a  prime  number.  If  p  divides  a\n2\n,  then  p  divides  a,  where\na  is  a  positive  integer.\n*Proof : Let the prime factorisation of a be as follows :\na = p\n1\np\n2\n . . . p\nn\n, where p\n1\n,p\n2\n, . . ., p\nn\n are primes, not necessarily distinct.\nTherefore,  a\n2\n  =  (p\n1\np\n2\n  .  .  .  p\nn\n)(p\n1\np\n2\n  .  .  .  p\nn\n)  =  p\n2\n1\np\n2\n2\n  .  .  .  p\n2\nn\n.\nNow, we are given that p divides a\n2\n. Therefore, from the Fundamental Theorem of\nArithmetic,  it  follows  that  p  is  one  of  the  prime  factors  of  a\n2\n.  However,  using  the\nuniqueness part of the Fundamental Theorem of Arithmetic, we realise that the only\nprime factors of a\n2\n are p\n1\n, p\n2\n, . . ., p\nn\n. So p is one of p\n1\n, p\n2\n, . . ., p\nn\n.\nNow, since a = p\n1\n p\n2\n . . . p\nn\n, p divides a.\nWe are now ready to give a proof that \n2\n is irrational.\nThe proof is based on a technique called ‘proof by contradiction’. (This technique is\ndiscussed in some detail in Appendix 1).\nTheorem  1.3  :  \n2\n  is  irrational.\nProof : Let us assume, to the contrary, that \n2\n is rational.\nReprint 2026-27\n\nREAL N\nUMBERS7\nSo, we can find integers r and s (¹ 0) such that \n2\n = \nr\ns\n.\nSuppose r and s have a common factor other than 1. Then, we divide by the common\nfactor to get \n,\n2\na\nb\n\n where a and b are coprime.\nSo, b\n2\n = a.\nSquaring on both sides and rearranging, we get 2b\n2\n = a\n2\n. Therefore, 2 divides a\n2\n.\nNow, by Theorem 1.2, it follows that 2 divides a.\nSo, we can write a = 2c for some integer c.\nSubstituting for a, we get 2b\n2\n = 4c\n2\n, that is, b\n2\n = 2c\n2\n.\nThis means that 2 divides b\n2\n, and so 2 divides b (again using Theorem 1.2 with p = 2).\nTherefore, a and b have at least 2 as a common factor.\nBut this contradicts the fact that a and b have no common factors other than 1.\nThis contradiction has arisen because of our incorrect assumption that \n2\n is rational.\nSo, we conclude that \n2\n is irrational.\nExample 5 : Prove that \n3\n is irrational.\nSolution : Let us assume, to the contrary, that \n3\n is rational.\nThat is, we can find integers a and b (¹ 0) such that \n3\n = \na\nb\n\nSuppose  a  and  b  have  a  common  factor  other  than  1,  then  we  can  divide  by  the\ncommon factor, and assume that a and b are coprime.\nSo, \n3ba \nSquaring on both sides, and rearranging, we get 3b\n2\n = a\n2\n.\nTherefore, a\n2\n is divisible by 3, and by Theorem 1.2, it follows that a is also divisible\nby 3.\nSo, we can write a = 3c for some integer c.\nSubstituting for a, we get 3b\n2\n = 9c\n2\n, that is, b\n2\n = 3c\n2\n.\nThis means that b\n2\n is divisible by 3, and so b is also divisible by 3 (using Theorem 1.2\nwith p = 3).\nReprint 2026-27\n\n8MATHEMATICS\nTherefore, a and b have at least 3 as a common factor.\nBut this contradicts the fact that a and b are coprime.\nThis contradiction has arisen because of our incorrect assumption that \n3\n is rational.\nSo, we conclude that \n3\n is irrational.\nIn Class IX, we mentioned that :\nthe sum or difference of a rational and an irrational number is irrational and\nthe  product  and  quotient  of  a  non-zero  rational  and  irrational  number  is\nirrational.\nWe prove some particular cases here.\nExample 6 : Show that \n5–   3\n is irrational.\nSolution : Let us assume, to the contrary, that \n5–   3\n is rational.\nThat is, we can find coprime a and b (b  0) such that \n53\na\nb\n\nTherefore, \n53\na\nb\n \nRearranging this equation, we get \n5\n35–\naba\nbb\n\n \nSince a and b are integers, we get \n5–\na\nb\n is rational, and so \n3\n is rational.\nBut this contradicts the fact that \n3\n is irrational.\nThis  contradiction  has  arisen  because  of  our  incorrect  assumption  that  5  –  \n3\n  is\nrational.\nSo, we conclude that \n53\n is irrational.\nExample 7 : Show that \n32\n is irrational.\nSolution : Let us assume, to the contrary, that \n32\n is rational.\nThat is, we can find coprime a and b (b  0) such that \n32\na\nb\n\nRearranging, we get \n2\n3\na\nb\n\nSince 3, a and b are integers, \n3\na\nb\n is rational, and so \n2\n is rational.\nReprint 2026-27\n\nREAL NUMBERS9\nBut this contradicts the fact that \n2\n is irrational.\nSo, we conclude that \n32\n is irrational.\nEXERCISE  1.2\n1.Prove that \n5\n is irrational.\n2.Prove that \n325\n is irrational.\n3.Prove that the following are irrationals :\n(i)\n1\n2\n(ii)\n75\n(iii)\n62\n1.4  Summary\nIn this chapter, you have studied the following points:\n1.The Fundamental Theorem of Arithmetic :\nEvery composite number can be expressed (factorised) as a product of primes, and this\nfactorisation is unique, apart from the order in which the prime factors occur.\n2.If p is a prime and p divides a\n2\n, then p divides a, where a is a positive integer.\n3.To prove that \n2,    3\n are irrationals.\nA NOTE TO THE READER\nYou have seen that :\nHCF (p, q, r) × LCM (p, q, r)  p × q × r, where p, q, r are positive integers\n(see Example 8). However, the following results hold good for three numbers\np, q and r :\nLCM (p, q, r) =\nHCF (  ,   ,   )\nHCF(   ,   )   HCF(  ,  )   HCF(   ,  )\npqrp q r\np qqrpr\n\n\nHCF (p, q, r) =\nLCM (  ,   ,   )\nLCM(  ,   )  LCM(  ,   )  LCM(  ,  )\npqrp q r\npqq rpr\n\n\nReprint 2026-27"
+}

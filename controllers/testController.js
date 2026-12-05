@@ -32,6 +32,13 @@ import {
   getChaptersForSubject,
   getChapterPracticePattern,
 } from '../utils/boardEngine.js';
+import {
+  countQuestionsWithFallback,
+  findChapterByScope,
+  findQuestionsWithFallback,
+  getChapterSourceText,
+  isSourceTextUsable,
+} from '../utils/bookScope.js';
 import { chapterTitleForMedium, normalizeMedium } from '../utils/medium.js';
 import {
   ANSWER_SHEET_UPLOAD_GRACE_MS,
@@ -302,7 +309,7 @@ export async function prepareChapterQuestions(req, res) {
     const targetShortCount = pattern.hasShortAnswer ? Math.max(0, Number(pattern.shortCount) || 0) : 0;
     const targetLongCount = pattern.hasLongAnswer ? Math.max(0, Number(pattern.longCount) || 0) : 0;
 
-    const existingCount = await Question.countDocuments({
+    const existingCount = await countQuestionsWithFallback({
       boardCode: boardCode.toLowerCase(), classLevel: String(classLevel),
       stream,
       subjectCode: subjectCode.toLowerCase(), chapterNumber, medium, isHardMode: isHardMode ? true : { $ne: true },
@@ -337,21 +344,30 @@ export async function prepareChapterQuestions(req, res) {
       });
     }
 
-    if (existingCount < targetCount && !chapterMeta?.isTopicBankComplete) {
-      try {
-        await ensureChapterSourceAvailable({
-          boardCode,
-          classLevel,
-          stream,
-          subjectCode,
-          chapterNumber,
-          medium,
-        });
-      } catch (sourceErr) {
-        if (existingCount < minStartCount) {
-          return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
-        }
+    let chapterSource;
+    try {
+      chapterSource = await ensureChapterSourceAvailable({
+        boardCode,
+        classLevel,
+        stream,
+        subjectCode,
+        chapterNumber,
+        medium,
+      });
+    } catch (sourceErr) {
+      if (![404, 422].includes(sourceErr.statusCode)) throw sourceErr;
+      if (existingCount < minStartCount) {
+        return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
       }
+    }
+
+    const freshChapter = await findChapterByScope({
+      boardCode, classLevel, subjectCode, chapterNumber, medium, stream,
+    });
+    if (!isSourceTextUsable(getChapterSourceText(freshChapter) || chapterSource?.sourceText)) {
+      return res.status(422).json({
+        error: 'Is chapter ka content abhi prepare ho raha hai. Thodi der baad try karein.',
+      });
     }
 
     const job = await queueOrGetChapterJob({
@@ -436,7 +452,7 @@ export async function prepareChapterMcqPractice(req, res) {
     }
     if (!medium) return res.status(400).json({ error: 'Unsupported medium' });
 
-    const existingCount = await Question.countDocuments({
+    const existingCount = await countQuestionsWithFallback({
       boardCode, classLevel, stream, subjectCode, chapterNumber, medium,
       isHardMode: isHardMode ? true : { $ne: true },
       type: 'mcq', isActive: true, status: 'verified',
@@ -469,21 +485,30 @@ export async function prepareChapterMcqPractice(req, res) {
       });
     }
 
-    if (existingCount < MCQ_PRACTICE_QUESTION_COUNT && !chapterMeta?.isTopicBankComplete) {
-      try {
-        await ensureChapterSourceAvailable({
-          boardCode,
-          classLevel,
-          stream,
-          subjectCode,
-          chapterNumber,
-          medium,
-        });
-      } catch (sourceErr) {
-        if (existingCount < minStartCount) {
-          return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
-        }
+    let chapterSource;
+    try {
+      chapterSource = await ensureChapterSourceAvailable({
+        boardCode,
+        classLevel,
+        stream,
+        subjectCode,
+        chapterNumber,
+        medium,
+      });
+    } catch (sourceErr) {
+      if (![404, 422].includes(sourceErr.statusCode)) throw sourceErr;
+      if (existingCount < minStartCount) {
+        return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
       }
+    }
+
+    const freshChapter = await findChapterByScope({
+      boardCode, classLevel, subjectCode, chapterNumber, medium, stream,
+    });
+    if (!isSourceTextUsable(getChapterSourceText(freshChapter) || chapterSource?.sourceText)) {
+      return res.status(422).json({
+        error: 'Is chapter ka content abhi prepare ho raha hai. Thodi der baad try karein.',
+      });
     }
 
     const job = await queueOrGetChapterJob({
@@ -544,7 +569,7 @@ export async function getGenerationJobStatus(req, res) {
     ).lean();
     if (!job) return res.status(404).json({ error: 'Generation job not found' });
 
-    const availableCount = await Question.countDocuments({
+    const availableCount = await countQuestionsWithFallback({
       boardCode: job.boardCode.toLowerCase(),
       classLevel: String(job.classLevel),
       stream: job.stream || null,
@@ -706,7 +731,7 @@ export async function syncAttemptQuestions(req, res) {
     const existingQuestions = await Question.find({ _id: { $in: attempt.questionIds } })
       .select('_id type')
       .lean();
-    const candidateQuestions = await Question.find({
+    const candidateQuestions = await findQuestionsWithFallback({
         boardCode: job.boardCode,
         classLevel: job.classLevel,
         stream: job.stream || null,
@@ -717,10 +742,10 @@ export async function syncAttemptQuestions(req, res) {
         type: { $in: ['mcq', 'short', 'long'] },
         isActive: true,
         status: 'verified',
-      })
-        .select('-correctOption -explanation')
-        .sort({ createdAt: 1, _id: 1 })
-        .lean();
+      }, {
+        select: '-correctOption -explanation',
+        sort: { createdAt: 1, _id: 1 },
+      });
     const existingCounts = {
       mcq: existingQuestions.filter((question) => question.type === 'mcq').length,
       short: existingQuestions.filter((question) => question.type === 'short').length,
@@ -1004,13 +1029,12 @@ export async function getChapterPracticeQuestions(req, res) {
       status: 'verified',
     };
 
-    let questions = await Question.find({ boardCode: boardCode.toLowerCase(), ...query }).select('-correctOption -explanation').limit(limit).lean();
+    const questions = await findQuestionsWithFallback(
+      { boardCode: boardCode.toLowerCase(), ...query },
+      { select: '-correctOption -explanation', limit, lean: true }
+    );
 
-    let usedFallback = false;
-    if (questions.length === 0 && boardCode.toLowerCase() !== 'ncert_default') {
-      questions = await Question.find({ boardCode: 'ncert_default', ...query }).select('-correctOption -explanation').limit(limit).lean();
-      if (questions.length > 0) usedFallback = true;
-    }
+    const usedFallback = questions.length > 0 && boardCode.toLowerCase() !== 'ncert_default';
 
     let notice = null;
     if (questions.length > 0 && questions.length < 5) notice = `This chapter currently has ${questions.length} questions.`;
@@ -1270,23 +1294,19 @@ export async function startTest(req, res) {
     }
 
     // --- CACHE LOOKUP: Find available questions excluding user's past attempts ---
-    const fetchAvailableQuestions = async (targetBoardCode = boardCode.toLowerCase()) => {
-      let questionQuery = Question.find({
-        boardCode: targetBoardCode,
+    const fetchAvailableQuestions = async () => {
+      const questionQuery = {
+        boardCode: boardCode.toLowerCase(),
         ...query,
         _id: { $nin: Array.from(attemptedQuestionIds) },
-      }).sort({ createdAt: 1, _id: 1 });
-      if (isMcqPractice) questionQuery = questionQuery.limit(requiredMcqCount);
-      return questionQuery.lean();
+      };
+      return findQuestionsWithFallback(questionQuery, {
+        sort: { createdAt: 1, _id: 1 },
+        ...(isMcqPractice ? { limit: requiredMcqCount } : {}),
+      });
     };
 
     let questions = await fetchAvailableQuestions();
-    if (!linkedGenerationJob && questions.length === 0 && boardCode.toLowerCase() !== 'ncert_default') {
-      const fallbackQuestions = await fetchAvailableQuestions('ncert_default');
-      if (fallbackQuestions.length > 0) {
-        questions = fallbackQuestions;
-      }
-    }
 
     const chapterDoc = chapterNumber
       ? await getChapterForMedium({ boardCode, classLevel, subjectCode, chapterNumber, stream, medium }).catch(() => null)
@@ -1296,10 +1316,10 @@ export async function startTest(req, res) {
     // reuse & shuffle the existing question bank with 0 AI calls!
     if (chapterDoc?.isTopicBankComplete && questions.filter((q) => q.type === 'mcq').length < requiredMcqCount) {
       const seenIds = new Set(questions.map((q) => q._id.toString()));
-      const allPool = await Question.find({
-        boardCode: { $in: [boardCode.toLowerCase(), 'ncert_default'] },
+      const allPool = await findQuestionsWithFallback({
+        boardCode: boardCode.toLowerCase(),
         ...query,
-      }).lean();
+      });
       const extraShuffled = shuffleArray(allPool.filter((q) => !seenIds.has(q._id.toString())));
       questions = [...questions, ...extraShuffled];
     }
@@ -1345,8 +1365,9 @@ export async function startTest(req, res) {
       // --- CACHE MISS: Need to generate questions ---
       if (!chapterNumber) return res.status(404).json({ error: 'No questions available.' });
 
+      let chapterSource;
       try {
-        await ensureChapterSourceAvailable({
+        chapterSource = await ensureChapterSourceAvailable({
           boardCode,
           classLevel,
           stream,
@@ -1356,6 +1377,11 @@ export async function startTest(req, res) {
         });
       } catch (sourceErr) {
         return res.status(sourceErr.statusCode || 422).json({ error: sourceErr.message });
+      }
+      if (!isSourceTextUsable(chapterSource?.sourceText)) {
+        return res.status(422).json({
+          error: 'Is chapter ka content abhi prepare ho raha hai. Thodi der baad try karein.',
+        });
       }
 
       const generationMode = isMcqPractice ? 'mcq_practice' : 'board_exam';
@@ -1381,35 +1407,19 @@ export async function startTest(req, res) {
       });
       linkedGenerationJob = generationJob;
 
-      // If we still don't have enough questions, wait for generation to complete
+      // Return immediately; the client polls the existing generation job.
       if (questions.filter(q => q.type === 'mcq').length < requiredMcqCount) {
-        // Poll for job completion (max 30 seconds, check every 2 seconds)
-        const maxWaitMs = 30000;
-        const pollIntervalMs = 2000;
-        const startTime = Date.now();
-        
-        while (Date.now() - startTime < maxWaitMs) {
-          await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
-          
-          const currentJob = await GenerationJob.findById(generationJob._id).lean();
-          if (currentJob && currentJob.status === 'completed') {
-            // Re-fetch questions after generation completes
-            const refreshedQuestions = await fetchAvailableQuestions();
-            if (refreshedQuestions.filter(q => q.type === 'mcq').length >= requiredMcqCount) {
-              questions = refreshedQuestions;
-              break;
-            }
-            return res.status(503).json({ error: 'Question generation is temporarily unavailable. The AI providers are busy or rate-limited right now. Please try again in a moment.' });
-          } else if (currentJob && currentJob.status === 'failed') {
-            return res.status(503).json({ error: 'Question generation failed. Please try again later.' });
-          }
-        }
-        
-        // Final check after polling
-        const finalMcqQuestions = questions.filter(q => q.type === 'mcq');
-        if (finalMcqQuestions.length < requiredMcqCount) {
-          return res.status(503).json({ error: 'Question generation is temporarily unavailable. The AI providers are busy or rate-limited right now. Please try again in a moment.' });
-        }
+        return res.status(200).json({
+          success: true,
+          status: 'generating',
+          jobId: generationJob._id,
+          generationJobId: generationJob._id,
+          progressPercent: generationJob.progressPercent || 0,
+          progressMessage: generationJob.progressMessage || 'Generating questions…',
+          availableCount: questions.filter((question) => question.type === 'mcq').length,
+          requiredCount: requiredMcqCount,
+          pollUrl: `/api/tests/jobs/${generationJob._id}`,
+        });
       }
 
       // Now select questions from the (now sufficient) pool
@@ -1653,7 +1663,7 @@ export async function finishTest(req, res) {
         long: Number(job.targetLongCount) || 0,
       };
       const existingIds = new Set(attempt.questionIds.map((id) => id.toString()));
-      const candidates = await Question.find({
+      const candidates = await findQuestionsWithFallback({
         boardCode: job.boardCode,
         classLevel: job.classLevel,
         stream: job.stream || null,
@@ -1664,7 +1674,10 @@ export async function finishTest(req, res) {
         type: { $in: ['mcq', 'short', 'long'] },
         isActive: true,
         status: 'verified',
-      }).select('_id type').sort({ createdAt: 1, _id: 1 }).lean();
+      }, {
+        select: '_id type',
+        sort: { createdAt: 1, _id: 1 },
+      });
       for (const type of ['mcq', 'short', 'long']) {
         const remaining = Math.max(0, targets[type] - currentCounts[type]);
         const missingIds = candidates

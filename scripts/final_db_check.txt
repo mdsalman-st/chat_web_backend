@@ -1,0 +1,4834 @@
+=====================================================
+1️⃣ BOARDCONFIGS COLLECTION (4 Docs)
+=====================================================
+[
+  {
+    "_id": "6ad5ef3a349c56c7b6e5316b",
+    "code": "ncert_default",
+    "__v": 0,
+    "answerKeyFormat": "letters",
+    "classes": [
+      {
+        "classLevel": "9",
+        "name": "Class 9",
+        "hindiName": "कक्षा 9",
+        "hasStreams": false,
+        "subjects": [
+          {
+            "code": "sci",
+            "name": "Science",
+            "hindiName": "विज्ञान",
+            "icon": "🔬",
+            "color": "#06b6d4",
+            "isElective": false,
+            "order": 1
+          },
+          {
+            "code": "math",
+            "name": "Mathematics",
+            "hindiName": "गणित",
+            "icon": "📐",
+            "color": "#3b82f6",
+            "isElective": false,
+            "order": 2
+          },
+          {
+            "code": "sst",
+            "name": "Social Science",
+            "hindiName": "सामाजिक विज्ञान",
+            "icon": "🌍",
+            "color": "#10b981",
+            "isElective": false,
+            "order": 3
+          },
+          {
+            "code": "hin",
+            "name": "Hindi",
+            "hindiName": "हिन्दी",
+            "icon": "📖",
+            "color": "#f59e0b",
+            "isElective": false,
+            "order": 4
+          },
+          {
+            "code": "eng",
+            "name": "English",
+            "hindiName": "अंग्रेज़ी",
+            "icon": "🔤",
+            "color": "#8b5cf6",
+            "isElective": false,
+            "order": 5
+          }
+        ],
+        "order": 1,
+        "streams": []
+      },
+      {
+        "classLevel": "10",
+        "name": "Class 10",
+        "hindiName": "कक्षा 10",
+        "hasStreams": false,
+        "subjects": [
+          {
+            "code": "sci",
+            "name": "Science",
+            "hindiName": "विज्ञान",
+            "icon": "🔬",
+            "color": "#06b6d4",
+            "isElective": false,
+            "order": 1
+          },
+          {
+            "code": "math",
+            "name": "Mathematics",
+            "hindiName": "गणित",
+            "icon": "📐",
+            "color": "#3b82f6",
+            "isElective": false,
+            "order": 2
+          },
+          {
+            "code": "sst",
+            "name": "Social Science",
+            "hindiName": "सामाजिक विज्ञान",
+            "icon": "🌍",
+            "color": "#10b981",
+            "isElective": false,
+            "order": 3
+          },
+          {
+            "code": "hin",
+            "name": "Hindi",
+            "hindiName": "हिन्दी",
+            "icon": "📖",
+            "color": "#f59e0b",
+            "isElective": false,
+            "order": 4
+          },
+          {
+            "code": "eng",
+            "name": "English",
+            "hindiName": "अंग्रेज़ी",
+            "icon": "🔤",
+            "color": "#8b5cf6",
+            "isElective": false,
+            "order": 5
+          }
+        ],
+        "order": 2,
+        "streams": []
+      },
+      {
+        "classLevel": "11",
+        "name": "Class 11",
+        "hindiName": "कक्षा 11",
+        "hasStreams": true,
+        "streams": [
+          {
+            "streamId": "science_pcm",
+            "name": "Science (PCM)",
+            "hindiName": "विज्ञान (PCM)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics",
+                "hindiName": "भौतिक विज्ञान",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry",
+                "hindiName": "रसायन विज्ञान",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "math",
+                "name": "Mathematics",
+                "hindiName": "गणित",
+                "icon": "📐",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          },
+          {
+            "streamId": "science_pcb",
+            "name": "Science (PCB)",
+            "hindiName": "विज्ञान (PCB)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics",
+                "hindiName": "भौतिक विज्ञान",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry",
+                "hindiName": "रसायन विज्ञान",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "bio",
+                "name": "Biology",
+                "hindiName": "जीव विज्ञान",
+                "icon": "🧬",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          },
+          {
+            "streamId": "commerce",
+            "name": "Commerce",
+            "hindiName": "वाणिज्य",
+            "subjects": [
+              {
+                "code": "acc",
+                "name": "Accountancy",
+                "hindiName": "लेखाशास्त्र",
+                "icon": "📊",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "bst",
+                "name": "Business Studies",
+                "hindiName": "व्यवसाय अध्ययन",
+                "icon": "💼",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "eco",
+                "name": "Economics",
+                "hindiName": "अर्थशास्त्र",
+                "icon": "📈",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          },
+          {
+            "streamId": "arts",
+            "name": "Arts / Humanities",
+            "hindiName": "कला / मानविकी",
+            "subjects": [
+              {
+                "code": "hist",
+                "name": "History",
+                "hindiName": "इतिहास",
+                "icon": "🏛️",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "pol",
+                "name": "Political Science",
+                "hindiName": "राजनीति विज्ञान",
+                "icon": "⚖️",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "geo",
+                "name": "Geography",
+                "hindiName": "भूगोल",
+                "icon": "🗺️",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          }
+        ],
+        "order": 3,
+        "subjects": []
+      },
+      {
+        "classLevel": "12",
+        "name": "Class 12",
+        "hindiName": "कक्षा 12",
+        "hasStreams": true,
+        "streams": [
+          {
+            "streamId": "science_pcm",
+            "name": "Science (PCM)",
+            "hindiName": "विज्ञान (PCM)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics",
+                "hindiName": "भौतिक विज्ञान",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry",
+                "hindiName": "रसायन विज्ञान",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "math",
+                "name": "Mathematics",
+                "hindiName": "गणित",
+                "icon": "📐",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "hin",
+                "name": "Hindi Core",
+                "hindiName": "हिन्दी कोर",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "science_pcb",
+            "name": "Science (PCB)",
+            "hindiName": "विज्ञान (PCB)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics",
+                "hindiName": "भौतिक विज्ञान",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry",
+                "hindiName": "रसायन विज्ञान",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "bio",
+                "name": "Biology",
+                "hindiName": "जीव विज्ञान",
+                "icon": "🧬",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "hin",
+                "name": "Hindi Core",
+                "hindiName": "हिन्दी कोर",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "commerce",
+            "name": "Commerce",
+            "hindiName": "वाणिज्य",
+            "subjects": [
+              {
+                "code": "acc",
+                "name": "Accountancy",
+                "hindiName": "लेखाशास्त्र",
+                "icon": "📊",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "bst",
+                "name": "Business Studies",
+                "hindiName": "व्यवसाय अध्ययन",
+                "icon": "💼",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "eco",
+                "name": "Economics",
+                "hindiName": "अर्थशास्त्र",
+                "icon": "📈",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          },
+          {
+            "streamId": "arts",
+            "name": "Arts / Humanities",
+            "hindiName": "कला / मानविकी",
+            "subjects": [
+              {
+                "code": "hist",
+                "name": "History",
+                "hindiName": "इतिहास",
+                "icon": "🏛️",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "pol",
+                "name": "Political Science",
+                "hindiName": "राजनीति विज्ञान",
+                "icon": "⚖️",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "geo",
+                "name": "Geography",
+                "hindiName": "भूगोल",
+                "icon": "🗺️",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          }
+        ],
+        "order": 4,
+        "subjects": []
+      }
+    ],
+    "createdAt": "2026-10-19T10:21:45.516Z",
+    "customSettings": {},
+    "examPhases": [
+      {
+        "phaseId": "quarterly",
+        "name": "Quarterly Exam",
+        "hindiName": "त्रैमासिक परीक्षा",
+        "syllabusCutoffRatio": 0.35,
+        "order": 1,
+        "examMonth": "September",
+        "isActive": true
+      },
+      {
+        "phaseId": "half_yearly",
+        "name": "Half-Yearly Exam",
+        "hindiName": "अर्धवार्षिक परीक्षा",
+        "syllabusCutoffRatio": 0.7,
+        "order": 2,
+        "examMonth": "December",
+        "isActive": true
+      },
+      {
+        "phaseId": "annual",
+        "name": "Annual Board Exam",
+        "hindiName": "वार्षिक परीक्षा",
+        "syllabusCutoffRatio": 1,
+        "order": 3,
+        "examMonth": "March",
+        "isActive": true
+      }
+    ],
+    "hasSetCode": false,
+    "hindiName": "एनसीईआरटी पाठ्यक्रम",
+    "isActive": true,
+    "isFallback": true,
+    "name": "NCERT Curriculum (Default Pattern)",
+    "paperPattern": {
+      "mcqCount": 40,
+      "attemptLimit": 40,
+      "marksPerMcq": 1,
+      "durationMinutes": 90,
+      "negativeMarking": 0,
+      "optionsCount": 4,
+      "hasShortAnswer": true,
+      "shortCount": 10,
+      "shortMarks": 2,
+      "hasLongAnswer": true,
+      "longCount": 4,
+      "longMarks": 5,
+      "totalMarks": 80,
+      "shortAttemptLimit": 10,
+      "longAttemptLimit": 4
+    },
+    "setCodes": [],
+    "shortName": "NCERT",
+    "sourceCreditText": "NCERT National Curriculum & Textbook Guidelines",
+    "state": "National",
+    "supportedMediums": [
+      "English",
+      "Assamese",
+      "Bengali",
+      "Bodo",
+      "Dogri",
+      "Gujarati",
+      "Hindi",
+      "Kannada",
+      "Kashmiri",
+      "Konkani",
+      "Maithili",
+      "Malayalam",
+      "Manipuri",
+      "Marathi",
+      "Nepali",
+      "Odia",
+      "Punjabi",
+      "Sanskrit",
+      "Santali",
+      "Sindhi",
+      "Tamil",
+      "Telugu",
+      "Urdu"
+    ],
+    "updatedAt": "2026-11-06T10:19:20.726Z"
+  },
+  {
+    "_id": "6ad5ef3a349c56c7b6e5316c",
+    "code": "bseb",
+    "__v": 0,
+    "answerKeyFormat": "letters",
+    "classes": [
+      {
+        "classLevel": "10",
+        "name": "Matric (Class 10)",
+        "hindiName": "मैट्रिक (कक्षा 10)",
+        "hasStreams": false,
+        "subjects": [
+          {
+            "code": "sci",
+            "name": "Science (विज्ञान)",
+            "hindiName": "विज्ञान",
+            "icon": "🔬",
+            "color": "#06b6d4",
+            "isElective": false,
+            "order": 1
+          },
+          {
+            "code": "math",
+            "name": "Mathematics (गणित)",
+            "hindiName": "गणित",
+            "icon": "📐",
+            "color": "#3b82f6",
+            "isElective": false,
+            "order": 2
+          },
+          {
+            "code": "sst",
+            "name": "Social Science (सामाजिक विज्ञान)",
+            "hindiName": "सामाजिक विज्ञान",
+            "icon": "🌍",
+            "color": "#10b981",
+            "isElective": false,
+            "order": 3
+          },
+          {
+            "code": "hin",
+            "name": "Hindi (मातृभाषा हिन्दी)",
+            "hindiName": "हिन्दी",
+            "icon": "📖",
+            "color": "#f59e0b",
+            "isElective": false,
+            "order": 4
+          },
+          {
+            "code": "skt",
+            "name": "Sanskrit (द्वितीय भाषा संस्कृत)",
+            "hindiName": "संस्कृत",
+            "icon": "🕉️",
+            "color": "#ec4899",
+            "isElective": false,
+            "order": 5
+          },
+          {
+            "code": "eng",
+            "name": "English (अंग्रेज़ी)",
+            "hindiName": "अंग्रेज़ी",
+            "icon": "🔤",
+            "color": "#8b5cf6",
+            "isElective": false,
+            "order": 6
+          }
+        ],
+        "order": 1,
+        "streams": []
+      },
+      {
+        "classLevel": "12",
+        "name": "Intermediate (Class 12)",
+        "hindiName": "इंटरमीडिएट (कक्षा 12)",
+        "hasStreams": true,
+        "streams": [
+          {
+            "streamId": "science_pcm",
+            "name": "I.Sc. Science (PCM)",
+            "hindiName": "आई.एससी. (PCM)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics (भौतिकी)",
+                "hindiName": "भौतिकी",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry (रसायन शास्त्र)",
+                "hindiName": "रसायन शास्त्र",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "math",
+                "name": "Mathematics (गणित)",
+                "hindiName": "गणित",
+                "icon": "📐",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi 100 Marks (हिन्दी)",
+                "hindiName": "हिन्दी 100 अंक",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English 100 Marks (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी 100 अंक",
+                "icon": "🔤",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "science_pcb",
+            "name": "I.Sc. Science (PCB)",
+            "hindiName": "आई.एससी. (PCB)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics (भौतिकी)",
+                "hindiName": "भौतिकी",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry (रसायन शास्त्र)",
+                "hindiName": "रसायन शास्त्र",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "bio",
+                "name": "Biology (जीव विज्ञान)",
+                "hindiName": "जीव विज्ञान",
+                "icon": "🧬",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi 100 Marks (हिन्दी)",
+                "hindiName": "हिन्दी 100 अंक",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English 100 Marks (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी 100 अंक",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "commerce",
+            "name": "Commerce (वाणिज्य)",
+            "hindiName": "वाणिज्य",
+            "subjects": [
+              {
+                "code": "acc",
+                "name": "Accountancy (लेखाशास्त्र)",
+                "hindiName": "लेखाशास्त्र",
+                "icon": "📊",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "bst",
+                "name": "Business Studies (व्यवसाय अध्ययन)",
+                "hindiName": "व्यवसाय अध्ययन",
+                "icon": "💼",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "eco",
+                "name": "Economics (अर्थशास्त्र)",
+                "hindiName": "अर्थशास्त्र",
+                "icon": "📈",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi 100 Marks (हिन्दी)",
+                "hindiName": "हिन्दी 100 अंक",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English 100 Marks (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी 100 अंक",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "arts",
+            "name": "Arts / Humanities (कला)",
+            "hindiName": "कला / मानविकी",
+            "subjects": [
+              {
+                "code": "hist",
+                "name": "History (इतिहास)",
+                "hindiName": "इतिहास",
+                "icon": "🏛️",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "pol",
+                "name": "Political Science (राजनीति विज्ञान)",
+                "hindiName": "राजनीति विज्ञान",
+                "icon": "⚖️",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "geo",
+                "name": "Geography (भूगोल)",
+                "hindiName": "भूगोल",
+                "icon": "🗺️",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi 100 Marks (हिन्दी)",
+                "hindiName": "हिन्दी 100 अंक",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English 100 Marks (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी 100 अंक",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          }
+        ],
+        "order": 2,
+        "subjects": []
+      }
+    ],
+    "createdAt": "2026-10-19T10:21:46.447Z",
+    "customSettings": {},
+    "examPhases": [
+      {
+        "phaseId": "quarterly",
+        "name": "Quarterly Exam (मासिक/त्रैमासिक)",
+        "hindiName": "त्रैमासिक परीक्षा",
+        "syllabusCutoffRatio": 0.35,
+        "order": 1,
+        "examMonth": "September",
+        "isActive": true
+      },
+      {
+        "phaseId": "half_yearly",
+        "name": "Half-Yearly Exam (अर्धवार्षिक)",
+        "hindiName": "अर्धवार्षिक परीक्षा",
+        "syllabusCutoffRatio": 0.7,
+        "order": 2,
+        "examMonth": "November",
+        "isActive": true
+      },
+      {
+        "phaseId": "sent_up",
+        "name": "Sent-Up Test (सेंट-अप जांच परीक्षा)",
+        "hindiName": "सेंट-अप परीक्षा",
+        "syllabusCutoffRatio": 1,
+        "order": 3,
+        "examMonth": "January",
+        "isActive": true
+      },
+      {
+        "phaseId": "annual",
+        "name": "Annual Board Exam (वार्षिक बोर्ड परीक्षा)",
+        "hindiName": "वार्षिक बोर्ड परीक्षा",
+        "syllabusCutoffRatio": 1,
+        "order": 4,
+        "examMonth": "February",
+        "isActive": true
+      }
+    ],
+    "hasSetCode": true,
+    "hindiName": "बिहार विद्यालय परीक्षा समिति (BSEB)",
+    "isActive": true,
+    "isFallback": false,
+    "name": "Bihar School Examination Board (BSEB)",
+    "paperPattern": {
+      "mcqCount": 100,
+      "attemptLimit": 50,
+      "marksPerMcq": 1,
+      "durationMinutes": 195,
+      "negativeMarking": 0,
+      "optionsCount": 4,
+      "hasShortAnswer": true,
+      "shortCount": 30,
+      "shortMarks": 2,
+      "hasLongAnswer": true,
+      "longCount": 8,
+      "longMarks": 5,
+      "totalMarks": 100,
+      "shortAttemptLimit": 15,
+      "longAttemptLimit": 4
+    },
+    "setCodes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+    ],
+    "shortName": "BSEB",
+    "sourceCreditText": "Bihar School Examination Board Official Question Papers & Textbooks",
+    "state": "Bihar",
+    "supportedMediums": [
+      "Hindi",
+      "English"
+    ],
+    "updatedAt": "2026-11-06T10:19:20.930Z"
+  },
+  {
+    "_id": "6ad5ef3a349c56c7b6e5316d",
+    "code": "cbse",
+    "__v": 0,
+    "answerKeyFormat": "letters",
+    "classes": [
+      {
+        "classLevel": "10",
+        "name": "Class 10",
+        "hindiName": "कक्षा 10",
+        "hasStreams": false,
+        "subjects": [
+          {
+            "code": "sci",
+            "name": "Science",
+            "hindiName": "विज्ञान",
+            "icon": "🔬",
+            "color": "#06b6d4",
+            "isElective": false,
+            "order": 1
+          },
+          {
+            "code": "math",
+            "name": "Mathematics (Standard / Basic)",
+            "hindiName": "गणित",
+            "icon": "📐",
+            "color": "#3b82f6",
+            "isElective": false,
+            "order": 2
+          },
+          {
+            "code": "sst",
+            "name": "Social Science",
+            "hindiName": "सामाजिक विज्ञान",
+            "icon": "🌍",
+            "color": "#10b981",
+            "isElective": false,
+            "order": 3
+          },
+          {
+            "code": "eng",
+            "name": "English Language & Literature",
+            "hindiName": "अंग्रेज़ी",
+            "icon": "🔤",
+            "color": "#8b5cf6",
+            "isElective": false,
+            "order": 4
+          },
+          {
+            "code": "hin",
+            "name": "Hindi Course A / B",
+            "hindiName": "हिन्दी",
+            "icon": "📖",
+            "color": "#f59e0b",
+            "isElective": false,
+            "order": 5
+          }
+        ],
+        "order": 1,
+        "streams": []
+      },
+      {
+        "classLevel": "12",
+        "name": "Class 12",
+        "hindiName": "कक्षा 12",
+        "hasStreams": true,
+        "streams": [
+          {
+            "streamId": "science_pcm",
+            "name": "Science (PCM)",
+            "hindiName": "विज्ञान (PCM)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics",
+                "hindiName": "भौतिक विज्ञान",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry",
+                "hindiName": "रसायन विज्ञान",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "math",
+                "name": "Mathematics",
+                "hindiName": "गणित",
+                "icon": "📐",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          },
+          {
+            "streamId": "science_pcb",
+            "name": "Science (PCB)",
+            "hindiName": "विज्ञान (PCB)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics",
+                "hindiName": "भौतिक विज्ञान",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry",
+                "hindiName": "रसायन विज्ञान",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "bio",
+                "name": "Biology",
+                "hindiName": "जीव विज्ञान",
+                "icon": "🧬",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          },
+          {
+            "streamId": "commerce",
+            "name": "Commerce",
+            "hindiName": "वाणिज्य",
+            "subjects": [
+              {
+                "code": "acc",
+                "name": "Accountancy",
+                "hindiName": "लेखाशास्त्र",
+                "icon": "📊",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "bst",
+                "name": "Business Studies",
+                "hindiName": "व्यवसाय अध्ययन",
+                "icon": "💼",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "eco",
+                "name": "Economics",
+                "hindiName": "अर्थशास्त्र",
+                "icon": "📈",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          },
+          {
+            "streamId": "arts",
+            "name": "Arts / Humanities",
+            "hindiName": "कला / मानविकी",
+            "subjects": [
+              {
+                "code": "hist",
+                "name": "History",
+                "hindiName": "इतिहास",
+                "icon": "🏛️",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "pol",
+                "name": "Political Science",
+                "hindiName": "राजनीति विज्ञान",
+                "icon": "⚖️",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "geo",
+                "name": "Geography",
+                "hindiName": "भूगोल",
+                "icon": "🗺️",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "eng",
+                "name": "English Core",
+                "hindiName": "अंग्रेज़ी कोर",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 4
+              }
+            ]
+          }
+        ],
+        "order": 2,
+        "subjects": []
+      }
+    ],
+    "createdAt": "2026-10-19T10:21:46.564Z",
+    "customSettings": {},
+    "examPhases": [
+      {
+        "phaseId": "mid_term",
+        "name": "Mid-Term Exam",
+        "hindiName": "मध्य-सत्र परीक्षा",
+        "syllabusCutoffRatio": 0.5,
+        "order": 1,
+        "examMonth": "September",
+        "isActive": true
+      },
+      {
+        "phaseId": "pre_board",
+        "name": "Pre-Board Exam",
+        "hindiName": "प्री-बोर्ड परीक्षा",
+        "syllabusCutoffRatio": 1,
+        "order": 2,
+        "examMonth": "January",
+        "isActive": true
+      },
+      {
+        "phaseId": "annual",
+        "name": "CBSE Board Exam",
+        "hindiName": "वार्षिक बोर्ड परीक्षा",
+        "syllabusCutoffRatio": 1,
+        "order": 3,
+        "examMonth": "February",
+        "isActive": true
+      }
+    ],
+    "hasSetCode": false,
+    "hindiName": "केंद्रीय माध्यमिक शिक्षा बोर्ड (CBSE)",
+    "isActive": true,
+    "isFallback": false,
+    "name": "Central Board of Secondary Education (CBSE)",
+    "paperPattern": {
+      "mcqCount": 20,
+      "attemptLimit": 20,
+      "marksPerMcq": 1,
+      "durationMinutes": 180,
+      "negativeMarking": 0,
+      "optionsCount": 4,
+      "hasShortAnswer": true,
+      "shortCount": 15,
+      "shortMarks": 2,
+      "hasLongAnswer": true,
+      "longCount": 6,
+      "longMarks": 5,
+      "totalMarks": 80,
+      "shortAttemptLimit": 15,
+      "longAttemptLimit": 6
+    },
+    "setCodes": [],
+    "shortName": "CBSE",
+    "sourceCreditText": "CBSE Official Question Papers, Marking Schemes & NCERT",
+    "state": "National",
+    "supportedMediums": [
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-11-06T10:19:21.205Z"
+  },
+  {
+    "_id": "6ad5ef3a349c56c7b6e5316e",
+    "code": "up_board",
+    "__v": 0,
+    "answerKeyFormat": "letters",
+    "classes": [
+      {
+        "classLevel": "10",
+        "name": "High School (Class 10)",
+        "hindiName": "हाई स्कूल (कक्षा 10)",
+        "hasStreams": false,
+        "subjects": [
+          {
+            "code": "sci",
+            "name": "Science (विज्ञान)",
+            "hindiName": "विज्ञान",
+            "icon": "🔬",
+            "color": "#06b6d4",
+            "isElective": false,
+            "order": 1
+          },
+          {
+            "code": "math",
+            "name": "Mathematics (गणित)",
+            "hindiName": "गणित",
+            "icon": "📐",
+            "color": "#3b82f6",
+            "isElective": false,
+            "order": 2
+          },
+          {
+            "code": "sst",
+            "name": "Social Science (सामाजिक विज्ञान)",
+            "hindiName": "सामाजिक विज्ञान",
+            "icon": "🌍",
+            "color": "#10b981",
+            "isElective": false,
+            "order": 3
+          },
+          {
+            "code": "hin",
+            "name": "Hindi (हिन्दी)",
+            "hindiName": "हिन्दी",
+            "icon": "📖",
+            "color": "#f59e0b",
+            "isElective": false,
+            "order": 4
+          },
+          {
+            "code": "eng",
+            "name": "English (अंग्रेज़ी)",
+            "hindiName": "अंग्रेज़ी",
+            "icon": "🔤",
+            "color": "#8b5cf6",
+            "isElective": false,
+            "order": 5
+          }
+        ],
+        "order": 1,
+        "streams": []
+      },
+      {
+        "classLevel": "12",
+        "name": "Intermediate (Class 12)",
+        "hindiName": "इंटरमीडिएट (कक्षा 12)",
+        "hasStreams": true,
+        "streams": [
+          {
+            "streamId": "science_pcm",
+            "name": "Science (PCM)",
+            "hindiName": "विज्ञान (PCM)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics (भौतिकी)",
+                "hindiName": "भौतिकी",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry (रसायन शास्त्र)",
+                "hindiName": "रसायन शास्त्र",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "math",
+                "name": "Mathematics (गणित)",
+                "hindiName": "गणित",
+                "icon": "📐",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi (हिन्दी)",
+                "hindiName": "हिन्दी",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी",
+                "icon": "🔤",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "science_pcb",
+            "name": "Science (PCB)",
+            "hindiName": "विज्ञान (PCB)",
+            "subjects": [
+              {
+                "code": "phy",
+                "name": "Physics (भौतिकी)",
+                "hindiName": "भौतिकी",
+                "icon": "⚛️",
+                "color": "#06b6d4",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "chem",
+                "name": "Chemistry (रसायन शास्त्र)",
+                "hindiName": "रसायन शास्त्र",
+                "icon": "🧪",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "bio",
+                "name": "Biology (जीव विज्ञान)",
+                "hindiName": "जीव विज्ञान",
+                "icon": "🧬",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi (हिन्दी)",
+                "hindiName": "हिन्दी",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "commerce",
+            "name": "Commerce (वाणिज्य)",
+            "hindiName": "वाणिज्य",
+            "subjects": [
+              {
+                "code": "acc",
+                "name": "Accountancy (लेखाशास्त्र)",
+                "hindiName": "लेखाशास्त्र",
+                "icon": "📊",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "bst",
+                "name": "Business Studies (व्यवसाय अध्ययन)",
+                "hindiName": "व्यवसाय अध्ययन",
+                "icon": "💼",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "eco",
+                "name": "Economics (अर्थशास्त्र)",
+                "hindiName": "अर्थशास्त्र",
+                "icon": "📈",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi (हिन्दी)",
+                "hindiName": "हिन्दी",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          },
+          {
+            "streamId": "arts",
+            "name": "Arts / Humanities (कला)",
+            "hindiName": "कला / मानविकी",
+            "subjects": [
+              {
+                "code": "hist",
+                "name": "History (इतिहास)",
+                "hindiName": "इतिहास",
+                "icon": "🏛️",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 1
+              },
+              {
+                "code": "pol",
+                "name": "Political Science (राजनीति विज्ञान)",
+                "hindiName": "राजनीति विज्ञान",
+                "icon": "⚖️",
+                "color": "#3b82f6",
+                "isElective": false,
+                "order": 2
+              },
+              {
+                "code": "geo",
+                "name": "Geography (भूगोल)",
+                "hindiName": "भूगोल",
+                "icon": "🗺️",
+                "color": "#10b981",
+                "isElective": false,
+                "order": 3
+              },
+              {
+                "code": "hin",
+                "name": "Hindi (हिन्दी)",
+                "hindiName": "हिन्दी",
+                "icon": "📖",
+                "color": "#f59e0b",
+                "isElective": false,
+                "order": 4
+              },
+              {
+                "code": "eng",
+                "name": "English (अंग्रेज़ी)",
+                "hindiName": "अंग्रेज़ी",
+                "icon": "🔤",
+                "color": "#8b5cf6",
+                "isElective": false,
+                "order": 5
+              }
+            ]
+          }
+        ],
+        "order": 2,
+        "subjects": []
+      }
+    ],
+    "createdAt": "2026-10-19T10:21:46.651Z",
+    "customSettings": {},
+    "examPhases": [
+      {
+        "phaseId": "half_yearly",
+        "name": "Half-Yearly Exam",
+        "hindiName": "अर्धवार्षिक परीक्षा",
+        "syllabusCutoffRatio": 0.5,
+        "order": 1,
+        "examMonth": "October",
+        "isActive": true
+      },
+      {
+        "phaseId": "pre_board",
+        "name": "Pre-Board Exam",
+        "hindiName": "प्री-बोर्ड परीक्षा",
+        "syllabusCutoffRatio": 1,
+        "order": 2,
+        "examMonth": "January",
+        "isActive": true
+      },
+      {
+        "phaseId": "annual",
+        "name": "UP Board High School / Inter Exam",
+        "hindiName": "वार्षिक बोर्ड परीक्षा",
+        "syllabusCutoffRatio": 1,
+        "order": 3,
+        "examMonth": "February",
+        "isActive": true
+      }
+    ],
+    "hasSetCode": true,
+    "hindiName": "उत्तर प्रदेश माध्यमिक शिक्षा परिषद",
+    "isActive": true,
+    "isFallback": false,
+    "name": "Uttar Pradesh Madhyamik Shiksha Parishad (UP Board)",
+    "paperPattern": {
+      "mcqCount": 20,
+      "attemptLimit": 20,
+      "marksPerMcq": 1,
+      "durationMinutes": 195,
+      "negativeMarking": 0,
+      "optionsCount": 4,
+      "hasShortAnswer": true,
+      "shortCount": 10,
+      "shortMarks": 2,
+      "hasLongAnswer": true,
+      "longCount": 5,
+      "longMarks": 6,
+      "totalMarks": 70,
+      "shortAttemptLimit": 10,
+      "longAttemptLimit": 5
+    },
+    "setCodes": [
+      "801",
+      "802",
+      "803",
+      "804",
+      "805",
+      "806",
+      "807"
+    ],
+    "shortName": "UP Board",
+    "sourceCreditText": "UPMSP Official Question Papers & Syllabus",
+    "state": "Uttar Pradesh",
+    "supportedMediums": [
+      "Hindi",
+      "English"
+    ],
+    "updatedAt": "2026-11-06T10:19:21.528Z"
+  }
+]
+
+=====================================================
+2️⃣ CLASS 12 CHAPTERS DETAILED CHECK
+=====================================================
+[
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "acc",
+      "subject": "Accountancy",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 14,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Accounting for Partnership Firms: Fundamentals",
+        "title": "Accounting for Partnership Firms: Fundamentals",
+        "publicId": "nexus/ncert/accountancy12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Accounting for Partnership Firms: Reconstitution",
+        "title": "Accounting for Partnership Firms: Reconstitution",
+        "publicId": "nexus/ncert/accountancy12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Reconstitution of a Partnership Firm: Admission of a Partner",
+        "title": "Reconstitution of a Partnership Firm: Admission of a Partner",
+        "publicId": "nexus/ncert/accountancy12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Reconstitution of a Partnership Firm: Retirement/Death of a Partner",
+        "title": "Reconstitution of a Partnership Firm: Retirement/Death of a Partner",
+        "publicId": "nexus/ncert/accountancy12english04",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Accounting for Share Capital",
+        "title": "Accounting for Share Capital",
+        "publicId": "nexus/ncert/accountancy12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Issue and Redemption of Debentures",
+        "title": "Issue and Redemption of Debentures",
+        "publicId": "nexus/ncert/accountancy12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Financial Statements of a Company",
+        "title": "Financial Statements of a Company",
+        "publicId": "nexus/ncert/accountancy12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Analysis of Financial Statements",
+        "title": "Analysis of Financial Statements",
+        "publicId": "nexus/ncert/accountancy12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Accounting Ratios",
+        "title": "Accounting Ratios",
+        "publicId": "nexus/ncert/accountancy12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Cash Flow Statement",
+        "title": "Cash Flow Statement",
+        "publicId": "nexus/ncert/accountancy12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Computerised Accounting System - Chapter 2",
+        "title": "Computerised Accounting System - Chapter 2",
+        "publicId": "nexus/ncert/accountancy12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Computerised Accounting System - Chapter 3",
+        "title": "Computerised Accounting System - Chapter 3",
+        "publicId": "nexus/ncert/accountancy12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Accounting for Not-for-Profit Organisation (NPO)",
+        "title": "Accounting for Not-for-Profit Organisation (NPO)",
+        "publicId": "nexus/ncert/accountancy12english14",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Dissolution of a Partnership Firm",
+        "title": "Dissolution of a Partnership Firm",
+        "publicId": "nexus/ncert/accountancy12english05",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "acc",
+      "subject": "Accountancy",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 13,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "साझेदारी फर्मों का लेखांकन: आधारभूत अवधारणाएँ",
+        "title": "साझेदारी फर्मों का लेखांकन: आधारभूत अवधारणाएँ",
+        "publicId": "nexus/ncert/accountancy12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "साझेदारी फर्मों का लेखांकन: पुनर्गठन",
+        "title": "साझेदारी फर्मों का लेखांकन: पुनर्गठन",
+        "publicId": "nexus/ncert/accountancy12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "साझेदारी फर्म का पुनर्गठन: साझेदार का प्रवेश",
+        "title": "साझेदारी फर्म का पुनर्गठन: साझेदार का प्रवेश",
+        "publicId": "nexus/ncert/accountancy12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "साझेदारी फर्म का पुनर्गठन: साझेदार की सेवानिवृत्ति/मृत्यु",
+        "title": "साझेदारी फर्म का पुनर्गठन: साझेदार की सेवानिवृत्ति/मृत्यु",
+        "publicId": "nexus/ncert/accountancy12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "साझेदारी फर्म का विघटन",
+        "title": "साझेदारी फर्म का विघटन",
+        "publicId": "nexus/ncert/accountancy12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "अंश पूँजी के लिए लेखांकन",
+        "title": "अंश पूँजी के लिए लेखांकन",
+        "publicId": "nexus/ncert/accountancy12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "ऋणपत्रों का निर्गमन और मोचन",
+        "title": "ऋणपत्रों का निर्गमन और मोचन",
+        "publicId": "nexus/ncert/accountancy12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "कंपनी के वित्तीय विवरण",
+        "title": "कंपनी के वित्तीय विवरण",
+        "publicId": "nexus/ncert/accountancy12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "वित्तीय विवरणों का विश्लेषण",
+        "title": "वित्तीय विवरणों का विश्लेषण",
+        "publicId": "nexus/ncert/accountancy12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "लेखांकन अनुपात",
+        "title": "लेखांकन अनुपात",
+        "publicId": "nexus/ncert/accountancy12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "रोकड़ प्रवाह विवरण",
+        "title": "रोकड़ प्रवाह विवरण",
+        "publicId": "nexus/ncert/accountancy12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Rinpatron Ka Mochan (Redemption of Debentures)",
+        "title": "Rinpatron Ka Mochan (Redemption of Debentures)",
+        "publicId": "nexus/ncert/accountancy12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Alabhkari Sansthaon Ke Liye Lekhankan (NPO)",
+        "title": "Alabhkari Sansthaon Ke Liye Lekhankan (NPO)",
+        "publicId": "nexus/ncert/accountancy12hindi12",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "bio",
+      "subject": "Biology",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Sexual Reproduction in Flowering Plants",
+        "title": "Sexual Reproduction in Flowering Plants",
+        "publicId": "nexus/ncert/biology12english01",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Reproductive Health",
+        "title": "Reproductive Health",
+        "publicId": "nexus/ncert/biology12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Principles of Inheritance and Variation",
+        "title": "Principles of Inheritance and Variation",
+        "publicId": "nexus/ncert/biology12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Molecular Basis of Inheritance",
+        "title": "Molecular Basis of Inheritance",
+        "publicId": "nexus/ncert/biology12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Evolution",
+        "title": "Evolution",
+        "publicId": "nexus/ncert/biology12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Human Health and Disease",
+        "title": "Human Health and Disease",
+        "publicId": "nexus/ncert/biology12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Microbes in Human Welfare",
+        "title": "Microbes in Human Welfare",
+        "publicId": "nexus/ncert/biology12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Biotechnology: Principles and Processes",
+        "title": "Biotechnology: Principles and Processes",
+        "publicId": "nexus/ncert/biology12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Biotechnology and its Applications",
+        "title": "Biotechnology and its Applications",
+        "publicId": "nexus/ncert/biology12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Organisms and Populations",
+        "title": "Organisms and Populations",
+        "publicId": "nexus/ncert/biology12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Ecosystem",
+        "title": "Ecosystem",
+        "publicId": "nexus/ncert/biology12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Biodiversity and Conservation",
+        "title": "Biodiversity and Conservation",
+        "publicId": "nexus/ncert/biology12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Reproduction in Organisms",
+        "title": "Reproduction in Organisms",
+        "publicId": "nexus/ncert/biology12english14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Strategies for Enhancement in Food Production",
+        "title": "Strategies for Enhancement in Food Production",
+        "publicId": "nexus/ncert/biology12english15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Environmental Issues",
+        "title": "Environmental Issues",
+        "publicId": "nexus/ncert/biology12english16",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Human Reproduction",
+        "title": "Human Reproduction",
+        "publicId": "nexus/ncert/biology12english02",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "bio",
+      "subject": "Biology",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "पुष्पी पादपों में लैंगिक प्रजनन",
+        "title": "पुष्पी पादपों में लैंगिक प्रजनन",
+        "publicId": "nexus/ncert/biology12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "मानव जनन",
+        "title": "मानव जनन",
+        "publicId": "nexus/ncert/biology12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "जनन स्वास्थ्य",
+        "title": "जनन स्वास्थ्य",
+        "publicId": "nexus/ncert/biology12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "वंशागति तथा विविधता के सिद्धांत",
+        "title": "वंशागति तथा विविधता के सिद्धांत",
+        "publicId": "nexus/ncert/biology12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "वंशागति के आण्विक आधार",
+        "title": "वंशागति के आण्विक आधार",
+        "publicId": "nexus/ncert/biology12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Evolution",
+        "title": "Evolution",
+        "publicId": "nexus/ncert/biology12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Human Health and Disease",
+        "title": "Human Health and Disease",
+        "publicId": "nexus/ncert/biology12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Microbes in Human Welfare",
+        "title": "Microbes in Human Welfare",
+        "publicId": "nexus/ncert/biology12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Biotechnology: Principles and Processes",
+        "title": "Biotechnology: Principles and Processes",
+        "publicId": "nexus/ncert/biology12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Biotechnology and its Applications",
+        "title": "Biotechnology and its Applications",
+        "publicId": "nexus/ncert/biology12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Organisms and Populations",
+        "title": "Organisms and Populations",
+        "publicId": "nexus/ncert/biology12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Ecosystem",
+        "title": "Ecosystem",
+        "publicId": "nexus/ncert/biology12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Biodiversity and Conservation",
+        "title": "Biodiversity and Conservation",
+        "publicId": "nexus/ncert/biology12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Jeevon Mein Janan",
+        "title": "Jeevon Mein Janan",
+        "publicId": "nexus/ncert/biology12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Khadya Utpadan Mein Vriddhi Ki Karyaniti",
+        "title": "Khadya Utpadan Mein Vriddhi Ki Karyaniti",
+        "publicId": "nexus/ncert/biology12hindi15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Paryavaran Ke Mudde",
+        "title": "Paryavaran Ke Mudde",
+        "publicId": "nexus/ncert/biology12hindi16",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "bst",
+      "subject": "Business Studies",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 13,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Nature and Significance of Management",
+        "title": "Nature and Significance of Management",
+        "publicId": "nexus/ncert/businessstudies12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Principles of Management",
+        "title": "Principles of Management",
+        "publicId": "nexus/ncert/businessstudies12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Business Environment",
+        "title": "Business Environment",
+        "publicId": "nexus/ncert/businessstudies12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Planning",
+        "title": "Planning",
+        "publicId": "nexus/ncert/businessstudies12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Organising",
+        "title": "Organising",
+        "publicId": "nexus/ncert/businessstudies12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Staffing",
+        "title": "Staffing",
+        "publicId": "nexus/ncert/businessstudies12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Directing",
+        "title": "Directing",
+        "publicId": "nexus/ncert/businessstudies12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Controlling",
+        "title": "Controlling",
+        "publicId": "nexus/ncert/businessstudies12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Financial Management",
+        "title": "Financial Management",
+        "publicId": "nexus/ncert/businessstudies12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Financial Markets",
+        "title": "Financial Markets",
+        "publicId": "nexus/ncert/businessstudies12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Marketing Management",
+        "title": "Marketing Management",
+        "publicId": "nexus/ncert/businessstudies12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Consumer Protection",
+        "title": "Consumer Protection",
+        "publicId": "nexus/ncert/businessstudies12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Entrepreneurship Development",
+        "title": "Entrepreneurship Development",
+        "publicId": "nexus/ncert/businessstudies12english13",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "bst",
+      "subject": "Business Studies",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 13,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "प्रबंध की प्रकृति एवं महत्त्व",
+        "title": "प्रबंध की प्रकृति एवं महत्त्व",
+        "publicId": "nexus/ncert/businessstudies12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "प्रबंध के सिद्धांत",
+        "title": "प्रबंध के सिद्धांत",
+        "publicId": "nexus/ncert/businessstudies12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "व्यावसायिक वातावरण",
+        "title": "व्यावसायिक वातावरण",
+        "publicId": "nexus/ncert/businessstudies12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "नियोजन",
+        "title": "नियोजन",
+        "publicId": "nexus/ncert/businessstudies12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "संगठन",
+        "title": "संगठन",
+        "publicId": "nexus/ncert/businessstudies12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "कर्मचारी प्रबंध",
+        "title": "कर्मचारी प्रबंध",
+        "publicId": "nexus/ncert/businessstudies12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "निर्देशन",
+        "title": "निर्देशन",
+        "publicId": "nexus/ncert/businessstudies12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "नियंत्रण",
+        "title": "नियंत्रण",
+        "publicId": "nexus/ncert/businessstudies12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "वित्तीय प्रबंध",
+        "title": "वित्तीय प्रबंध",
+        "publicId": "nexus/ncert/businessstudies12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "वित्तीय बाजार",
+        "title": "वित्तीय बाजार",
+        "publicId": "nexus/ncert/businessstudies12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "विपणन प्रबंध",
+        "title": "विपणन प्रबंध",
+        "publicId": "nexus/ncert/businessstudies12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "उपभोक्ता संरक्षण",
+        "title": "उपभोक्ता संरक्षण",
+        "publicId": "nexus/ncert/businessstudies12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Udyamita Vikas",
+        "title": "Udyamita Vikas",
+        "publicId": "nexus/ncert/businessstudies12hindi13",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "chem",
+      "subject": "Chemistry",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Solutions",
+        "title": "Solutions",
+        "publicId": "nexus/ncert/chemistry12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Electrochemistry",
+        "title": "Electrochemistry",
+        "publicId": "nexus/ncert/chemistry12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Chemical Kinetics",
+        "title": "Chemical Kinetics",
+        "publicId": "nexus/ncert/chemistry12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "The d- and f-Block Elements",
+        "title": "The d- and f-Block Elements",
+        "publicId": "nexus/ncert/chemistry12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Coordination Compounds",
+        "title": "Coordination Compounds",
+        "publicId": "nexus/ncert/chemistry12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Haloalkanes and Haloarenes",
+        "title": "Haloalkanes and Haloarenes",
+        "publicId": "nexus/ncert/chemistry12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Alcohols, Phenols and Ethers",
+        "title": "Alcohols, Phenols and Ethers",
+        "publicId": "nexus/ncert/chemistry12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Aldehydes, Ketones and Carboxylic Acids",
+        "title": "Aldehydes, Ketones and Carboxylic Acids",
+        "publicId": "nexus/ncert/chemistry12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Amines",
+        "title": "Amines",
+        "publicId": "nexus/ncert/chemistry12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Biomolecules",
+        "title": "Biomolecules",
+        "publicId": "nexus/ncert/chemistry12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "The Solid State",
+        "title": "The Solid State",
+        "publicId": "nexus/ncert/chemistry12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Surface Chemistry",
+        "title": "Surface Chemistry",
+        "publicId": "nexus/ncert/chemistry12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "General Principles and Processes of Isolation of Elements",
+        "title": "General Principles and Processes of Isolation of Elements",
+        "publicId": "nexus/ncert/chemistry12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "The p-Block Elements",
+        "title": "The p-Block Elements",
+        "publicId": "nexus/ncert/chemistry12english14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Polymers",
+        "title": "Polymers",
+        "publicId": "nexus/ncert/chemistry12english15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Chemistry in Everyday Life",
+        "title": "Chemistry in Everyday Life",
+        "publicId": "nexus/ncert/chemistry12english16",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "chem",
+      "subject": "Chemistry",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "विलयन",
+        "title": "विलयन",
+        "publicId": "nexus/ncert/chemistry12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "वैद्युतरसायन",
+        "title": "वैद्युतरसायन",
+        "publicId": "nexus/ncert/chemistry12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "रासायनिक बलगतिकी",
+        "title": "रासायनिक बलगतिकी",
+        "publicId": "nexus/ncert/chemistry12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "d- एवं f-ब्लॉक के तत्व",
+        "title": "d- एवं f-ब्लॉक के तत्व",
+        "publicId": "nexus/ncert/chemistry12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "उपसहसंयोजन यौगिक",
+        "title": "उपसहसंयोजन यौगिक",
+        "publicId": "nexus/ncert/chemistry12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Haloalkanes and Haloarenes",
+        "title": "Haloalkanes and Haloarenes",
+        "publicId": "nexus/ncert/chemistry12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Alcohols, Phenols and Ethers",
+        "title": "Alcohols, Phenols and Ethers",
+        "publicId": "nexus/ncert/chemistry12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Aldehydes, Ketones and Carboxylic Acids",
+        "title": "Aldehydes, Ketones and Carboxylic Acids",
+        "publicId": "nexus/ncert/chemistry12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Amines",
+        "title": "Amines",
+        "publicId": "nexus/ncert/chemistry12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Biomolecules",
+        "title": "Biomolecules",
+        "publicId": "nexus/ncert/chemistry12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Thos Avastha (The Solid State)",
+        "title": "Thos Avastha (The Solid State)",
+        "publicId": "nexus/ncert/chemistry12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Prishth Rasayan (Surface Chemistry)",
+        "title": "Prishth Rasayan (Surface Chemistry)",
+        "publicId": "nexus/ncert/chemistry12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Tatvon Ke Nishkarshan Ke Siddhant",
+        "title": "Tatvon Ke Nishkarshan Ke Siddhant",
+        "publicId": "nexus/ncert/chemistry12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "p-Block Ke Tatva",
+        "title": "p-Block Ke Tatva",
+        "publicId": "nexus/ncert/chemistry12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Bahulak (Polymers)",
+        "title": "Bahulak (Polymers)",
+        "publicId": "nexus/ncert/chemistry12hindi15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Dainik Jeevan Mein Rasayan",
+        "title": "Dainik Jeevan Mein Rasayan",
+        "publicId": "nexus/ncert/chemistry12hindi16",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "eco",
+      "subject": "Economics",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Introduction to Macroeconomics",
+        "title": "Introduction to Macroeconomics",
+        "publicId": "nexus/ncert/economics12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "National Income Accounting",
+        "title": "National Income Accounting",
+        "publicId": "nexus/ncert/economics12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Money and Banking",
+        "title": "Money and Banking",
+        "publicId": "nexus/ncert/economics12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Determination of Income and Employment",
+        "title": "Determination of Income and Employment",
+        "publicId": "nexus/ncert/economics12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Government Budget and the Economy",
+        "title": "Government Budget and the Economy",
+        "publicId": "nexus/ncert/economics12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Open Economy Macroeconomics",
+        "title": "Open Economy Macroeconomics",
+        "publicId": "nexus/ncert/economics12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Indian Economy on the Eve of Independence",
+        "title": "Indian Economy on the Eve of Independence",
+        "publicId": "nexus/ncert/economics12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Indian Economy 1950-1990",
+        "title": "Indian Economy 1950-1990",
+        "publicId": "nexus/ncert/economics12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Liberalisation, Privatisation and Globalisation: An Appraisal",
+        "title": "Liberalisation, Privatisation and Globalisation: An Appraisal",
+        "publicId": "nexus/ncert/economics12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Human Capital Formation in India",
+        "title": "Human Capital Formation in India",
+        "publicId": "nexus/ncert/economics12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Rural Development",
+        "title": "Rural Development",
+        "publicId": "nexus/ncert/economics12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Employment: Growth, Informalisation and Other Issues",
+        "title": "Employment: Growth, Informalisation and Other Issues",
+        "publicId": "nexus/ncert/economics12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Environment and Sustainable Development",
+        "title": "Environment and Sustainable Development",
+        "publicId": "nexus/ncert/economics12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Comparative Development Experiences of India and its Neighbours",
+        "title": "Comparative Development Experiences of India and its Neighbours",
+        "publicId": "nexus/ncert/economics12english14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Poverty",
+        "title": "Poverty",
+        "publicId": "nexus/ncert/economics12english15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Infrastructure",
+        "title": "Infrastructure",
+        "publicId": "nexus/ncert/economics12english16",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "eco",
+      "subject": "Economics",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "समष्टि अर्थशास्त्र का परिचय",
+        "title": "समष्टि अर्थशास्त्र का परिचय",
+        "publicId": "nexus/ncert/economics12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "राष्ट्रीय आय का लेखांकन",
+        "title": "राष्ट्रीय आय का लेखांकन",
+        "publicId": "nexus/ncert/economics12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "मुद्रा और बैंकिंग",
+        "title": "मुद्रा और बैंकिंग",
+        "publicId": "nexus/ncert/economics12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "आय और रोजगार के निर्धारण",
+        "title": "आय और रोजगार के निर्धारण",
+        "publicId": "nexus/ncert/economics12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "सरकारी बजट और अर्थव्यवस्था",
+        "title": "सरकारी बजट और अर्थव्यवस्था",
+        "publicId": "nexus/ncert/economics12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "खुली अर्थव्यवस्था का समष्टि अर्थशास्त्र",
+        "title": "खुली अर्थव्यवस्था का समष्टि अर्थशास्त्र",
+        "publicId": "nexus/ncert/economics12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "स्वतंत्रता की पूर्व संध्या पर भारतीय अर्थव्यवस्था",
+        "title": "स्वतंत्रता की पूर्व संध्या पर भारतीय अर्थव्यवस्था",
+        "publicId": "nexus/ncert/economics12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "भारतीय अर्थव्यवस्था 1950-1990",
+        "title": "भारतीय अर्थव्यवस्था 1950-1990",
+        "publicId": "nexus/ncert/economics12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "उदारीकरण, निजीकरण और वैश्वीकरण: एक समीक्षा",
+        "title": "उदारीकरण, निजीकरण और वैश्वीकरण: एक समीक्षा",
+        "publicId": "nexus/ncert/economics12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "भारत में मानव पूँजी का निर्माण",
+        "title": "भारत में मानव पूँजी का निर्माण",
+        "publicId": "nexus/ncert/economics12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "ग्रामीण विकास",
+        "title": "ग्रामीण विकास",
+        "publicId": "nexus/ncert/economics12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "रोजगार: संवृद्धि, अनौपचारीकरण और अन्य मुद्दे",
+        "title": "रोजगार: संवृद्धि, अनौपचारीकरण और अन्य मुद्दे",
+        "publicId": "nexus/ncert/economics12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "पर्यावरण और धारणीय विकास",
+        "title": "पर्यावरण और धारणीय विकास",
+        "publicId": "nexus/ncert/economics12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "भारत और इसके पड़ोसियों के विकास अनुभवों की तुलना",
+        "title": "भारत और इसके पड़ोसियों के विकास अनुभवों की तुलना",
+        "publicId": "nexus/ncert/economics12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Nirdhanta (Poverty)",
+        "title": "Nirdhanta (Poverty)",
+        "publicId": "nexus/ncert/economics12hindi15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Aadharik Sanrachna (Infrastructure)",
+        "title": "Aadharik Sanrachna (Infrastructure)",
+        "publicId": "nexus/ncert/economics12hindi16",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "eng",
+      "subject": "English Core",
+      "medium": "English",
+      "stream": "commerce"
+    },
+    "count": 26,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "The Last Lesson",
+        "title": "The Last Lesson",
+        "publicId": "nexus/ncert/englishcore12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Lost Spring",
+        "title": "Lost Spring",
+        "publicId": "nexus/ncert/englishcore12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Deep Water",
+        "title": "Deep Water",
+        "publicId": "nexus/ncert/englishcore12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "The Rattrap",
+        "title": "The Rattrap",
+        "publicId": "nexus/ncert/englishcore12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Indigo",
+        "title": "Indigo",
+        "publicId": "nexus/ncert/englishcore12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Poets and Pancakes",
+        "title": "Poets and Pancakes",
+        "publicId": "nexus/ncert/englishcore12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "The Interview",
+        "title": "The Interview",
+        "publicId": "nexus/ncert/englishcore12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Going Places",
+        "title": "Going Places",
+        "publicId": "nexus/ncert/englishcore12english08",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Kaliedoscope - Chapter 11",
+        "title": "Kaliedoscope - Chapter 11",
+        "publicId": "nexus/ncert/englishcore12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Kaliedoscope - Chapter 12",
+        "title": "Kaliedoscope - Chapter 12",
+        "publicId": "nexus/ncert/englishcore12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Kaliedoscope - Chapter 13",
+        "title": "Kaliedoscope - Chapter 13",
+        "publicId": "nexus/ncert/englishcore12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Kaliedoscope - Chapter 14",
+        "title": "Kaliedoscope - Chapter 14",
+        "publicId": "nexus/ncert/englishcore12english14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Kaliedoscope - Chapter 15",
+        "title": "Kaliedoscope - Chapter 15",
+        "publicId": "nexus/ncert/englishcore12english15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Kaliedoscope - Chapter 16",
+        "title": "Kaliedoscope - Chapter 16",
+        "publicId": "nexus/ncert/englishcore12english16",
+        "hasText": true
+      },
+      {
+        "no": 17,
+        "name": "Kaliedoscope - Chapter 17",
+        "title": "Kaliedoscope - Chapter 17",
+        "publicId": "nexus/ncert/englishcore12english17",
+        "hasText": true
+      },
+      {
+        "no": 18,
+        "name": "Kaliedoscope - Chapter 18",
+        "title": "Kaliedoscope - Chapter 18",
+        "publicId": "nexus/ncert/englishcore12english18",
+        "hasText": true
+      },
+      {
+        "no": 21,
+        "name": "Kaliedoscope - Chapter 21",
+        "title": "Kaliedoscope - Chapter 21",
+        "publicId": "nexus/ncert/englishcore12english21",
+        "hasText": true
+      },
+      {
+        "no": 32,
+        "name": "Flamingo - Chapter 11",
+        "title": "Flamingo - Chapter 11",
+        "publicId": "nexus/ncert/englishcore12english32",
+        "hasText": true
+      },
+      {
+        "no": 33,
+        "name": "Flamingo - Chapter 12",
+        "title": "Flamingo - Chapter 12",
+        "publicId": "nexus/ncert/englishcore12english33",
+        "hasText": true
+      },
+      {
+        "no": 34,
+        "name": "Flamingo - Chapter 13",
+        "title": "Flamingo - Chapter 13",
+        "publicId": "nexus/ncert/englishcore12english34",
+        "hasText": true
+      },
+      {
+        "no": 35,
+        "name": "Vistas - Chapter 1",
+        "title": "Vistas - Chapter 1",
+        "publicId": "nexus/ncert/englishcore12english35",
+        "hasText": true
+      },
+      {
+        "no": 36,
+        "name": "Vistas - Chapter 2",
+        "title": "Vistas - Chapter 2",
+        "publicId": "nexus/ncert/englishcore12english36",
+        "hasText": true
+      },
+      {
+        "no": 37,
+        "name": "Vistas - Chapter 3",
+        "title": "Vistas - Chapter 3",
+        "publicId": "nexus/ncert/englishcore12english37",
+        "hasText": true
+      },
+      {
+        "no": 38,
+        "name": "Vistas - Chapter 4",
+        "title": "Vistas - Chapter 4",
+        "publicId": "nexus/ncert/englishcore12english38",
+        "hasText": true
+      },
+      {
+        "no": 39,
+        "name": "Vistas - Chapter 5",
+        "title": "Vistas - Chapter 5",
+        "publicId": "nexus/ncert/englishcore12english39",
+        "hasText": true
+      },
+      {
+        "no": 40,
+        "name": "Vistas - Chapter 6",
+        "title": "Vistas - Chapter 6",
+        "publicId": "nexus/ncert/englishcore12english40",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "geo",
+      "subject": "Geography",
+      "medium": "English",
+      "stream": "arts"
+    },
+    "count": 20,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Human Geography Nature and Scope",
+        "title": "Human Geography Nature and Scope",
+        "publicId": "nexus/ncert/geography12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "The World Population: Distribution, Density and Growth",
+        "title": "The World Population: Distribution, Density and Growth",
+        "publicId": "nexus/ncert/geography12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Population Composition",
+        "title": "Population Composition",
+        "publicId": "nexus/ncert/geography12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Human Development",
+        "title": "Human Development",
+        "publicId": "nexus/ncert/geography12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Primary Activities",
+        "title": "Primary Activities",
+        "publicId": "nexus/ncert/geography12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Secondary Activities",
+        "title": "Secondary Activities",
+        "publicId": "nexus/ncert/geography12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Tertiary and Quaternary Activities",
+        "title": "Tertiary and Quaternary Activities",
+        "publicId": "nexus/ncert/geography12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Transport and Communication",
+        "title": "Transport and Communication",
+        "publicId": "nexus/ncert/geography12english08",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Practical Work in Geography Part II - Chapter 3",
+        "title": "Practical Work in Geography Part II - Chapter 3",
+        "publicId": "nexus/ncert/geography12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Practical Work in Geography Part II - Chapter 4",
+        "title": "Practical Work in Geography Part II - Chapter 4",
+        "publicId": "nexus/ncert/geography12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "India -People And Economy - Chapter 1",
+        "title": "India -People And Economy - Chapter 1",
+        "publicId": "nexus/ncert/geography12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "India -People And Economy - Chapter 2",
+        "title": "India -People And Economy - Chapter 2",
+        "publicId": "nexus/ncert/geography12english14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "India -People And Economy - Chapter 3",
+        "title": "India -People And Economy - Chapter 3",
+        "publicId": "nexus/ncert/geography12english15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "India -People And Economy - Chapter 4",
+        "title": "India -People And Economy - Chapter 4",
+        "publicId": "nexus/ncert/geography12english16",
+        "hasText": true
+      },
+      {
+        "no": 17,
+        "name": "India -People And Economy - Chapter 5",
+        "title": "India -People And Economy - Chapter 5",
+        "publicId": "nexus/ncert/geography12english17",
+        "hasText": true
+      },
+      {
+        "no": 18,
+        "name": "India -People And Economy - Chapter 6",
+        "title": "India -People And Economy - Chapter 6",
+        "publicId": "nexus/ncert/geography12english18",
+        "hasText": true
+      },
+      {
+        "no": 19,
+        "name": "India -People And Economy - Chapter 7",
+        "title": "India -People And Economy - Chapter 7",
+        "publicId": "nexus/ncert/geography12english19",
+        "hasText": true
+      },
+      {
+        "no": 20,
+        "name": "Population Composition",
+        "title": "Population Composition",
+        "publicId": "nexus/ncert/geography12english20",
+        "hasText": true
+      },
+      {
+        "no": 21,
+        "name": "Human Settlements",
+        "title": "Human Settlements",
+        "publicId": "nexus/ncert/geography12english21",
+        "hasText": true
+      },
+      {
+        "no": 22,
+        "name": "Migration: Types, Causes and Consequences",
+        "title": "Migration: Types, Causes and Consequences",
+        "publicId": "nexus/ncert/geography12english22",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "geo",
+      "subject": "Geography",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 20,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "मानव भूगोल: प्रकृति एवं विषय क्षेत्र",
+        "title": "मानव भूगोल: प्रकृति एवं विषय क्षेत्र",
+        "publicId": "nexus/ncert/geography12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "विश्व जनसंख्या: वितरण, घनत्व और वृद्धि",
+        "title": "विश्व जनसंख्या: वितरण, घनत्व और वृद्धि",
+        "publicId": "nexus/ncert/geography12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "जनसंख्या संघटन",
+        "title": "जनसंख्या संघटन",
+        "publicId": "nexus/ncert/geography12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "मानव विकास",
+        "title": "मानव विकास",
+        "publicId": "nexus/ncert/geography12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "प्राथमिक क्रियाकलाप",
+        "title": "प्राथमिक क्रियाकलाप",
+        "publicId": "nexus/ncert/geography12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "द्वितीयक क्रियाकलाप",
+        "title": "द्वितीयक क्रियाकलाप",
+        "publicId": "nexus/ncert/geography12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "तृतीयक और चतुर्थ क्रियाकलाप",
+        "title": "तृतीयक और चतुर्थ क्रियाकलाप",
+        "publicId": "nexus/ncert/geography12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "परिवहन तथा संचार",
+        "title": "परिवहन तथा संचार",
+        "publicId": "nexus/ncert/geography12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Bhugol main peryojnatmak pryogatmak karye - Chapter 3",
+        "title": "Bhugol main peryojnatmak pryogatmak karye - Chapter 3",
+        "publicId": "nexus/ncert/geography12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Bhugol main peryojnatmak pryogatmak karye - Chapter 4",
+        "title": "Bhugol main peryojnatmak pryogatmak karye - Chapter 4",
+        "publicId": "nexus/ncert/geography12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Bharat log aur arthvyasastha(Bhugol) - Chapter 1",
+        "title": "Bharat log aur arthvyasastha(Bhugol) - Chapter 1",
+        "publicId": "nexus/ncert/geography12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Bharat log aur arthvyasastha(Bhugol) - Chapter 2",
+        "title": "Bharat log aur arthvyasastha(Bhugol) - Chapter 2",
+        "publicId": "nexus/ncert/geography12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Bharat log aur arthvyasastha(Bhugol) - Chapter 3",
+        "title": "Bharat log aur arthvyasastha(Bhugol) - Chapter 3",
+        "publicId": "nexus/ncert/geography12hindi15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Bharat log aur arthvyasastha(Bhugol) - Chapter 4",
+        "title": "Bharat log aur arthvyasastha(Bhugol) - Chapter 4",
+        "publicId": "nexus/ncert/geography12hindi16",
+        "hasText": true
+      },
+      {
+        "no": 17,
+        "name": "Bharat log aur arthvyasastha(Bhugol) - Chapter 5",
+        "title": "Bharat log aur arthvyasastha(Bhugol) - Chapter 5",
+        "publicId": "nexus/ncert/geography12hindi17",
+        "hasText": true
+      },
+      {
+        "no": 18,
+        "name": "Bharat log aur arthvyasastha(Bhugol) - Chapter 6",
+        "title": "Bharat log aur arthvyasastha(Bhugol) - Chapter 6",
+        "publicId": "nexus/ncert/geography12hindi18",
+        "hasText": true
+      },
+      {
+        "no": 19,
+        "name": "Bharat log aur arthvyasastha(Bhugol) - Chapter 7",
+        "title": "Bharat log aur arthvyasastha(Bhugol) - Chapter 7",
+        "publicId": "nexus/ncert/geography12hindi19",
+        "hasText": true
+      },
+      {
+        "no": 20,
+        "name": "Jansankhya Sangathan",
+        "title": "Jansankhya Sangathan",
+        "publicId": "nexus/ncert/geography12hindi20",
+        "hasText": true
+      },
+      {
+        "no": 21,
+        "name": "Manav Basti",
+        "title": "Manav Basti",
+        "publicId": "nexus/ncert/geography12hindi21",
+        "hasText": true
+      },
+      {
+        "no": 22,
+        "name": "Pravas: Prakar, Karan Aur Parinam",
+        "title": "Pravas: Prakar, Karan Aur Parinam",
+        "publicId": "nexus/ncert/geography12hindi22",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "hin",
+      "subject": "Hindi Core",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 34,
+    "chapters": [
+      {
+        "no": 5,
+        "name": "Antra - Chapter 5",
+        "title": "Antra - Chapter 5",
+        "publicId": "nexus/ncert/hindicore12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Antra - Chapter 6",
+        "title": "Antra - Chapter 6",
+        "publicId": "nexus/ncert/hindicore12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Antra - Chapter 7",
+        "title": "Antra - Chapter 7",
+        "publicId": "nexus/ncert/hindicore12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Antra - Chapter 8",
+        "title": "Antra - Chapter 8",
+        "publicId": "nexus/ncert/hindicore12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Antra - Chapter 9",
+        "title": "Antra - Chapter 9",
+        "publicId": "nexus/ncert/hindicore12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Antra - Chapter 10",
+        "title": "Antra - Chapter 10",
+        "publicId": "nexus/ncert/hindicore12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Antra - Chapter 11",
+        "title": "Antra - Chapter 11",
+        "publicId": "nexus/ncert/hindicore12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Antra - Chapter 12",
+        "title": "Antra - Chapter 12",
+        "publicId": "nexus/ncert/hindicore12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Antra - Chapter 13",
+        "title": "Antra - Chapter 13",
+        "publicId": "nexus/ncert/hindicore12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Antra - Chapter 14",
+        "title": "Antra - Chapter 14",
+        "publicId": "nexus/ncert/hindicore12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Antra - Chapter 15",
+        "title": "Antra - Chapter 15",
+        "publicId": "nexus/ncert/hindicore12hindi15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Antra - Chapter 16",
+        "title": "Antra - Chapter 16",
+        "publicId": "nexus/ncert/hindicore12hindi16",
+        "hasText": true
+      },
+      {
+        "no": 17,
+        "name": "Antra - Chapter 17",
+        "title": "Antra - Chapter 17",
+        "publicId": "nexus/ncert/hindicore12hindi17",
+        "hasText": true
+      },
+      {
+        "no": 22,
+        "name": "Aroh - Chapter 1",
+        "title": "Aroh - Chapter 1",
+        "publicId": "nexus/ncert/hindicore12hindi22",
+        "hasText": true
+      },
+      {
+        "no": 23,
+        "name": "Aroh - Chapter 2",
+        "title": "Aroh - Chapter 2",
+        "publicId": "nexus/ncert/hindicore12hindi23",
+        "hasText": true
+      },
+      {
+        "no": 24,
+        "name": "Aroh - Chapter 3",
+        "title": "Aroh - Chapter 3",
+        "publicId": "nexus/ncert/hindicore12hindi24",
+        "hasText": true
+      },
+      {
+        "no": 25,
+        "name": "Aroh - Chapter 4",
+        "title": "Aroh - Chapter 4",
+        "publicId": "nexus/ncert/hindicore12hindi25",
+        "hasText": true
+      },
+      {
+        "no": 26,
+        "name": "Aroh - Chapter 5",
+        "title": "Aroh - Chapter 5",
+        "publicId": "nexus/ncert/hindicore12hindi26",
+        "hasText": true
+      },
+      {
+        "no": 27,
+        "name": "Aroh - Chapter 6",
+        "title": "Aroh - Chapter 6",
+        "publicId": "nexus/ncert/hindicore12hindi27",
+        "hasText": true
+      },
+      {
+        "no": 28,
+        "name": "Aroh - Chapter 7",
+        "title": "Aroh - Chapter 7",
+        "publicId": "nexus/ncert/hindicore12hindi28",
+        "hasText": true
+      },
+      {
+        "no": 29,
+        "name": "Aroh - Chapter 8",
+        "title": "Aroh - Chapter 8",
+        "publicId": "nexus/ncert/hindicore12hindi29",
+        "hasText": true
+      },
+      {
+        "no": 30,
+        "name": "Aroh - Chapter 9",
+        "title": "Aroh - Chapter 9",
+        "publicId": "nexus/ncert/hindicore12hindi30",
+        "hasText": true
+      },
+      {
+        "no": 31,
+        "name": "Aroh - Chapter 10",
+        "title": "Aroh - Chapter 10",
+        "publicId": "nexus/ncert/hindicore12hindi31",
+        "hasText": true
+      },
+      {
+        "no": 32,
+        "name": "Aroh - Chapter 11",
+        "title": "Aroh - Chapter 11",
+        "publicId": "nexus/ncert/hindicore12hindi32",
+        "hasText": true
+      },
+      {
+        "no": 33,
+        "name": "Aroh - Chapter 12",
+        "title": "Aroh - Chapter 12",
+        "publicId": "nexus/ncert/hindicore12hindi33",
+        "hasText": true
+      },
+      {
+        "no": 34,
+        "name": "Aroh - Chapter 13",
+        "title": "Aroh - Chapter 13",
+        "publicId": "nexus/ncert/hindicore12hindi34",
+        "hasText": true
+      },
+      {
+        "no": 35,
+        "name": "Aroh - Chapter 14",
+        "title": "Aroh - Chapter 14",
+        "publicId": "nexus/ncert/hindicore12hindi35",
+        "hasText": true
+      },
+      {
+        "no": 36,
+        "name": "Aroh - Chapter 15",
+        "title": "Aroh - Chapter 15",
+        "publicId": "nexus/ncert/hindicore12hindi36",
+        "hasText": true
+      },
+      {
+        "no": 37,
+        "name": "Vitan - Chapter 1",
+        "title": "Vitan - Chapter 1",
+        "publicId": "nexus/ncert/hindicore12hindi37",
+        "hasText": true
+      },
+      {
+        "no": 38,
+        "name": "Vitan - Chapter 2",
+        "title": "Vitan - Chapter 2",
+        "publicId": "nexus/ncert/hindicore12hindi38",
+        "hasText": true
+      },
+      {
+        "no": 39,
+        "name": "Vitan - Chapter 3",
+        "title": "Vitan - Chapter 3",
+        "publicId": "nexus/ncert/hindicore12hindi39",
+        "hasText": true
+      },
+      {
+        "no": 40,
+        "name": "Antral Bhag 2 - Chapter 1",
+        "title": "Antral Bhag 2 - Chapter 1",
+        "publicId": "nexus/ncert/hindicore12hindi40",
+        "hasText": true
+      },
+      {
+        "no": 41,
+        "name": "Antral Bhag 2 - Chapter 2",
+        "title": "Antral Bhag 2 - Chapter 2",
+        "publicId": "nexus/ncert/hindicore12hindi41",
+        "hasText": true
+      },
+      {
+        "no": 42,
+        "name": "Antral Bhag 2 - Chapter 3",
+        "title": "Antral Bhag 2 - Chapter 3",
+        "publicId": "nexus/ncert/hindicore12hindi42",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "hist",
+      "subject": "History",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 15,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Bricks, Beads and Bones",
+        "title": "Bricks, Beads and Bones",
+        "publicId": "nexus/ncert/history12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Kings, Farmers and Towns",
+        "title": "Kings, Farmers and Towns",
+        "publicId": "nexus/ncert/history12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Kinship, Caste and Class",
+        "title": "Kinship, Caste and Class",
+        "publicId": "nexus/ncert/history12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Thinkers, Beliefs and Buildings",
+        "title": "Thinkers, Beliefs and Buildings",
+        "publicId": "nexus/ncert/history12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Through the Eyes of Travellers",
+        "title": "Through the Eyes of Travellers",
+        "publicId": "nexus/ncert/history12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Bhakti-Sufi Traditions",
+        "title": "Bhakti-Sufi Traditions",
+        "publicId": "nexus/ncert/history12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "An Imperial Capital: Vijayanagara",
+        "title": "An Imperial Capital: Vijayanagara",
+        "publicId": "nexus/ncert/history12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Peasants, Zamindars and the State",
+        "title": "Peasants, Zamindars and the State",
+        "publicId": "nexus/ncert/history12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Colonialism and the Countryside",
+        "title": "Colonialism and the Countryside",
+        "publicId": "nexus/ncert/history12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Rebels and the Raj",
+        "title": "Rebels and the Raj",
+        "publicId": "nexus/ncert/history12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Mahatma Gandhi and the Nationalist Movement",
+        "title": "Mahatma Gandhi and the Nationalist Movement",
+        "publicId": "nexus/ncert/history12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Framing the Constitution",
+        "title": "Framing the Constitution",
+        "publicId": "nexus/ncert/history12english12",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Understanding Partition: Politics, Memories, Experiences",
+        "title": "Understanding Partition: Politics, Memories, Experiences",
+        "publicId": "nexus/ncert/history12english15",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Kings and Chronicles: The Mughal Courts",
+        "title": "Kings and Chronicles: The Mughal Courts",
+        "publicId": "nexus/ncert/history12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Colonial Cities: Urbanisation, Planning and Architecture",
+        "title": "Colonial Cities: Urbanisation, Planning and Architecture",
+        "publicId": "nexus/ncert/history12english14",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "hist",
+      "subject": "History",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 15,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "ईंटें, मनके तथा अस्थियाँ",
+        "title": "ईंटें, मनके तथा अस्थियाँ",
+        "publicId": "nexus/ncert/history12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "राजा, किसान और नगर",
+        "title": "राजा, किसान और नगर",
+        "publicId": "nexus/ncert/history12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "बंधुत्व, जाति तथा वर्ग",
+        "title": "बंधुत्व, जाति तथा वर्ग",
+        "publicId": "nexus/ncert/history12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "विचारक, विश्वास और इमारतें",
+        "title": "विचारक, विश्वास और इमारतें",
+        "publicId": "nexus/ncert/history12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Through the Eyes of Travellers",
+        "title": "Through the Eyes of Travellers",
+        "publicId": "nexus/ncert/history12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Bhakti-Sufi Traditions",
+        "title": "Bhakti-Sufi Traditions",
+        "publicId": "nexus/ncert/history12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "An Imperial Capital: Vijayanagara",
+        "title": "An Imperial Capital: Vijayanagara",
+        "publicId": "nexus/ncert/history12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Peasants, Zamindars and the State",
+        "title": "Peasants, Zamindars and the State",
+        "publicId": "nexus/ncert/history12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Colonialism and the Countryside",
+        "title": "Colonialism and the Countryside",
+        "publicId": "nexus/ncert/history12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Rebels and the Raj",
+        "title": "Rebels and the Raj",
+        "publicId": "nexus/ncert/history12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Mahatma Gandhi and the Nationalist Movement",
+        "title": "Mahatma Gandhi and the Nationalist Movement",
+        "publicId": "nexus/ncert/history12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Framing the Constitution",
+        "title": "Framing the Constitution",
+        "publicId": "nexus/ncert/history12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Vibhajan Ko Samajhna",
+        "title": "Vibhajan Ko Samajhna",
+        "publicId": "nexus/ncert/history12hindi15",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Raja Aur Vibhinn Vrittant: Mughal Darbar",
+        "title": "Raja Aur Vibhinn Vrittant: Mughal Darbar",
+        "publicId": "nexus/ncert/history12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Aupaniveshik Shahar",
+        "title": "Aupaniveshik Shahar",
+        "publicId": "nexus/ncert/history12hindi14",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "math",
+      "subject": "Mathematics",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 13,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Relations and Functions",
+        "title": "Relations and Functions",
+        "publicId": "nexus/ncert/mathematics12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Inverse Trigonometric Functions",
+        "title": "Inverse Trigonometric Functions",
+        "publicId": "nexus/ncert/mathematics12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Matrices",
+        "title": "Matrices",
+        "publicId": "nexus/ncert/mathematics12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Determinants",
+        "title": "Determinants",
+        "publicId": "nexus/ncert/mathematics12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Continuity and Differentiability",
+        "title": "Continuity and Differentiability",
+        "publicId": "nexus/ncert/mathematics12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Application of Derivatives",
+        "title": "Application of Derivatives",
+        "publicId": "nexus/ncert/mathematics12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Integrals",
+        "title": "Integrals",
+        "publicId": "nexus/ncert/mathematics12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Application of Integrals",
+        "title": "Application of Integrals",
+        "publicId": "nexus/ncert/mathematics12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Differential Equations",
+        "title": "Differential Equations",
+        "publicId": "nexus/ncert/mathematics12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Vector Algebra",
+        "title": "Vector Algebra",
+        "publicId": "nexus/ncert/mathematics12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Three Dimensional Geometry",
+        "title": "Three Dimensional Geometry",
+        "publicId": "nexus/ncert/mathematics12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Linear Programming",
+        "title": "Linear Programming",
+        "publicId": "nexus/ncert/mathematics12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Probability",
+        "title": "Probability",
+        "publicId": "nexus/ncert/mathematics12english13",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "math",
+      "subject": "Mathematics",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 13,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "संबंध एवं फलन",
+        "title": "संबंध एवं फलन",
+        "publicId": "nexus/ncert/mathematics12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "प्रतिलोम त्रिकोणमितीय फलन",
+        "title": "प्रतिलोम त्रिकोणमितीय फलन",
+        "publicId": "nexus/ncert/mathematics12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "आव्यूह",
+        "title": "आव्यूह",
+        "publicId": "nexus/ncert/mathematics12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "सारणिक",
+        "title": "सारणिक",
+        "publicId": "nexus/ncert/mathematics12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "सांतत्य तथा अवकलनीयता",
+        "title": "सांतत्य तथा अवकलनीयता",
+        "publicId": "nexus/ncert/mathematics12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "अवकलज के अनुप्रयोग",
+        "title": "अवकलज के अनुप्रयोग",
+        "publicId": "nexus/ncert/mathematics12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "समाकलन",
+        "title": "समाकलन",
+        "publicId": "nexus/ncert/mathematics12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "समाकलनों के अनुप्रयोग",
+        "title": "समाकलनों के अनुप्रयोग",
+        "publicId": "nexus/ncert/mathematics12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "अवकल समीकरण",
+        "title": "अवकल समीकरण",
+        "publicId": "nexus/ncert/mathematics12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "सदिश बीजगणित",
+        "title": "सदिश बीजगणित",
+        "publicId": "nexus/ncert/mathematics12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "त्रि-विमीय ज्यामिति",
+        "title": "त्रि-विमीय ज्यामिति",
+        "publicId": "nexus/ncert/mathematics12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "रैखिक प्रोग्रामन",
+        "title": "रैखिक प्रोग्रामन",
+        "publicId": "nexus/ncert/mathematics12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "प्रायिकता",
+        "title": "प्रायिकता",
+        "publicId": "nexus/ncert/mathematics12hindi13",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "phy",
+      "subject": "Physics",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 14,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Electric Charges and Fields",
+        "title": "Electric Charges and Fields",
+        "publicId": "nexus/ncert/physics12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Electrostatic Potential and Capacitance",
+        "title": "Electrostatic Potential and Capacitance",
+        "publicId": "nexus/ncert/physics12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Current Electricity",
+        "title": "Current Electricity",
+        "publicId": "nexus/ncert/physics12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Moving Charges and Magnetism",
+        "title": "Moving Charges and Magnetism",
+        "publicId": "nexus/ncert/physics12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Magnetism and Matter",
+        "title": "Magnetism and Matter",
+        "publicId": "nexus/ncert/physics12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Electromagnetic Induction",
+        "title": "Electromagnetic Induction",
+        "publicId": "nexus/ncert/physics12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Alternating Current",
+        "title": "Alternating Current",
+        "publicId": "nexus/ncert/physics12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Electromagnetic Waves",
+        "title": "Electromagnetic Waves",
+        "publicId": "nexus/ncert/physics12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Ray Optics and Optical Instruments",
+        "title": "Ray Optics and Optical Instruments",
+        "publicId": "nexus/ncert/physics12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Wave Optics",
+        "title": "Wave Optics",
+        "publicId": "nexus/ncert/physics12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Dual Nature of Radiation and Matter",
+        "title": "Dual Nature of Radiation and Matter",
+        "publicId": "nexus/ncert/physics12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Atoms",
+        "title": "Atoms",
+        "publicId": "nexus/ncert/physics12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Nuclei",
+        "title": "Nuclei",
+        "publicId": "nexus/ncert/physics12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+        "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+        "publicId": "nexus/ncert/physics12english14",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "phy",
+      "subject": "Physics",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 15,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "विद्युत आवेश तथा क्षेत्र",
+        "title": "विद्युत आवेश तथा क्षेत्र",
+        "publicId": "nexus/ncert/physics12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "स्थिर विद्युत विभव तथा धारिता",
+        "title": "स्थिर विद्युत विभव तथा धारिता",
+        "publicId": "nexus/ncert/physics12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "विद्युत धारा",
+        "title": "विद्युत धारा",
+        "publicId": "nexus/ncert/physics12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "गतिमान आवेश और चुम्बकत्व",
+        "title": "गतिमान आवेश और चुम्बकत्व",
+        "publicId": "nexus/ncert/physics12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "चुम्बकत्व एवं द्रव्य",
+        "title": "चुम्बकत्व एवं द्रव्य",
+        "publicId": "nexus/ncert/physics12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "वैद्युतचुम्बकीय प्रेरण",
+        "title": "वैद्युतचुम्बकीय प्रेरण",
+        "publicId": "nexus/ncert/physics12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "प्रत्यावर्ती धारा",
+        "title": "प्रत्यावर्ती धारा",
+        "publicId": "nexus/ncert/physics12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "वैद्युतचुम्बकीय तरंगें",
+        "title": "वैद्युतचुम्बकीय तरंगें",
+        "publicId": "nexus/ncert/physics12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Ray Optics and Optical Instruments",
+        "title": "Ray Optics and Optical Instruments",
+        "publicId": "nexus/ncert/physics12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Wave Optics",
+        "title": "Wave Optics",
+        "publicId": "nexus/ncert/physics12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Dual Nature of Radiation and Matter",
+        "title": "Dual Nature of Radiation and Matter",
+        "publicId": "nexus/ncert/physics12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Atoms",
+        "title": "Atoms",
+        "publicId": "nexus/ncert/physics12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Nuclei",
+        "title": "Nuclei",
+        "publicId": "nexus/ncert/physics12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+        "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+        "publicId": "nexus/ncert/physics12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Sanchar Vyavastha (Communication Systems)",
+        "title": "Sanchar Vyavastha (Communication Systems)",
+        "publicId": "nexus/ncert/physics12hindi15",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "pol",
+      "subject": "Political Science",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "The Cold War Era",
+        "title": "The Cold War Era",
+        "publicId": "nexus/ncert/politicalscience12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "The End of Bipolarity",
+        "title": "The End of Bipolarity",
+        "publicId": "nexus/ncert/politicalscience12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "US Hegemony in World Politics",
+        "title": "US Hegemony in World Politics",
+        "publicId": "nexus/ncert/politicalscience12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Alternative Centres of Power",
+        "title": "Alternative Centres of Power",
+        "publicId": "nexus/ncert/politicalscience12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Contemporary South Asia",
+        "title": "Contemporary South Asia",
+        "publicId": "nexus/ncert/politicalscience12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "International Organisations",
+        "title": "International Organisations",
+        "publicId": "nexus/ncert/politicalscience12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Security in Contemporary World",
+        "title": "Security in Contemporary World",
+        "publicId": "nexus/ncert/politicalscience12english07",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Politics in India Since Independence - Chapter 3",
+        "title": "Politics in India Since Independence - Chapter 3",
+        "publicId": "nexus/ncert/politicalscience12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Politics in India Since Independence - Chapter 4",
+        "title": "Politics in India Since Independence - Chapter 4",
+        "publicId": "nexus/ncert/politicalscience12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Politics in India Since Independence - Chapter 5",
+        "title": "Politics in India Since Independence - Chapter 5",
+        "publicId": "nexus/ncert/politicalscience12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Politics in India Since Independence - Chapter 6",
+        "title": "Politics in India Since Independence - Chapter 6",
+        "publicId": "nexus/ncert/politicalscience12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Politics in India Since Independence - Chapter 7",
+        "title": "Politics in India Since Independence - Chapter 7",
+        "publicId": "nexus/ncert/politicalscience12english14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "The Cold War Era",
+        "title": "The Cold War Era",
+        "publicId": "nexus/ncert/politicalscience12english15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "US Hegemony in World Politics",
+        "title": "US Hegemony in World Politics",
+        "publicId": "nexus/ncert/politicalscience12english16",
+        "hasText": true
+      },
+      {
+        "no": 17,
+        "name": "Rise of Popular Movements",
+        "title": "Rise of Popular Movements",
+        "publicId": "nexus/ncert/politicalscience12english17",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Environment and Natural Resources",
+        "title": "Environment and Natural Resources",
+        "publicId": "nexus/ncert/politicalscience12english08",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "pol",
+      "subject": "Political Science",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 16,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "शीतयुद्ध का दौर",
+        "title": "शीतयुद्ध का दौर",
+        "publicId": "nexus/ncert/politicalscience12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "द्विध्रुवीयता का अंत",
+        "title": "द्विध्रुवीयता का अंत",
+        "publicId": "nexus/ncert/politicalscience12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "समकालीन विश्व में अमेरिकी वर्चस्व",
+        "title": "समकालीन विश्व में अमेरिकी वर्चस्व",
+        "publicId": "nexus/ncert/politicalscience12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "सत्ता के वैकल्पिक केंद्र",
+        "title": "सत्ता के वैकल्पिक केंद्र",
+        "publicId": "nexus/ncert/politicalscience12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "समकालीन दक्षिण एशिया",
+        "title": "समकालीन दक्षिण एशिया",
+        "publicId": "nexus/ncert/politicalscience12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "अंतर्राष्ट्रीय संगठन",
+        "title": "अंतर्राष्ट्रीय संगठन",
+        "publicId": "nexus/ncert/politicalscience12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "समकालीन विश्व में सुरक्षा",
+        "title": "समकालीन विश्व में सुरक्षा",
+        "publicId": "nexus/ncert/politicalscience12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "पर्यावरण और प्राकृतिक संसाधन",
+        "title": "पर्यावरण और प्राकृतिक संसाधन",
+        "publicId": "nexus/ncert/politicalscience12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Swatantra Bharat Mein Rajniti-II - Chapter 3",
+        "title": "Swatantra Bharat Mein Rajniti-II - Chapter 3",
+        "publicId": "nexus/ncert/politicalscience12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Swatantra Bharat Mein Rajniti-II - Chapter 4",
+        "title": "Swatantra Bharat Mein Rajniti-II - Chapter 4",
+        "publicId": "nexus/ncert/politicalscience12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Swatantra Bharat Mein Rajniti-II - Chapter 5",
+        "title": "Swatantra Bharat Mein Rajniti-II - Chapter 5",
+        "publicId": "nexus/ncert/politicalscience12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Swatantra Bharat Mein Rajniti-II - Chapter 6",
+        "title": "Swatantra Bharat Mein Rajniti-II - Chapter 6",
+        "publicId": "nexus/ncert/politicalscience12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Swatantra Bharat Mein Rajniti-II - Chapter 7",
+        "title": "Swatantra Bharat Mein Rajniti-II - Chapter 7",
+        "publicId": "nexus/ncert/politicalscience12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Sheet Yudh Ka Daur",
+        "title": "Sheet Yudh Ka Daur",
+        "publicId": "nexus/ncert/politicalscience12hindi15",
+        "hasText": true
+      },
+      {
+        "no": 16,
+        "name": "Samkalin Vishwa Mein Ameriki Varchasva",
+        "title": "Samkalin Vishwa Mein Ameriki Varchasva",
+        "publicId": "nexus/ncert/politicalscience12hindi16",
+        "hasText": true
+      },
+      {
+        "no": 17,
+        "name": "Jan Andolanon Ka Uday",
+        "title": "Jan Andolanon Ka Uday",
+        "publicId": "nexus/ncert/politicalscience12hindi17",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "psy",
+      "subject": "Psychology",
+      "medium": "English",
+      "stream": "arts"
+    },
+    "count": 9,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Psychology - Chapter 1",
+        "title": "Psychology - Chapter 1",
+        "publicId": "nexus/ncert/psychology12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Psychology - Chapter 2",
+        "title": "Psychology - Chapter 2",
+        "publicId": "nexus/ncert/psychology12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Psychology - Chapter 3",
+        "title": "Psychology - Chapter 3",
+        "publicId": "nexus/ncert/psychology12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Psychology - Chapter 4",
+        "title": "Psychology - Chapter 4",
+        "publicId": "nexus/ncert/psychology12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Psychology - Chapter 5",
+        "title": "Psychology - Chapter 5",
+        "publicId": "nexus/ncert/psychology12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Psychology - Chapter 6",
+        "title": "Psychology - Chapter 6",
+        "publicId": "nexus/ncert/psychology12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Psychology - Chapter 7",
+        "title": "Psychology - Chapter 7",
+        "publicId": "nexus/ncert/psychology12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Psychology and Life",
+        "title": "Psychology and Life",
+        "publicId": "nexus/ncert/psychology12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Developing Psychological Skills",
+        "title": "Developing Psychological Skills",
+        "publicId": "nexus/ncert/psychology12english09",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "psy",
+      "subject": "Psychology",
+      "medium": "Hindi",
+      "stream": "arts"
+    },
+    "count": 9,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Manovigyan - Chapter 1",
+        "title": "Manovigyan - Chapter 1",
+        "publicId": "nexus/ncert/psychology12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Manovigyan - Chapter 2",
+        "title": "Manovigyan - Chapter 2",
+        "publicId": "nexus/ncert/psychology12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Manovigyan - Chapter 3",
+        "title": "Manovigyan - Chapter 3",
+        "publicId": "nexus/ncert/psychology12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Manovigyan - Chapter 4",
+        "title": "Manovigyan - Chapter 4",
+        "publicId": "nexus/ncert/psychology12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Manovigyan - Chapter 5",
+        "title": "Manovigyan - Chapter 5",
+        "publicId": "nexus/ncert/psychology12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Manovigyan - Chapter 6",
+        "title": "Manovigyan - Chapter 6",
+        "publicId": "nexus/ncert/psychology12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Manovigyan - Chapter 7",
+        "title": "Manovigyan - Chapter 7",
+        "publicId": "nexus/ncert/psychology12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Manovigyan Evam Jeevan",
+        "title": "Manovigyan Evam Jeevan",
+        "publicId": "nexus/ncert/psychology12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Manovaigyanik Kaushalon Ka Vikas",
+        "title": "Manovaigyanik Kaushalon Ka Vikas",
+        "publicId": "nexus/ncert/psychology12hindi09",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "soc",
+      "subject": "Sociology",
+      "medium": "English",
+      "stream": null
+    },
+    "count": 15,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Indian Society - Chapter 1",
+        "title": "Indian Society - Chapter 1",
+        "publicId": "nexus/ncert/sociology12english01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Indian Society - Chapter 2",
+        "title": "Indian Society - Chapter 2",
+        "publicId": "nexus/ncert/sociology12english02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Indian Society - Chapter 3",
+        "title": "Indian Society - Chapter 3",
+        "publicId": "nexus/ncert/sociology12english03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Indian Society - Chapter 4",
+        "title": "Indian Society - Chapter 4",
+        "publicId": "nexus/ncert/sociology12english04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Indian Society - Chapter 5",
+        "title": "Indian Society - Chapter 5",
+        "publicId": "nexus/ncert/sociology12english05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Indian Society - Chapter 6",
+        "title": "Indian Society - Chapter 6",
+        "publicId": "nexus/ncert/sociology12english06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Indian Society - Chapter 7",
+        "title": "Indian Society - Chapter 7",
+        "publicId": "nexus/ncert/sociology12english07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Social Change and Development in India - Chapter 1",
+        "title": "Social Change and Development in India - Chapter 1",
+        "publicId": "nexus/ncert/sociology12english08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Social Change and Development in India - Chapter 2",
+        "title": "Social Change and Development in India - Chapter 2",
+        "publicId": "nexus/ncert/sociology12english09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Social Change and Development in India - Chapter 3",
+        "title": "Social Change and Development in India - Chapter 3",
+        "publicId": "nexus/ncert/sociology12english10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Social Change and Development in India - Chapter 4",
+        "title": "Social Change and Development in India - Chapter 4",
+        "publicId": "nexus/ncert/sociology12english11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Social Change and Development in India - Chapter 5",
+        "title": "Social Change and Development in India - Chapter 5",
+        "publicId": "nexus/ncert/sociology12english12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Social Change and Development in India - Chapter 6",
+        "title": "Social Change and Development in India - Chapter 6",
+        "publicId": "nexus/ncert/sociology12english13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Social Change and Development in India - Chapter 7",
+        "title": "Social Change and Development in India - Chapter 7",
+        "publicId": "nexus/ncert/sociology12english14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Social Change and Development in India - Chapter 8",
+        "title": "Social Change and Development in India - Chapter 8",
+        "publicId": "nexus/ncert/sociology12english15",
+        "hasText": true
+      }
+    ]
+  },
+  {
+    "_id": {
+      "boardCode": "ncert_default",
+      "subjectCode": "soc",
+      "subject": "Sociology",
+      "medium": "Hindi",
+      "stream": null
+    },
+    "count": 15,
+    "chapters": [
+      {
+        "no": 1,
+        "name": "Bhartiya Samaj - Chapter 1",
+        "title": "Bhartiya Samaj - Chapter 1",
+        "publicId": "nexus/ncert/sociology12hindi01",
+        "hasText": true
+      },
+      {
+        "no": 2,
+        "name": "Bhartiya Samaj - Chapter 2",
+        "title": "Bhartiya Samaj - Chapter 2",
+        "publicId": "nexus/ncert/sociology12hindi02",
+        "hasText": true
+      },
+      {
+        "no": 3,
+        "name": "Bhartiya Samaj - Chapter 3",
+        "title": "Bhartiya Samaj - Chapter 3",
+        "publicId": "nexus/ncert/sociology12hindi03",
+        "hasText": true
+      },
+      {
+        "no": 4,
+        "name": "Bhartiya Samaj - Chapter 4",
+        "title": "Bhartiya Samaj - Chapter 4",
+        "publicId": "nexus/ncert/sociology12hindi04",
+        "hasText": true
+      },
+      {
+        "no": 5,
+        "name": "Bhartiya Samaj - Chapter 5",
+        "title": "Bhartiya Samaj - Chapter 5",
+        "publicId": "nexus/ncert/sociology12hindi05",
+        "hasText": true
+      },
+      {
+        "no": 6,
+        "name": "Bhartiya Samaj - Chapter 6",
+        "title": "Bhartiya Samaj - Chapter 6",
+        "publicId": "nexus/ncert/sociology12hindi06",
+        "hasText": true
+      },
+      {
+        "no": 7,
+        "name": "Bhartiya Samaj - Chapter 7",
+        "title": "Bhartiya Samaj - Chapter 7",
+        "publicId": "nexus/ncert/sociology12hindi07",
+        "hasText": true
+      },
+      {
+        "no": 8,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 1",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 1",
+        "publicId": "nexus/ncert/sociology12hindi08",
+        "hasText": true
+      },
+      {
+        "no": 9,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 2",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 2",
+        "publicId": "nexus/ncert/sociology12hindi09",
+        "hasText": true
+      },
+      {
+        "no": 10,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 3",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 3",
+        "publicId": "nexus/ncert/sociology12hindi10",
+        "hasText": true
+      },
+      {
+        "no": 11,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 4",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 4",
+        "publicId": "nexus/ncert/sociology12hindi11",
+        "hasText": true
+      },
+      {
+        "no": 12,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 5",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 5",
+        "publicId": "nexus/ncert/sociology12hindi12",
+        "hasText": true
+      },
+      {
+        "no": 13,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 6",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 6",
+        "publicId": "nexus/ncert/sociology12hindi13",
+        "hasText": true
+      },
+      {
+        "no": 14,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 7",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 7",
+        "publicId": "nexus/ncert/sociology12hindi14",
+        "hasText": true
+      },
+      {
+        "no": 15,
+        "name": "Bharat main Samajik Parivartan aur Vikas - Chapter 8",
+        "title": "Bharat main Samajik Parivartan aur Vikas - Chapter 8",
+        "publicId": "nexus/ncert/sociology12hindi15",
+        "hasText": true
+      }
+    ]
+  }
+]

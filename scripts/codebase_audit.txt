@@ -1,0 +1,659 @@
+=====================================================
+🔍 BACKEND CODEBASE AUDIT REPORT
+=====================================================
+
+📄 FILE: routes\adminExtras.js
+-----------------------------------------------------
+   Line 14: query.subjectCode = req.user.assignedSubject;
+   Line 29: if (req.user.role === 'subject_admin' && question.subjectCode !== req.user.assignedSubject) {
+
+📄 FILE: routes\adminPaperRoutes.js
+-----------------------------------------------------
+   Line 28: const { boardCode, classLevel, subjectCode, subjectName, year, examPhase, medium, setCode } = req.body;
+   Line 30: if (!boardCode || !classLevel || !subjectCode || !subjectName || !year || !examPhase) {
+   Line 44: boardCode,
+   Line 45: classLevel,
+   Line 46: subjectCode,
+   Line 63: newPaper.extractedText = text;
+   Line 68: const parsedQuestions = await parseTextToQuestions(text, subjectName, boardCode, classLevel);
+
+📄 FILE: routes\adminQuestionRoutes.js
+-----------------------------------------------------
+   Line 15: query.subjectCode = req.user.assignedSubject;
+   Line 19: if (req.query.subjectCode) query.subjectCode = req.query.subjectCode;
+   Line 20: if (req.query.classLevel) query.classLevel = req.query.classLevel;
+   Line 36: if (req.user.role === 'subject_admin' && question.subjectCode !== req.user.assignedSubject) {
+
+📄 FILE: routes\superAdminPaperRoutes.js
+-----------------------------------------------------
+   Line 30: const { boardCode, classLevel, subjectCode, subjectName, year, examPhase, medium, setCode } = req.body;
+   Line 32: if (!boardCode || !classLevel || !subjectCode || !subjectName || !year || !examPhase) {
+   Line 46: boardCode,
+   Line 47: classLevel,
+   Line 48: subjectCode,
+   Line 65: newPaper.extractedText = text;
+   Line 69: const parsedQuestions = await parseTextToQuestions(text, subjectName, boardCode, classLevel);
+
+📄 FILE: routes\tests.js
+-----------------------------------------------------
+   Line 9: prepareChapterQuestions,
+   Line 10: prepareChapterMcqPractice,
+   Line 47: router.get('/boards/:boardCode', getBoardConfig);
+   Line 48: router.get('/boards/:boardCode/subjects', getSubjects);
+   Line 49: router.get('/boards/:boardCode/chapters', getChapters);
+   Line 56: router.post('/chapters/prepare', protect, prepareChapterQuestions);
+   Line 57: router.post('/chapters/prepare-mcq-practice', protect, prepareChapterMcqPractice);
+   Line 60: router.get('/chapters/:chapterNumber/questions', protect, getChapterPracticeQuestions);
+
+📄 FILE: controllers\adminController.js
+-----------------------------------------------------
+   Line 155: .populate('questionId', 'questionText subjectCode')
+
+📄 FILE: controllers\paperController.js
+-----------------------------------------------------
+   Line 30: const required = ['boardCode', 'classLevel', 'subjectCode', 'subjectName', 'year', 'examPhase', 'questions'];
+   Line 125: const { boardCode, classLevel, subjectCode, year, examPhase, status, page = 1, limit = 20 } = req.query;
+   Line 128: if (boardCode) filter.boardCode = boardCode.toLowerCase();
+   Line 129: if (classLevel) filter.classLevel = String(classLevel);
+   Line 130: if (subjectCode) filter.subjectCode = subjectCode.toLowerCase();
+   Line 142: .select('paperCode boardCode classLevel subjectCode subjectName year examPhase setCode totalQuestions totalMarks status matchStats mvviTags createdAt')
+   Line 387: boardCode: profile.board,
+   Line 388: classLevel: profile.classLevel,
+   Line 389: subjectCode: req.query.subjectCode,
+   Line 390: stream: profile.stream,
+   Line 442: const { subjectCode } = req.query;
+   Line 443: if (!subjectCode) {
+   Line 444: return res.status(400).json({ error: 'subjectCode is required' });
+   Line 447: const tags = await calculateMvviVviTags(profile.board, profile.classLevel, subjectCode);
+
+📄 FILE: controllers\subjectiveController.js
+-----------------------------------------------------
+   Line 24: boardCode, classLevel, subjectCode, subjectName, medium,
+   Line 119: } else if (!subjectCode) {
+   Line 120: return res.status(400).json({ error: 'subjectCode is required' });
+   Line 159: const cloudinaryUrl = await uploadBase64Image(page.imageBase64, 'nexus_answersheets', page.mimeType);
+   Line 163: imageUrl: cloudinaryUrl,
+   Line 169: boardCode: attempt?.boardCode || boardCode,
+   Line 170: classLevel: attempt?.classLevel || classLevel,
+   Line 171: subjectCode: attempt?.subjectCode || subjectCode,
+
+📄 FILE: controllers\testController.js
+-----------------------------------------------------
+   Line 98: GET /api/tests/boards/:boardCode
+   Line 102: const { boardCode } = req.params;
+   Line 103: const config = await getResolvedBoardConfig(boardCode);
+   Line 123: GET /api/tests/boards/:boardCode/subjects
+   Line 127: const { boardCode } = req.params;
+   Line 128: const classLevel = req.query.class || '10';
+   Line 129: const streamId = req.query.stream || null;
+   Line 131: const config = await getResolvedBoardConfig(boardCode);
+   Line 132: const subjects = getSubjectsForClass(config, classLevel, streamId);
+   Line 133: const streams = getStreamsForClass(config, classLevel);
+   Line 136: success: true, boardCode: config.code, boardName: config.shortName,
+   Line 137: classLevel, streamId, availableStreams: streams, subjects,
+   Line 147: GET /api/tests/boards/:boardCode/chapters
+   Line 151: const { boardCode } = req.params;
+   Line 152: const classLevel = req.query.class || '10';
+   Line 153: const subjectCode = req.query.subject;
+   Line 154: const stream = req.query.stream || null;
+   Line 158: if (!subjectCode) return res.status(400).json({ error: 'subject query parameter is required' });
+   Line 161: let { chapters, usedFallbackChapters } = await getChaptersForSubject({
+   Line 162: boardCode, classLevel, subjectCode, stream, phase, medium,
+   Line 165: if (!chapters) chapters = [];
+   Line 168: success: true, count: chapters.length, boardCode, classLevel, subjectCode, medium, usedFallbackChapters,
+   Line 169: comingSoon: chapters.length === 0,
+   Line 170: chapters: chapters.map((c) => ({
+   Line 171: id: c._id, chapterNumber: c.chapterNumber, title: chapterTitleForMedium(c, medium),
+   Line 180: res.status(500).json({ error: 'Failed to fetch chapters' });
+   Line 192: const classLabel = profile.classLevel ? `Class ${profile.classLevel}` : 'Class 10';
+   Line 202: classLevel: profile.classLevel || '10', stream: profile.stream || null,
+   Line 203: streamName: profile.streamName || null, medium: profile.medium || 'Hindi',
+   Line 219: const { board, otherBoardName, classLevel, stream, streamName, medium, selectedSubjects, targetGoal } = req.body;
+   Line 222: if (!classLevel) return res.status(400).json({ error: 'Class level is required' });
+   Line 238: $push: { students: { userId: req.user._id, email: req.user.email, classLevel, requestedAt: new Date() } },
+   Line 250: classLevel: String(classLevel).replace(/[^0-9]/g, '') || String(classLevel),
+   Line 251: stream: stream || null, streamName: streamName || null, medium: normalizedMedium,
+   Line 256: updatedProfile.formattedBadge = `Class ${updatedProfile.classLevel} • ${updatedProfile.boardName} • ${updatedProfile.medium}`;
+   Line 263: 'roleDetails.class': `Class ${updatedProfile.classLevel}`,
+   Line 265: 'roleDetails.stream': updatedProfile.streamName || updatedProfile.stream,
+   Line 281: POST /api/tests/chapters/prepare (FAST START LOGIC)
+   Line 283: export async function prepareChapterQuestions(req, res) {
+   Line 286: const boardCode = req.body.boardCode || studentProf.board || 'bseb';
+   Line 287: const classLevel = req.body.classLevel || studentProf.classLevel || '10';
+   Line 288: const stream = (req.body.stream || studentProf.stream)
+   Line 289: ? String(req.body.stream || studentProf.stream).trim().toLowerCase()
+   Line 291: const subjectCode = req.body.subjectCode;
+   Line 292: const chapterNumber = Number(req.body.chapterNumber);
+   Line 296: if (!subjectCode || !chapterNumber) return res.status(400).json({ error: 'subjectCode and chapterNumber are required' });
+   Line 299: const boardConfig = await getResolvedBoardConfig(boardCode);
+   Line 306: boardCode: boardCode.toLowerCase(), classLevel: String(classLevel),
+   Line 307: stream,
+   Line 308: subjectCode: subjectCode.toLowerCase(), chapterNumber, medium, isHardMode: isHardMode ? true : { $ne: true },
+   Line 315: boardCode, classLevel, subjectCode, chapterNumber, stream, medium,
+   Line 343: boardCode,
+   Line 344: classLevel,
+   Line 345: stream,
+   Line 346: subjectCode,
+   Line 347: chapterNumber,
+   Line 358: boardCode,
+   Line 359: classLevel,
+   Line 360: stream,
+   Line 361: subjectCode,
+   Line 362: chapterNumber,
+   Line 416: console.error('prepareChapterQuestions error:', err);
+   Line 417: res.status(500).json({ error: err.message || 'Failed to prepare questions' });
+   Line 421: export async function prepareChapterMcqPractice(req, res) {
+   Line 424: const boardCode = String(req.body.boardCode || studentProf.board || 'bseb').toLowerCase();
+   Line 425: const classLevel = String(req.body.classLevel || studentProf.classLevel || '10');
+   Line 426: const stream = (req.body.stream || studentProf.stream)
+   Line 427: ? String(req.body.stream || studentProf.stream).trim().toLowerCase()
+   Line 429: const subjectCode = String(req.body.subjectCode || '').trim().toLowerCase();
+   Line 430: const chapterNumber = Number(req.body.chapterNumber);
+   Line 434: if (!subjectCode || !Number.isInteger(chapterNumber) || chapterNumber < 1) {
+   Line 435: return res.status(400).json({ error: 'subjectCode and a valid chapterNumber are required' });
+   Line 440: boardCode, classLevel, stream, subjectCode, chapterNumber, medium,
+   Line 447: boardCode, classLevel, subjectCode, chapterNumber, stream, medium,
+   Line 475: boardCode,
+   Line 476: classLevel,
+   Line 477: stream,
+   Line 478: subjectCode,
+   Line 479: chapterNumber,
+   Line 490: boardCode,
+   Line 491: classLevel,
+   Line 492: stream,
+   Line 493: subjectCode,
+   Line 494: chapterNumber,
+   Line 529: console.error('prepareChapterMcqPractice error:', err);
+   Line 530: return res.status(500).json({ error: err.message || 'Failed to prepare MCQ practice questions' });
+   Line 548: boardCode: job.boardCode.toLowerCase(),
+   Line 549: classLevel: String(job.classLevel),
+   Line 550: stream: job.stream || null,
+   Line 551: subjectCode: job.subjectCode.toLowerCase(),
+   Line 552: chapterNumber: Number(job.chapterNumber),
+   Line 651: questions: mcqQuestions.map((q, idx) => ({ index: idx, id: q._id, questionText: q.questionText, hindiQuestionText: q.hindiQuestionText, options: q.options, difficulty: q.difficulty, subtopic: q.subtopic, marks: q.marks || 1, chapterNumber: q.chapterNumber })),
+   Line 670: chapterNumber: q.chapterNumber,
+   Line 694: boardCode: attempt.boardCode,
+   Line 695: classLevel: attempt.classLevel,
+   Line 696: stream: attempt.stream || null,
+   Line 697: subjectCode: attempt.subjectCode,
+   Line 698: chapterNumber: attempt.chapterNumber,
+   Line 710: boardCode: job.boardCode,
+   Line 711: classLevel: job.classLevel,
+   Line 712: stream: job.stream || null,
+   Line 713: subjectCode: job.subjectCode,
+   Line 714: chapterNumber: job.chapterNumber,
+   Line 791: chapterNumber: question.chapterNumber,
+   Line 800: chapterNumber: question.chapterNumber,
+   Line 840: boardCode: attempt.boardCode,
+   Line 841: classLevel: attempt.classLevel,
+   Line 842: stream: attempt.stream || null,
+   Line 843: subjectCode: attempt.subjectCode,
+   Line 844: chapterNumber: attempt.chapterNumber,
+   Line 977: GET /api/tests/chapters/:chapterNumber/questions
+   Line 982: const chapterNumber = Number(req.params.chapterNumber);
+   Line 983: const boardCode = req.query.boardCode || studentProf.board || 'bseb';
+   Line 984: const classLevel = req.query.classLevel || studentProf.classLevel || '10';
+   Line 985: const subjectCode = req.query.subjectCode;
+   Line 989: if (!subjectCode || isNaN(chapterNumber)) return res.status(400).json({ error: 'subjectCode query and valid chapterNumber param required' });
+   Line 992: const stream = req.query.stream || studentProf.stream
+   Line 993: ? String(req.query.stream || studentProf.stream).trim().toLowerCase()
+   Line 997: classLevel: String(classLevel),
+   Line 998: stream,
+   Line 999: subjectCode: subjectCode.toLowerCase(),
+   Line 1000: chapterNumber,
+   Line 1007: let questions = await Question.find({ boardCode: boardCode.toLowerCase(), ...query }).select('-correctOption -explanation').limit(limit).lean();
+   Line 1010: if (questions.length === 0 && boardCode.toLowerCase() !== 'ncert_default') {
+   Line 1011: questions = await Question.find({ boardCode: 'ncert_default', ...query }).select('-correctOption -explanation').limit(limit).lean();
+   Line 1028: success: true, count: questions.length, chapterNumber, subjectCode, medium, usedFallback, notice,
+   Line 1078: const { subjectCode, chapterNumber, isHardMode = false, paperId, generationJobId } = req.body;
+   Line 1081: const testType = (!isMcqPractice && chapterNumber && !paperId) ? 'chapter_practice' : rawTestType;
+   Line 1083: const boardCode = req.body.boardCode || studentProf.board || 'bseb';
+   Line 1084: const classLevel = req.body.classLevel || studentProf.classLevel || '10';
+   Line 1085: const stream = (req.body.stream || studentProf.stream)
+   Line 1086: ? String(req.body.stream || studentProf.stream).trim().toLowerCase()
+   Line 1090: if (!subjectCode) return res.status(400).json({ error: 'subjectCode is required' });
+   Line 1092: if (isMcqPractice && (!chapterNumber || !generationJobId)) {
+   Line 1098: if (!chapterNumber || !/^[\da-f]{24}$/i.test(String(generationJobId))) {
+   Line 1103: boardCode: boardCode.toLowerCase(),
+   Line 1104: classLevel: String(classLevel),
+   Line 1105: stream,
+   Line 1106: subjectCode: subjectCode.toLowerCase(),
+   Line 1107: chapterNumber: Number(chapterNumber),
+   Line 1118: const config = await getResolvedBoardConfig(boardCode);
+   Line 1144: boardCode: boardCode.toLowerCase(),
+   Line 1145: classLevel: String(classLevel),
+   Line 1146: stream,
+   Line 1147: subjectCode: subjectCode.toLowerCase(),
+   Line 1148: chapterNumber: chapterNumber ? Number(chapterNumber) : null,
+   Line 1213: questions: currentMcqQuestions.map((q, idx) => ({ index: idx, id: q._id, questionText: q.questionText, hindiQuestionText: q.hindiQuestionText, options: q.options, difficulty: q.difficulty, subtopic: q.subtopic, marks: q.marks || 1, chapterNumber: q.chapterNumber })),
+   Line 1223: chapterNumber: q.chapterNumber,
+   Line 1241: classLevel: String(classLevel),
+   Line 1242: stream,
+   Line 1243: subjectCode: subjectCode.toLowerCase(),
+   Line 1249: if (chapterNumber) query.chapterNumber = Number(chapterNumber);
+   Line 1255: boardCode: boardCode.toLowerCase(),
+   Line 1256: classLevel: String(classLevel),
+   Line 1257: stream,
+   Line 1258: subjectCode: subjectCode.toLowerCase(),
+   Line 1259: chapterNumber: chapterNumber ? Number(chapterNumber) : null,
+   Line 1273: const fetchAvailableQuestions = async (targetBoardCode = boardCode.toLowerCase()) => {
+   Line 1275: boardCode: targetBoardCode,
+   Line 1284: if (!linkedGenerationJob && questions.length === 0 && boardCode.toLowerCase() !== 'ncert_default') {
+   Line 1291: const chapterDoc = chapterNumber
+   Line 1292: ? await getChapterForMedium({ boardCode, classLevel, subjectCode, chapterNumber, stream, medium }).catch(() => null)
+   Line 1300: boardCode: { $in: [boardCode.toLowerCase(), 'ncert_default'] },
+   Line 1346: if (!chapterNumber) return res.status(404).json({ error: 'No questions available.' });
+   Line 1350: boardCode,
+   Line 1351: classLevel,
+   Line 1352: stream,
+   Line 1353: subjectCode,
+   Line 1354: chapterNumber: Number(chapterNumber),
+   Line 1365: boardCode,
+   Line 1366: classLevel,
+   Line 1367: stream,
+   Line 1368: subjectCode,
+   Line 1369: chapterNumber: Number(chapterNumber),
+   Line 1443: let subjectName = subjectCode;
+   Line 1444: let chapterTitle = chapterNumber ? `Chapter ${chapterNumber}` : 'Full Paper';
+   Line 1446: const found = getSubjectsForClass(config, classLevel, stream).find(s => s.code === subjectCode);
+   Line 1448: if (chapterNumber) {
+   Line 1449: const chapter = await getChapterForMedium({ boardCode, classLevel, subjectCode, chapterNumber, stream, medium });
+   Line 1480: userId: req.user._id, testType, boardCode: boardCode.toLowerCase(), classLevel: String(classLevel),
+   Line 1481: stream,
+   Line 1482: subjectCode: subjectCode.toLowerCase(), subjectName, chapterNumber: chapterNumber ? Number(chapterNumber) : null,
+   Line 1525: questions: mcqQuestions.map((q, idx) => ({ index: idx, id: q._id, questionText: q.questionText, hindiQuestionText: q.hindiQuestionText, options: q.options, difficulty: q.difficulty, subtopic: q.subtopic, marks: q.marks || 1, chapterNumber: q.chapterNumber })),
+   Line 1535: chapterNumber: q.chapterNumber,
+   Line 1587: chapterNumber: question.chapterNumber,
+   Line 1657: boardCode: job.boardCode,
+   Line 1658: classLevel: job.classLevel,
+   Line 1659: stream: job.stream || null,
+   Line 1660: subjectCode: job.subjectCode,
+   Line 1661: chapterNumber: job.chapterNumber,
+   Line 1689: difficulty: q.difficulty || 'Medium', chapterNumber: q.chapterNumber, subtopic: q.subtopic || '',
+   Line 1800: if (combinedPercentage < 50) recommendations.push('Focus on revising the weak chapters before attempting more tests.');
+   Line 1891: attemptId: attempt._id, testType: attempt.testType, subjectCode: attempt.subjectCode, subjectName: attempt.subjectName,
+   Line 1892: chapterNumber: attempt.chapterNumber, chapterTitle: attempt.chapterTitle, medium: attempt.medium, totalQuestions: attempt.totalQuestions,
+   Line 1914: .select('testType subjectCode subjectName chapterNumber chapterTitle medium score subjectiveScore combinedScore aiAnalysis durationMs startedAt finishedAt resultReleaseAt deadlineAt subjectiveRequired subjectiveSubmissionId isHardMode totalQuestions').lean();
+   Line 1931: attemptId: a._id, testType: a.testType, subjectCode: a.subjectCode, subjectName: a.subjectName,
+   Line 1932: chapterNumber: a.chapterNumber, chapterTitle: a.chapterTitle, medium: a.medium, totalQuestions: a.totalQuestions,
+   Line 2011: const filename = `MAJID_${(attempt.subjectName || attempt.subjectCode || 'Test').replace(/\s+/g, '_')}_Report${isWrongOnly ? '_Mistakes' : ''}.pdf`;
+   Line 2051: const { boardCode, classLevel, stream, subjectCode, subjectName, medium, year, examPhase, setCode, questions, sourceUrl, sourceCreditText, officialKeyUrl } = req.body;
+   Line 2053: if (!boardCode || !classLevel || !subjectCode || !subjectName || !year || !examPhase || !questions || !Array.isArray(questions)) {
+   Line 2060: boardCode, classLevel, stream, subjectCode, subjectName, medium: normalizedMedium,
+   Line 2070: paper: { id: paper._id, paperCode: paper.paperCode, boardCode: paper.boardCode, classLevel: paper.classLevel, subjectCode: paper.subjectCode, year: paper.year, examPhase: paper.examPhase, setCode: paper.setCode, totalQuestions: paper.totalQuestions, status: paper.status },
+   Line 2110: const boardCode = req.query.boardCode || studentProf.board || 'bseb';
+   Line 2111: const classLevel = req.query.classLevel || studentProf.classLevel || '10';
+   Line 2112: const subjectCode = req.query.subjectCode;
+   Line 2113: const stream = req.query.stream || studentProf.stream || null;
+   Line 2116: if (!subjectCode) return res.status(400).json({ error: 'subjectCode query parameter is required' });
+   Line 2120: boardCode, classLevel, subjectCode, stream, medium, examPhase: req.query.examPhase || null,
+   Line 2182: difficulty: q.difficulty, subtopic: q.subtopic, marks: q.marks, chapterNumber: q.chapterNumber,
+   Line 2218: const config = await getResolvedBoardConfig(paper.boardCode);
+   Line 2243: userId: req.user._id, testType: 'full_paper', boardCode: paper.boardCode, classLevel: paper.classLevel,
+   Line 2244: subjectCode: paper.subjectCode, subjectName: paper.subjectName, chapterNumber: null,
+   Line 2265: boardCode: paper.boardCode, classLevel: paper.classLevel, subjectCode: paper.subjectCode,
+   Line 2266: chapterNumber: q.chapterNumber || 0, chapterTitle: q.chapterTitle || `Paper Q${q.questionNumber}`,
+   Line 2280: difficulty: q.difficulty, subtopic: q.subtopic, marks: q.marks, chapterNumber: q.chapterNumber,
+   Line 2356: const boardCode = req.query.boardCode || studentProf.board || 'bseb';
+   Line 2357: const classLevel = req.query.classLevel || studentProf.classLevel || '10';
+   Line 2358: const subjectCode = req.query.subjectCode;
+   Line 2360: if (!subjectCode) return res.status(400).json({ error: 'subjectCode query parameter is required' });
+   Line 2362: const tags = await calculateMvviVviTags(boardCode, classLevel, subjectCode);
+   Line 2367: success: true, boardCode, classLevel, subjectCode,
+
+📄 FILE: models\BoardConfig.js
+-----------------------------------------------------
+   Line 34: const streamDefSchema = new mongoose.Schema(
+   Line 36: streamId: { type: String, required: true }, // e.g. 'science_pcm', 'science_pcb', 'commerce', 'arts'
+   Line 46: classLevel: { type: String, required: true }, // e.g. '9', '10', '11', '12'
+   Line 50: streams: [streamDefSchema], // For classes with streams (11, 12)
+   Line 51: subjects: [subjectDefSchema], // For classes without streams (9, 10)
+
+📄 FILE: models\Chapter.js
+-----------------------------------------------------
+   Line 11: boardCode: {
+   Line 18: classLevel: {
+   Line 24: stream: {
+   Line 29: subjectCode: {
+   Line 44: chapterNumber: {
+   Line 81: cloudinaryUrl: {
+   Line 86: cloudinaryPublicId: {
+   Line 121: // Keep existing bilingual chapters separate from language-specific editions.
+   Line 123: { boardCode: 1, classLevel: 1, subjectCode: 1, chapterNumber: 1, medium: 1 },
+   Line 128: boardCode: { $type: 'string' },
+   Line 129: classLevel: { $type: 'string' },
+   Line 130: subjectCode: { $type: 'string' },
+   Line 131: chapterNumber: { $type: 'number' },
+   Line 136: chapterSchema.index({ boardCode: 1, classLevel: 1, subjectCode: 1, phaseCutoff: 1 });
+
+📄 FILE: models\DemandBoard.js
+-----------------------------------------------------
+   Line 30: classLevel: String,
+
+📄 FILE: models\GenerationJob.js
+-----------------------------------------------------
+   Line 15: boardCode: { type: String, required: true },
+   Line 16: classLevel: { type: String, required: true },
+   Line 17: stream: { type: String, default: null },
+   Line 18: subjectCode: { type: String, required: true },
+   Line 19: chapterNumber: { type: Number, required: true },
+
+📄 FILE: models\OfficialPaper.js
+-----------------------------------------------------
+   Line 36: chapterNumber: { type: Number },
+   Line 45: boardCode: {
+   Line 52: classLevel: {
+   Line 58: stream: {
+   Line 63: subjectCode: {
+   Line 112: extractedText: {
+   Line 156: officialPaperSchema.index({ boardCode: 1, classLevel: 1, subjectCode: 1, year: 1, examPhase: 1, setCode: 1 });
+
+📄 FILE: models\Question.js
+-----------------------------------------------------
+   Line 64: boardCode: {
+   Line 71: classLevel: {
+   Line 77: stream: {
+   Line 87: subjectCode: {
+   Line 94: chapterNumber: {
+   Line 169: questionSchema.index({ boardCode: 1, classLevel: 1, subjectCode: 1, chapterNumber: 1, medium: 1, isActive: 1 });
+   Line 177: boardCode: 1,
+   Line 178: classLevel: 1,
+   Line 179: subjectCode: 1,
+   Line 180: chapterNumber: 1,
+
+📄 FILE: models\SubjectiveSubmission.js
+-----------------------------------------------------
+   Line 68: boardCode: { type: String, required: true, lowercase: true, trim: true, index: true },
+   Line 69: classLevel: { type: String, required: true, trim: true, index: true },
+   Line 70: subjectCode: { type: String, required: true, lowercase: true, trim: true, index: true },
+   Line 130: subjectiveSubmissionSchema.index({ boardCode: 1, classLevel: 1, subjectCode: 1 });
+
+📄 FILE: models\TestAttempt.js
+-----------------------------------------------------
+   Line 20: chapterNumber: { type: Number },
+   Line 45: boardCode: { type: String, required: true, lowercase: true },
+   Line 46: classLevel: { type: String, required: true },
+   Line 47: stream: { type: String, default: null },
+   Line 48: subjectCode: { type: String, required: true, lowercase: true },
+   Line 50: chapterNumber: { type: Number, default: null }, // null for full paper
+   Line 177: testAttemptSchema.index({ userId: 1, subjectCode: 1, createdAt: -1 });
+
+📄 FILE: models\user.js
+-----------------------------------------------------
+   Line 69: classLevel: { type: String, default: '10' },
+   Line 70: stream: { type: String, default: null },
+   Line 71: streamName: { type: String, default: null },
+
+📄 FILE: services\chapterGenerator.js
+-----------------------------------------------------
+   Line 5: export async function autoGenerateChapters(boardCode, classLevel, subjectCode, stream = null) {
+   Line 7: const boardConfig = await getResolvedBoardConfig(boardCode);
+   Line 9: // AI ko bolo chapters ki list generate kare
+   Line 10: const prompt = `List all the official chapters for Class ${classLevel} ${subjectCode} for ${boardConfig.name}.
+   Line 14: { "chapterNumber": 1, "title": "English Title", "hindiTitle": "Hindi Title" },
+   Line 15: { "chapterNumber": 2, "title": "English Title", "hindiTitle": "Hindi Title" }
+   Line 24: // AI response parse karo (sometimes AI sends { chapters: [...] } or just [...])
+   Line 25: let chaptersList = aiRes.result;
+   Line 26: if (chaptersList.chapters) chaptersList = chaptersList.chapters;
+   Line 27: if (!Array.isArray(chaptersList)) throw new Error('AI did not return an array');
+   Line 31: for (const ch of chaptersList) {
+   Line 34: boardCode: boardCode.toLowerCase(),
+   Line 35: classLevel: String(classLevel),
+   Line 36: subjectCode: subjectCode.toLowerCase(),
+   Line 37: chapterNumber: ch.chapterNumber,
+   Line 45: stream: stream,
+   Line 57: console.log(`✨ Auto-generated ${savedChapters.length} chapters for ${boardCode} - ${subjectCode}`);
+
+📄 FILE: services\handwritingEvaluator.js
+-----------------------------------------------------
+   Line 238: "extractedText": "full transcript with line breaks",
+   Line 263: page.ocrText = result.extractedText || '';
+   Line 378: Subject: ${updatedSubmission.subjectName || updatedSubmission.subjectCode}
+   Line 498: message: `Your handwritten answer copy for ${updatedSubmission.subjectName || updatedSubmission.subjectCode} has been checked. Scored ${totalAwardedMarks}/${totalMaxMarks} (${percentage}%).`,
+   Line 518: boardCode = 'bseb',
+   Line 519: classLevel = '10',
+   Line 520: subjectCode = 'science',
+   Line 536: boardCode,
+   Line 537: classLevel,
+   Line 538: subjectCode,
+
+📄 FILE: services\paperIngestion.js
+-----------------------------------------------------
+   Line 22: boardCode,
+   Line 23: classLevel,
+   Line 24: stream,
+   Line 25: subjectCode,
+   Line 39: const boardConfig = await BoardConfig.findOne({ code: boardCode.toLowerCase(), isActive: true }).lean();
+   Line 41: throw new Error(`Board configuration not found for: ${boardCode}`);
+   Line 53: boardCode: boardCode.toLowerCase(),
+   Line 54: classLevel: String(classLevel),
+   Line 55: stream: stream || null,
+   Line 56: subjectCode: subjectCode.toLowerCase(),
+   Line 76: chapterNumber: q.chapterNumber || null,
+   Line 113: boardCode: paper.boardCode,
+   Line 114: classLevel: paper.classLevel,
+   Line 115: subjectCode: paper.subjectCode,
+   Line 213: export async function calculateMvviVviTags(boardCode, classLevel, subjectCode) {
+   Line 218: boardCode: boardCode.toLowerCase(),
+   Line 219: classLevel: String(classLevel),
+   Line 220: subjectCode: subjectCode.toLowerCase(),
+   Line 287: const tags = await calculateMvviVviTags(paper.boardCode, paper.classLevel, paper.subjectCode);
+   Line 314: export async function getAvailablePapers({ boardCode, classLevel, subjectCode, stream, medium, examPhase }) {
+   Line 316: boardCode: boardCode.toLowerCase(),
+   Line 317: classLevel: String(classLevel),
+   Line 318: subjectCode: subjectCode.toLowerCase(),
+   Line 321: if (stream) query.stream = stream;
+   Line 352: chapterNumber: q.chapterNumber,
+   Line 362: boardCode: paper.boardCode,
+   Line 363: classLevel: paper.classLevel,
+   Line 364: subjectCode: paper.subjectCode,
+   Line 400: chapterNumber: q.chapterNumber,
+   Line 441: .select('paperCode boardCode classLevel subjectCode year examPhase setCode matchStats')
+
+📄 FILE: services\pdfParserService.js
+-----------------------------------------------------
+   Line 3: export async function parseTextToQuestions(text, subjectName, boardCode, classLevel) {
+   Line 4: const prompt = `You are an expert board exam paper parser for ${boardCode.toUpperCase()} Board, Class ${classLevel}, Subject: ${subjectName}.
+
+📄 FILE: services\pdfService.js
+-----------------------------------------------------
+   Line 43: * Build PDF stream for a Test Attempt
+   Line 57: Title: `MAJID Test Report - ${attempt.subjectName || attempt.subjectCode}`,
+   Line 97: const sBoard = attempt.boardCode?.toUpperCase() || 'BSEB';
+   Line 98: const sClass = attempt.classLevel ? `Class ${attempt.classLevel}` : 'Class 10';
+   Line 99: const sSubject = attempt.subjectName || attempt.subjectCode || 'General';
+   Line 100: const sChapter = attempt.chapterTitle || (attempt.chapterNumber ? `Chapter ${attempt.chapterNumber}` : 'Full Paper');
+
+📄 FILE: services\questionGenerator.js
+-----------------------------------------------------
+   Line 145: || extractRawSourceText(chapter.extractedText)
+   Line 153: return String(chapter.cloudinaryUrl || chapter.pdfUrl || '').trim();
+   Line 157: boardCode,
+   Line 158: classLevel,
+   Line 159: stream = null,
+   Line 160: subjectCode,
+   Line 161: chapterNumber,
+   Line 165: boardCode,
+   Line 166: classLevel,
+   Line 167: stream,
+   Line 168: subjectCode,
+   Line 169: chapterNumber,
+   Line 183: console.log(`[QuestionGeneration] Checking & extracting source text from Cloudinary PDF for Chapter ${chapterNumber}...`);
+   Line 208: // Keep material from the beginning, middle, and end of longer chapters so
+   Line 248: boardCode: job.boardCode.toLowerCase(),
+   Line 249: classLevel: String(job.classLevel),
+   Line 250: stream: job.stream || null,
+   Line 251: subjectCode: job.subjectCode.toLowerCase(),
+   Line 252: chapterNumber: Number(job.chapterNumber),
+   Line 277: boardCode,
+   Line 278: classLevel,
+   Line 279: stream = null,
+   Line 280: subjectCode,
+   Line 281: chapterNumber,
+   Line 291: const streamKey = stream ? `_${String(stream).trim().toLowerCase()}` : '';
+   Line 293: return `${boardCode.toLowerCase()}_${classLevel}_${subjectCode.toLowerCase()}_${chapterNumber}_${normMedium.toLowerCase()}${streamKey}_${isHardMode ? 'hard' : 'normal'}${modeKey}`;
+   Line 297: boardCode,
+   Line 298: classLevel,
+   Line 299: stream = null,
+   Line 300: subjectCode,
+   Line 301: chapterNumber,
+   Line 315: const normalizedStream = stream ? String(stream).trim().toLowerCase() : null;
+   Line 317: boardCode, classLevel, stream: normalizedStream, subjectCode, chapterNumber,
+   Line 356: boardCode: boardCode.toLowerCase(),
+   Line 357: classLevel: String(classLevel),
+   Line 358: stream: normalizedStream,
+   Line 359: subjectCode: subjectCode.toLowerCase(),
+   Line 360: chapterNumber: Number(chapterNumber),
+   Line 649: Class ${job.classLevel}${job.stream ? ` | Stream: ${job.stream}` : ''} | Subject ${job.subjectCode} | Chapter ${job.chapterNumber} (${chapterTitle}) | Language: ${job.medium}
+   Line 793: const boardConfig = await getResolvedBoardConfig(job.boardCode);
+   Line 795: boardCode: job.boardCode,
+   Line 796: classLevel: job.classLevel,
+   Line 797: stream: job.stream,
+   Line 798: subjectCode: job.subjectCode,
+   Line 799: chapterNumber: job.chapterNumber,
+   Line 804: : `Chapter ${job.chapterNumber}`;
+
+📄 FILE: tests\boardAttemptLimits.test.js
+-----------------------------------------------------
+   Line 22: for (const [boardCode, pattern] of Object.entries(BOARD_SUBJECTIVE_ATTEMPT_LIMITS)) {
+   Line 23: const marks = BOARD_MARKS[boardCode];
+   Line 24: assert.ok(Number.isInteger(pattern.shortAttemptLimit), `${boardCode} short attempt limit is set`);
+   Line 25: assert.ok(Number.isInteger(pattern.longAttemptLimit), `${boardCode} long attempt limit is set`);
+   Line 32: assert.equal(computedTotal, marks.totalMarks, `${boardCode} keeps its configured total marks`);
+   Line 37: for (const [boardCode, limits] of Object.entries(BOARD_SUBJECTIVE_ATTEMPT_LIMITS)) {
+   Line 39: code: boardCode,
+
+📄 FILE: tests\examGeneration.test.js
+-----------------------------------------------------
+   Line 45: boardCode: 'bseb',
+   Line 46: classLevel: '10',
+   Line 47: subjectCode: 'sci',
+   Line 48: chapterNumber: 1,
+   Line 61: boardCode: 'bseb',
+   Line 62: classLevel: '10',
+   Line 63: subjectCode: 'sci',
+   Line 64: chapterNumber: 1,
+
+📄 FILE: tests\generationJobStatus.test.js
+-----------------------------------------------------
+   Line 18: boardCode: 'bseb',
+   Line 19: classLevel: '12',
+   Line 20: stream: 'commerce',
+   Line 21: subjectCode: 'acc',
+   Line 22: chapterNumber: 1,
+   Line 57: assert.equal(countQuery.boardCode, 'bseb');
+
+📄 FILE: tests\generationMode.test.js
+-----------------------------------------------------
+   Line 23: boardCode: 'bseb',
+   Line 24: classLevel: '10',
+   Line 25: stream: null,
+   Line 26: subjectCode: 'sci',
+   Line 27: chapterNumber: 1,
+
+📄 FILE: tests\generationRetry.test.js
+-----------------------------------------------------
+   Line 42: boardCode: 'bseb',
+   Line 43: classLevel: '10',
+   Line 44: stream: null,
+   Line 45: subjectCode: 'sci',
+   Line 46: chapterNumber: 1,
+
+📄 FILE: tests\verifyAdminEndpoints.js
+-----------------------------------------------------
+   Line 15: requireSubjectAccess({ user: { role: 'super_admin' }, body: { subjectCode: 'physics' } }, {}, () => {
+   Line 22: requireSubjectAccess({ user: { role: 'admin', assignedSubject: null }, body: { subjectCode: 'math' } }, {}, () => {
+   Line 29: requireSubjectAccess({ user: { role: 'subject_admin', assignedSubject: 'mathematics' }, body: { subjectCode: 'mathematics' } }, {}, () => {
+   Line 43: requireSubjectAccess({ user: { role: 'subject_admin', assignedSubject: 'mathematics' }, body: { subjectCode: 'physics' } }, mockRes, () => {});
+
+📄 FILE: tests\verifyBoardBlueprints.js
+-----------------------------------------------------
+   Line 47: // Format: boardCode: { verified: boolean, sourceUrl: string, verifiedDate: string, notes: string }
+   Line 185: if (cls.hasStreams && cls.streams) {
+   Line 186: for (const stream of cls.streams) {
+   Line 187: console.log(`   Class ${cls.classLevel} / ${stream.streamId}: ${stream.subjects?.length || 0} subjects`);
+   Line 190: console.log(`   Class ${cls.classLevel}: ${cls.subjects?.length || 0} subjects`);
+
+📄 FILE: tests\verifyPhase1.js
+-----------------------------------------------------
+   Line 51: boardCode: 'bseb',
+   Line 52: classLevel: '10',
+   Line 53: subjectCode: 'sci',
+   Line 55: console.log(`✓ Test 6 - BSEB Class 10 Science Total Chapters: ${chResAll.chapters.length}`);
+   Line 58: boardCode: 'bseb',
+   Line 59: classLevel: '10',
+   Line 60: subjectCode: 'sci',
+   Line 63: console.log(`✓ Test 7 - BSEB Class 10 Science Quarterly Chapters: ${chResQuarterly.chapters.length} (Filtered by syllabus cutoff)`);
+
+📄 FILE: tests\verifyPhase2.js
+-----------------------------------------------------
+   Line 33: boardCode: 'bseb',
+   Line 34: classLevel: '10',
+   Line 35: subjectCode: 'sci',
+   Line 36: chapterNumber: 1,
+   Line 45: boardCode: 'bseb',
+   Line 46: classLevel: '10',
+   Line 47: subjectCode: 'sci',
+   Line 48: chapterNumber: 1,
+   Line 74: boardCode: 'bseb',
+   Line 75: classLevel: '10',
+   Line 76: subjectCode: 'sci',
+   Line 77: chapterNumber: 1,
+
+📄 FILE: tests\verifyPhase3.js
+-----------------------------------------------------
+   Line 31: classLevel: '10',
+   Line 44: boardCode: 'bseb',
+   Line 45: classLevel: '10',
+   Line 46: subjectCode: 'sci',
+   Line 47: chapterNumber: 1,
+   Line 56: boardCode: 'bseb',
+   Line 57: classLevel: '10',
+   Line 58: subjectCode: 'sci',
+   Line 59: chapterNumber: 1,
+   Line 77: boardCode: 'bseb',
+   Line 78: classLevel: '10',
+   Line 79: subjectCode: 'sci',
+   Line 80: chapterNumber: 1,
+   Line 98: boardCode: 'bseb',
+   Line 99: classLevel: '10',
+   Line 100: subjectCode: 'sci',
+   Line 101: chapterNumber: 1,
+   Line 122: boardCode: 'bseb',
+   Line 123: classLevel: '10',
+   Line 124: subjectCode: 'sci',
+   Line 125: chapterNumber: 1,
+   Line 137: boardCode: 'bseb',
+   Line 138: classLevel: '10',
+   Line 139: subjectCode: 'sci',
+   Line 141: chapterNumber: 1,
+   Line 168: chapterNumber: 1,
+   Line 185: chapterNumber: 1,
+   Line 205: chapterNumber: 1,
+
+📄 FILE: tests\verifyPhase5.js
+-----------------------------------------------------
+   Line 55: classLevel: '10',
+   Line 115: boardCode: 'bseb',
+   Line 116: classLevel: '10',
+   Line 117: subjectCode: 'sci',
+   Line 138: chapterNumber: 1,
+   Line 155: chapterNumber: 1,
+   Line 172: chapterNumber: 2,
+   Line 205: boardCode: 'bseb',
+   Line 206: classLevel: '10',
+   Line 207: subjectCode: 'sci',
+   Line 264: chapterNumber: 1,
+   Line 281: chapterNumber: 1,
+   Line 318: chapterNumber: 1,
+   Line 352: boardCode: 'bseb',
+   Line 353: classLevel: '10',
+   Line 354: subjectCode: 'sci',
+
+📄 FILE: tests\verifyPhase6.js
+-----------------------------------------------------
+   Line 46: classLevel: '10',
+   Line 84: boardCode: 'bseb',
+   Line 85: classLevel: '10',
+   Line 86: subjectCode: 'sci',
+

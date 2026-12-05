@@ -3,9 +3,16 @@ import Question from '../models/Question.js';
 import GenerationJob from '../models/GenerationJob.js';
 import TestAttempt from '../models/TestAttempt.js';
 import { executeAiJsonWithFailover } from '../utils/aiClient.js';
-import { getChapterForMedium, getChapterPracticePattern, getResolvedBoardConfig } from '../utils/boardEngine.js';
+import { getChapterPracticePattern, getResolvedBoardConfig } from '../utils/boardEngine.js';
 import { chapterTitleForMedium, normalizeMedium } from '../utils/medium.js';
 import { extractTextFromPdf } from './pdfTextExtractor.js';
+import {
+  countQuestionsWithFallback,
+  distinctQuestionsWithFallback,
+  findChapterByScope,
+  getChapterSourceText,
+  isSourceTextUsable,
+} from '../utils/bookScope.js';
 
 const LEASE_MS = 2 * 60 * 1000;
 const HEARTBEAT_MS = 30 * 1000;
@@ -138,16 +145,6 @@ function extractRawSourceText(sourceText) {
   return '';
 }
 
-function getChapterSourceText(chapter) {
-  if (!chapter) return '';
-  return (
-    extractRawSourceText(chapter.sourceText)
-    || extractRawSourceText(chapter.extractedText)
-    || extractRawSourceText(chapter.text)
-    || ''
-  );
-}
-
 function getChapterPdfUrl(chapter) {
   if (!chapter) return '';
   return String(chapter.cloudinaryUrl || chapter.pdfUrl || '').trim();
@@ -161,7 +158,7 @@ export async function ensureChapterSourceAvailable({
   chapterNumber,
   medium = 'Hindi',
 }) {
-  const chapter = await getChapterForMedium({
+  const chapter = await findChapterByScope({
     boardCode,
     classLevel,
     stream,
@@ -177,7 +174,7 @@ export async function ensureChapterSourceAvailable({
     throw err;
   }
 
-  let effectiveSourceText = getChapterSourceText(chapter).trim();
+  let effectiveSourceText = getChapterSourceText(chapter);
   const pdfUrl = getChapterPdfUrl(chapter);
   if (!effectiveSourceText && pdfUrl) {
     console.log(`[QuestionGeneration] Checking & extracting source text from Cloudinary PDF for Chapter ${chapterNumber}...`);
@@ -265,12 +262,13 @@ function progressPercent(counts, targets) {
 }
 
 async function countQuestions(scope, type) {
-  return Question.countDocuments({
+  const filter = {
     ...scope,
     type,
     isActive: true,
     status: 'verified',
-  });
+  };
+  return countQuestionsWithFallback(filter);
 }
 
 export function buildChapterJobKey({
@@ -589,17 +587,24 @@ async function generateBatch({ job, stage, batchSize, chapterTitle, sourceText, 
   const isMcq = stage === 'mcq';
   const typeLabel = isMcq ? 'multiple-choice questions' : `${stage}-answer subjective questions`;
 
+  if (!isSourceTextUsable(sourceText)) {
+    const guardError = new Error('Chapter source text too short');
+    guardError.statusCode = 422;
+    guardError.retryable = false;
+    throw guardError;
+  }
+
   // Token-optimised duplicate avoidance: fetch subtopics + short stems instead of full question texts
-  const previousQuestions = await Question.find({
+  const previousQuestions = await findQuestionsWithFallback({
     ...scope,
     type: stage,
     isActive: true,
     status: 'verified',
-  })
-    .select('questionText subtopic')
-    .sort({ createdAt: -1 })
-    .limit(50)
-    .lean();
+  }, {
+    select: 'questionText subtopic',
+    sort: { createdAt: -1 },
+    limit: 50,
+  });
 
   const previousQuestionTexts = previousQuestions
     .map((question) => String(question.questionText || '').trim())
@@ -791,7 +796,7 @@ async function runGenerationAndVerification(job) {
   }
 
   const boardConfig = await getResolvedBoardConfig(job.boardCode);
-  const chapter = await getChapterForMedium({
+  const chapter = await findChapterByScope({
     boardCode: job.boardCode,
     classLevel: job.classLevel,
     stream: job.stream,
@@ -799,6 +804,12 @@ async function runGenerationAndVerification(job) {
     chapterNumber: job.chapterNumber,
     medium: job.medium,
   });
+  if (!chapter) {
+    const chapterError = new Error('Chapter not found for the requested board, class, subject, chapter, and medium.');
+    chapterError.statusCode = 404;
+    chapterError.retryable = false;
+    throw chapterError;
+  }
   const chapterTitle = chapter
     ? chapterTitleForMedium(chapter, job.medium)
     : `Chapter ${job.chapterNumber}`;
@@ -829,7 +840,7 @@ async function runGenerationAndVerification(job) {
   // If minimum 40-mark test counts are met (board_exam mode), check whether 100% of chapter topics are covered.
   // Once isTopicBankComplete is true, we stop calling AI permanently for this chapter.
   if (!nextBatch && job.generationMode !== 'mcq_practice' && hasFull40MarkBank && chapter && !chapter.isTopicBankComplete && Array.isArray(chapter.topics) && chapter.topics.length > 0) {
-    const coveredSubtopics = await Question.distinct('subtopic', { ...scope, isActive: true, status: 'verified' });
+    const coveredSubtopics = await distinctQuestionsWithFallback('subtopic', { ...scope, isActive: true, status: 'verified' });
     const uncovered = findUncoveredTopics(chapter.topics, coveredSubtopics);
     if (uncovered.length > 0 && counts.mcq < MAX_TOPIC_BANK_MCQS) {
       nextBatch = {
@@ -871,6 +882,13 @@ async function runGenerationAndVerification(job) {
       throw sourceError;
     }
 
+    if (!isSourceTextUsable(effectiveSourceText)) {
+      const sourceError = new Error('Chapter source text too short');
+      sourceError.statusCode = 422;
+      sourceError.retryable = false;
+      throw sourceError;
+    }
+
     // Re-check before spending AI API quota in case student left during PDF extraction
     const preAiJob = await GenerationJob.findById(job._id).lean();
     if (!preAiJob || preAiJob.status === 'cancelled' || !(await hasActiveDemandForJob(preAiJob))) {
@@ -883,7 +901,7 @@ async function runGenerationAndVerification(job) {
 
     const chapterTopics = await ensureChapterTopics(chapter, effectiveSourceText);
     const coveredSubtopics = chapterTopics.length
-      ? await Question.distinct('subtopic', { ...scope, isActive: true, status: 'verified' })
+      ? await distinctQuestionsWithFallback('subtopic', { ...scope, isActive: true, status: 'verified' })
       : [];
     const uncoveredTopics = nextBatch.uncoveredTopics || findUncoveredTopics(chapterTopics, coveredSubtopics);
 

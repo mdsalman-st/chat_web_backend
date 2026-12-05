@@ -418,6 +418,7 @@ export async function executeAiJsonWithFailover({
   systemInstruction = '',
   taskType = 'heavy',
   timeoutMs = TIMEOUT_MS,
+  validateResult,
 }) {
   const geminiProviders = [];
   const fallbackProviders = [];
@@ -431,11 +432,20 @@ export async function executeAiJsonWithFailover({
 
   function buildSafeFallbackPrompt(rawPrompt) {
     let safePrompt = rawPrompt;
-    if (safePrompt.length > 12000) {
-      safePrompt = safePrompt.slice(0, 12000) + '\n\n[Note: Text truncated due to API limits.]';
+    const fallbackCount = rawPrompt.includes('short-answer') ? 3 : rawPrompt.includes('long-answer') ? 1 : 5;
+    const fallbackInstruction = `\n\nCRITICAL OVERRIDE: Due to API rate limits, generate UP TO ${fallbackCount} questions only.`;
+    const truncationNotice = '\n\n[Chapter text abbreviated to fit provider limits.]\n\n';
+    const maxPromptLength = 12_000;
+    const maxContentLength = maxPromptLength - fallbackInstruction.length;
+    if (safePrompt.length > maxContentLength) {
+      const availableLength = maxContentLength - truncationNotice.length;
+      const tailLength = Math.min(3_000, Math.floor(availableLength / 3));
+      const headLength = availableLength - tailLength;
+      safePrompt = safePrompt.slice(0, headLength)
+        + truncationNotice
+        + safePrompt.slice(-tailLength);
     }
-    const fallbackCount = safePrompt.includes('short-answer') ? 3 : safePrompt.includes('long-answer') ? 1 : 5;
-    safePrompt += '\n\nCRITICAL OVERRIDE: Due to API rate limits, generate UP TO ' + fallbackCount + ' questions only.';
+    safePrompt += fallbackInstruction;
     return safePrompt;
   }
 
@@ -523,6 +533,9 @@ export async function executeAiJsonWithFailover({
     try {
       console.log(`🤖 Invoking AI provider: ${provider.name} for task: ${taskType}`);
       const result = await provider.fn();
+      if (validateResult && !validateResult(result)) {
+        throw new Error('AI response did not match the expected result format.');
+      }
       if (geminiProviders.length) {
         nextGeminiIndex = (geminiStart + 1) % geminiProviders.length;
       }

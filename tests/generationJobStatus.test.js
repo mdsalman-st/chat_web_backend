@@ -4,11 +4,11 @@ import GenerationJob from '../models/GenerationJob.js';
 import Question from '../models/Question.js';
 import { getGenerationJobStatus } from '../controllers/testController.js';
 
-const originalFindById = GenerationJob.findById;
+const originalFindByIdAndUpdate = GenerationJob.findByIdAndUpdate;
 const originalCountDocuments = Question.countDocuments;
 
 afterEach(() => {
-  GenerationJob.findById = originalFindById;
+  GenerationJob.findByIdAndUpdate = originalFindByIdAndUpdate;
   Question.countDocuments = originalCountDocuments;
 });
 
@@ -30,7 +30,7 @@ test('job status reports authoritative verified MCQ count for the job scope', as
   };
   let countQuery;
   let headers;
-  GenerationJob.findById = () => ({ lean: async () => job });
+  GenerationJob.findByIdAndUpdate = () => ({ lean: async () => job });
   Question.countDocuments = async (query) => {
     countQuery = query;
     return 3;

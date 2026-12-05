@@ -10,7 +10,7 @@ const originalMethods = {
   attemptFindOneAndUpdate: TestAttempt.findOneAndUpdate,
   attemptUpdateOne: TestAttempt.updateOne,
   questionFind: Question.find,
-  jobFindOne: GenerationJob.findOne,
+  jobFindOneAndUpdate: GenerationJob.findOneAndUpdate,
 };
 
 afterEach(() => {
@@ -18,7 +18,7 @@ afterEach(() => {
   TestAttempt.findOneAndUpdate = originalMethods.attemptFindOneAndUpdate;
   TestAttempt.updateOne = originalMethods.attemptUpdateOne;
   Question.find = originalMethods.questionFind;
-  GenerationJob.findOne = originalMethods.jobFindOne;
+  GenerationJob.findOneAndUpdate = originalMethods.jobFindOneAndUpdate;
 });
 
 function makeResponse() {
@@ -109,7 +109,7 @@ test('sync appends new verified questions without exposing answer keys', async (
       },
     };
   };
-  GenerationJob.findOne = () => ({ lean: async () => makeJob() });
+  GenerationJob.findOneAndUpdate = () => ({ lean: async () => makeJob() });
   let questionFindCount = 0;
   Question.find = () => {
     questionFindCount++;
@@ -172,7 +172,7 @@ test('sync does not mutate an attempt without a linked generation job', async ()
 test('sync rejects a job whose scope does not match the attempt', async () => {
   const attempt = makeAttempt();
   TestAttempt.findOne = async () => attempt;
-  GenerationJob.findOne = () => ({ lean: async () => null });
+  GenerationJob.findOneAndUpdate = () => ({ lean: async () => null });
 
   const response = makeResponse();
   await syncAttemptQuestions({

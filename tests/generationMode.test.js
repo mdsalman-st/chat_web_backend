@@ -95,7 +95,12 @@ test('failed jobs for active attempts are automatically returned to the queue', 
   };
 
   assert.equal(await recoverFailedActiveAttemptJobs(), 1);
-  assert.deepEqual(updateQuery, { _id: { $in: ['job-1'] }, status: 'failed' });
+  assert.deepEqual(updateQuery, {
+    _id: { $in: ['job-1'] },
+    status: 'failed',
+    nonRetryable: { $ne: true },
+    error: { $not: /No valid textbook source text|study material.*available nahi|database mein available nahi/i },
+  });
   assert.equal(update.$set.status, 'queued');
   assert.equal(update.$set.nextRetryAt, null);
   assert.match(update.$set.progressMessage, /active exam/i);
