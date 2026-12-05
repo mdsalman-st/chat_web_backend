@@ -10,7 +10,7 @@ import { extractTextFromPdf } from './pdfTextExtractor.js';
 const LEASE_MS = 2 * 60 * 1000;
 const HEARTBEAT_MS = 30 * 1000;
 const CLIENT_ACTIVITY_TIMEOUT_MS = 90 * 1000;
-const MAX_SOURCE_TEXT_CHARS = 500_000;
+const MAX_SOURCE_TEXT_CHARS = 120_000;
 const MAX_TOPIC_BANK_MCQS = 140;
 
 export function shuffleArray(items) {
@@ -48,6 +48,26 @@ function isTopicCovered(topic, normalizedCoveredList) {
 function findUncoveredTopics(chapterTopics = [], coveredSubtopics = []) {
   const normalizedCovered = coveredSubtopics.map(normalizeTopicName).filter(Boolean);
   return chapterTopics.filter((topic) => !isTopicCovered(topic, normalizedCovered));
+}
+
+function isUsableQuestionCandidate(candidate, stage) {
+  if (!candidate || typeof candidate !== 'object') return false;
+  if (candidate.type && String(candidate.type).toLowerCase() !== stage) return false;
+  if (typeof candidate.questionText !== 'string' || !candidate.questionText.trim()) return false;
+  if (!Number.isFinite(Number(candidate.marks)) || Number(candidate.marks) <= 0) return false;
+
+  if (stage !== 'mcq') {
+    return typeof candidate.modelAnswer === 'string' && Boolean(candidate.modelAnswer.trim());
+  }
+
+  if (!Array.isArray(candidate.options) || candidate.options.length !== 4) return false;
+  const options = candidate.options;
+  const keys = options.map((option) => String(option?.key || '').toUpperCase());
+  const correctOption = String(candidate.correctOption || '').toUpperCase();
+  return ['A', 'B', 'C', 'D'].every((key) => keys.includes(key))
+    && new Set(keys).size === 4
+    && options.every((option) => typeof option?.text === 'string' && option.text.trim())
+    && keys.includes(correctOption);
 }
 
 async function ensureChapterTopics(chapter, sourceText) {
@@ -639,14 +659,29 @@ ${dedupSection}
 Schema: { "questions": [ ${schema} ] }
 Return strict JSON format only. Do not add any markdown, backticks, or extra text.`;
 
+  const extractCandidates = (res) => {
+    if (Array.isArray(res)) return res;
+    if (!res || typeof res !== 'object') return null;
+    if (Array.isArray(res.questions)) return res.questions;
+    if (Array.isArray(res.mcqs)) return res.mcqs;
+    if (Array.isArray(res.items)) return res.items;
+    if (Array.isArray(res.data)) return res.data;
+    if (Array.isArray(res.data?.questions)) return res.data.questions;
+    return null;
+  };
+
   const aiResponse = await executeAiJsonWithFailover({
     prompt,
     systemInstruction: `Create clear, syllabus-bound examination questions for ${boardName}.`,
     taskType: 'heavy',
     timeoutMs: 180_000,
+    validateResult: (result) => {
+      const list = extractCandidates(result);
+      return Array.isArray(list) && list.some((candidate) => isUsableQuestionCandidate(candidate, stage));
+    },
   });
 
-  const candidates = aiResponse.result?.questions;
+  const candidates = extractCandidates(aiResponse.result);
   if (!Array.isArray(candidates) || candidates.length === 0) {
     throw new Error(`AI returned no ${stage} questions.`);
   }
@@ -656,6 +691,7 @@ Return strict JSON format only. Do not add any markdown, backticks, or extra tex
   
   for (const candidate of candidates) {
     if (inserted >= batchSize) break;
+    if (!candidate || typeof candidate !== 'object') continue;
     
     // ⭐ BUG FIX 4: Type Validation (Agar AI short bhej de mcq ki jagah toh skip karo)
     if (candidate.type && String(candidate.type).toLowerCase() !== stage) continue;
