@@ -98,13 +98,61 @@ export function getSubjectsForClass(boardConfig, classLevel, streamId) {
 /**
  * Get chapters for a subject with fallback support
  */
+const SUBJECT_ALIASES = {
+  acc: ['acc', 'accountancy', 'accounts'],
+  bst: ['bst', 'business studies', 'business_studies'],
+  eco: ['eco', 'economics'],
+  phy: ['phy', 'physics'],
+  chem: ['chem', 'chemistry'],
+  bio: ['bio', 'biology'],
+  math: ['math', 'mathematics', 'maths'],
+  sci: ['sci', 'science'],
+  sst: ['sst', 'social science', 'social_science'],
+  hin: ['hin', 'hindi', 'hindi core'],
+  eng: ['eng', 'english', 'english core'],
+  skt: ['skt', 'sanskrit'],
+  urd: ['urd', 'urdu'],
+  hist: ['hist', 'history'],
+  geo: ['geo', 'geography'],
+  pol: ['pol', 'political science', 'political_science'],
+  psy: ['psy', 'psychology'],
+  soc: ['soc', 'sociology'],
+};
+
+function escapeRegex(value) {
+  return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildSubjectFilter(subjectCode) {
+  const raw = String(subjectCode || '').trim().toLowerCase();
+  const aliases = SUBJECT_ALIASES[raw] || [raw];
+  const regexes = aliases.map((alias) => new RegExp(`^${escapeRegex(alias)}$`, 'i'));
+  return {
+    $or: [
+      { subjectCode: { $in: regexes } },
+      { subject: { $in: regexes } },
+    ],
+  };
+}
+
+function buildStreamValues(stream) {
+  const raw = String(stream || '').trim().toLowerCase();
+  if (!raw) return [];
+  const candidates = [raw];
+  if (raw.startsWith('science')) candidates.push('science');
+  return [...new Set(candidates)].map((val) => new RegExp(`^${escapeRegex(val)}$`, 'i'));
+}
+
 function preferredChapters(chapters, medium) {
+  const targetMedium = String(medium || '').toLowerCase();
   const byChapterNumber = new Map();
   for (const chapter of chapters) {
     const current = byChapterNumber.get(chapter.chapterNumber);
-    const rank = chapter.medium === medium ? 2 : chapter.medium === 'Both' ? 1 : 0;
+    const chMed = String(chapter.medium || '').toLowerCase();
+    const curMed = String(current?.medium || '').toLowerCase();
+    const rank = chMed === targetMedium ? 2 : chMed === 'both' ? 1 : 0;
     const currentRank = current
-      ? (current.medium === medium ? 2 : current.medium === 'Both' ? 1 : 0)
+      ? (curMed === targetMedium ? 2 : curMed === 'both' ? 1 : 0)
       : -1;
     if (rank > currentRank) byChapterNumber.set(chapter.chapterNumber, chapter);
   }
@@ -112,10 +160,12 @@ function preferredChapters(chapters, medium) {
 }
 
 async function findChaptersForBoard({ boardCode, query, medium }) {
+  const mediumRegex = new RegExp(`^${escapeRegex(medium)}$`, 'i');
+  const bothRegex = /^both$/i;
   const chapters = await Chapter.find({
-    boardCode,
+    boardCode: new RegExp(`^${escapeRegex(boardCode)}$`, 'i'),
     ...query,
-    medium: { $in: [medium, 'Both', null] },
+    medium: { $in: [mediumRegex, bothRegex, null] },
   })
     .sort({ chapterNumber: 1 })
     .lean();
@@ -146,11 +196,12 @@ export async function getChapterForMedium({
 
   const baseQuery = {
     classLevel: String(classLevel),
-    subjectCode: String(subjectCode).toLowerCase().trim(),
+    ...buildSubjectFilter(subjectCode),
     chapterNumber: Number(chapterNumber),
     isActive: true,
   };
-  const queryWithStream = stream ? { ...baseQuery, stream } : baseQuery;
+  const streamRegexes = buildStreamValues(stream);
+  const queryWithStream = streamRegexes.length ? { ...baseQuery, stream: { $in: streamRegexes } } : baseQuery;
   const queryNoStream = { ...baseQuery, stream: { $in: [null, undefined, ''] } };
 
   const normalizedBoardCode = String(boardCode).toLowerCase().trim();
@@ -184,14 +235,15 @@ export async function getChaptersForSubject({
 
   const baseQuery = {
     classLevel: String(classLevel),
-    subjectCode: String(subjectCode).toLowerCase().trim(),
+    ...buildSubjectFilter(subjectCode),
     isActive: true,
   };
 
   const normalizedBoardCode = String(boardCode).toLowerCase().trim();
 
   // Build query WITH stream first, then fallback to WITHOUT stream (for common subjects like Hindi/English)
-  const queryWithStream = stream ? { ...baseQuery, stream } : baseQuery;
+  const streamRegexes = buildStreamValues(stream);
+  const queryWithStream = streamRegexes.length ? { ...baseQuery, stream: { $in: streamRegexes } } : baseQuery;
   const queryNoStream = { ...baseQuery, stream: { $in: [null, undefined, ''] } };
 
   // First try board-specific chapters with stream
