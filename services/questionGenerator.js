@@ -118,6 +118,21 @@ function extractRawSourceText(sourceText) {
   return '';
 }
 
+function getChapterSourceText(chapter) {
+  if (!chapter) return '';
+  return (
+    extractRawSourceText(chapter.sourceText)
+    || extractRawSourceText(chapter.extractedText)
+    || extractRawSourceText(chapter.text)
+    || ''
+  );
+}
+
+function getChapterPdfUrl(chapter) {
+  if (!chapter) return '';
+  return String(chapter.cloudinaryUrl || chapter.pdfUrl || '').trim();
+}
+
 export async function ensureChapterSourceAvailable({
   boardCode,
   classLevel,
@@ -142,10 +157,11 @@ export async function ensureChapterSourceAvailable({
     throw err;
   }
 
-  let effectiveSourceText = extractRawSourceText(chapter.sourceText).trim();
-  if (!effectiveSourceText && chapter.cloudinaryUrl) {
+  let effectiveSourceText = getChapterSourceText(chapter).trim();
+  const pdfUrl = getChapterPdfUrl(chapter);
+  if (!effectiveSourceText && pdfUrl) {
     console.log(`[QuestionGeneration] Checking & extracting source text from Cloudinary PDF for Chapter ${chapterNumber}...`);
-    effectiveSourceText = (await extractTextFromPdf(chapter.cloudinaryUrl) || '').trim();
+    effectiveSourceText = (await extractTextFromPdf(pdfUrl) || '').trim();
     if (effectiveSourceText) {
       await Chapter.updateOne(
         { _id: chapter._id },
@@ -800,10 +816,11 @@ async function runGenerationAndVerification(job) {
       return;
     }
 
-    let effectiveSourceText = extractRawSourceText(chapter?.sourceText);
-    if (!effectiveSourceText.trim() && chapter?.cloudinaryUrl) {
+    let effectiveSourceText = getChapterSourceText(chapter);
+    const pdfUrl = getChapterPdfUrl(chapter);
+    if (!effectiveSourceText.trim() && pdfUrl) {
       console.log(`[QuestionGeneration] Extracting source text from Cloudinary PDF for ${chapterTitle}...`);
-      effectiveSourceText = await extractTextFromPdf(chapter.cloudinaryUrl);
+      effectiveSourceText = await extractTextFromPdf(pdfUrl);
       if (effectiveSourceText.trim()) {
         await Chapter.updateOne(
           { _id: chapter._id },

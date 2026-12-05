@@ -212,7 +212,11 @@ function preferredChapters(chapters, medium) {
   const byChapterNumber = new Map();
   for (const chapter of chapters) {
     const chNum = resolveChapterNumber(chapter);
-    const normalizedChapter = chapter.chapterNumber != null ? chapter : { ...chapter, chapterNumber: chNum };
+    const normalizedChapter = {
+      ...chapter,
+      chapterNumber: chapter.chapterNumber != null ? chapter.chapterNumber : chNum,
+      title: chapter.title || chapter.chapterName || chapter.chapterTitle || `Chapter ${chNum}`,
+    };
     const current = byChapterNumber.get(chNum);
     const chMed = String(chapter.medium || '').toLowerCase();
     const curMed = String(current?.medium || '').toLowerCase();
