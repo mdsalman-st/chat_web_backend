@@ -7,7 +7,7 @@ const originalFetch = globalThis.fetch;
 const originalUsageUpdate = AiKeyUsage.findOneAndUpdate;
 const originalUsageFind = AiKeyUsage.find;
 const originalKeys = Object.fromEntries(
-  ['GROQ_KEY', 'GEMINI_KEY_1', 'GEMINI_KEY_2', 'GEMINI_KEY_3', 'CLOUDFLARE_API_KEY', 'CLOUDFLARE_ACCOUNT_ID', 'NVIDIA_NIM_API_KEY', 'ENABLE_NVIDIA']
+  ['GROQ_KEY', 'GEMINI_KEY_1', 'GEMINI_KEY_2', 'GEMINI_KEY_3', 'GEMINI_KEY_4', 'CLOUDFLARE_API_KEY', 'CLOUDFLARE_ACCOUNT_ID', 'NVIDIA_NIM_API_KEY', 'ENABLE_NVIDIA']
     .map((key) => [key, process.env[key]]),
 );
 
@@ -25,6 +25,7 @@ test('empty Gemini question results fail over and long fallback prompts retain t
   process.env.GEMINI_KEY_1 = 'test-gemini-1';
   delete process.env.GEMINI_KEY_2;
   delete process.env.GEMINI_KEY_3;
+  delete process.env.GEMINI_KEY_4;
   process.env.GROQ_KEY = 'test-groq';
   delete process.env.CLOUDFLARE_API_KEY;
   delete process.env.CLOUDFLARE_ACCOUNT_ID;

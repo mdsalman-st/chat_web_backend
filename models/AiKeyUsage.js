@@ -9,7 +9,7 @@ const aiKeyUsageSchema = new mongoose.Schema(
     keyIdentifier: {
       type: String,
       required: true,
-      index: true, // 'gemini_1', 'gemini_2', 'gemini_3', 'groq'
+      index: true, // 'gemini_1' through 'gemini_4', 'groq'
     },
     date: {
       type: String,

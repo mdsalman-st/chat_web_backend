@@ -5,11 +5,11 @@ dotenv.config();
 
 /**
  * AI Provider Service with Multi-Provider Failover & New Model Support
- * Providers: Groq, Gemini (3 keys), Cloudflare Workers AI, NVIDIA NIM
+ * Providers: Groq, Gemini (4 keys), Cloudflare Workers AI, NVIDIA NIM
  */
 
 // Model Configurations
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const CLOUDFLARE_MODEL = process.env.CLOUDFLARE_MODEL || '@cf/meta/llama-3.1-8b-instruct';
 const NVIDIA_MODEL = process.env.NVIDIA_MODEL || 'meta/muse-glimmer-30b';
@@ -222,10 +222,10 @@ async function callGroq(apiKey, prompt, systemInstruction, timeoutMs = TIMEOUT_M
 }
 
 // ==========================================
-// 2. GEMINI PROVIDER (with 3-key failover)
+// 2. GEMINI PROVIDER (with 4-key failover)
 // ==========================================
 async function callGemini(apiKey, keyIdentifier, prompt, systemInstruction, timeoutMs = TIMEOUT_MS) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
   const payload = {
     contents: [{ parts: [{ text: prompt }] }],
@@ -242,7 +242,7 @@ async function callGemini(apiKey, keyIdentifier, prompt, systemInstruction, time
 
   const res = await fetchFromProvider(keyIdentifier, url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-goog-api-key': apiKey },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -365,7 +365,7 @@ async function callNvidia(apiKey, prompt, systemInstruction, timeoutMs = TIMEOUT
 // 5. GEMINI VISION (OCR for Handwriting)
 // ==========================================
 async function callGeminiVision(apiKey, keyIdentifier, imageBase64, mimeType, prompt, systemInstruction) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
   const payload = {
     contents: [{
@@ -383,7 +383,7 @@ async function callGeminiVision(apiKey, keyIdentifier, imageBase64, mimeType, pr
 
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-goog-api-key': apiKey },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(30000),
   });
@@ -426,6 +426,7 @@ export async function executeAiJsonWithFailover({
   const gemini1 = process.env.GEMINI_KEY_1;
   const gemini2 = process.env.GEMINI_KEY_2;
   const gemini3 = process.env.GEMINI_KEY_3;
+  const gemini4 = process.env.GEMINI_KEY_4;
   const cfKey = process.env.CLOUDFLARE_API_KEY;
   const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID;
   const nvidiaKey = process.env.NVIDIA_NIM_API_KEY;
@@ -449,10 +450,11 @@ export async function executeAiJsonWithFailover({
     return safePrompt;
   }
 
-  // 1. Primary: Gemini Multi-Keys in strict circular order (1 -> 2 -> 3 -> 1)
+  // 1. Primary: Gemini Multi-Keys in circular order
   if (gemini1) geminiProviders.push({ name: 'gemini_1', fn: () => callGemini(gemini1, 'gemini_1', prompt, systemInstruction, timeoutMs) });
   if (gemini2) geminiProviders.push({ name: 'gemini_2', fn: () => callGemini(gemini2, 'gemini_2', prompt, systemInstruction, timeoutMs) });
   if (gemini3) geminiProviders.push({ name: 'gemini_3', fn: () => callGemini(gemini3, 'gemini_3', prompt, systemInstruction, timeoutMs) });
+  if (gemini4) geminiProviders.push({ name: 'gemini_4', fn: () => callGemini(gemini4, 'gemini_4', prompt, systemInstruction, timeoutMs) });
 
   const geminiStart = geminiProviders.length ? nextGeminiIndex % geminiProviders.length : 0;
   const rotatedGemini = geminiProviders.map(
@@ -569,11 +571,13 @@ export async function executeGeminiVisionWithFailover({ imageBase64, mimeType = 
   const gemini1 = process.env.GEMINI_KEY_1;
   const gemini2 = process.env.GEMINI_KEY_2;
   const gemini3 = process.env.GEMINI_KEY_3;
+  const gemini4 = process.env.GEMINI_KEY_4;
 
   const providers = [];
   if (gemini1) providers.push({ name: 'gemini_1', fn: () => callGeminiVision(gemini1, 'gemini_1', imageBase64, mimeType, prompt, systemInstruction) });
   if (gemini2) providers.push({ name: 'gemini_2', fn: () => callGeminiVision(gemini2, 'gemini_2', imageBase64, mimeType, prompt, systemInstruction) });
   if (gemini3) providers.push({ name: 'gemini_3', fn: () => callGeminiVision(gemini3, 'gemini_3', imageBase64, mimeType, prompt, systemInstruction) });
+  if (gemini4) providers.push({ name: 'gemini_4', fn: () => callGeminiVision(gemini4, 'gemini_4', imageBase64, mimeType, prompt, systemInstruction) });
 
   if (providers.length === 0) throw new Error('No Gemini API keys configured for Vision OCR');
 

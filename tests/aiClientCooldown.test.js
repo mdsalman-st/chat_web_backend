@@ -11,7 +11,7 @@ const originalFetch = globalThis.fetch;
 const originalUsageUpdate = AiKeyUsage.findOneAndUpdate;
 const originalUsageFind = AiKeyUsage.find;
 const originalKeys = Object.fromEntries(
-  ['GROQ_KEY', 'GEMINI_KEY_1', 'GEMINI_KEY_2', 'GEMINI_KEY_3', 'CLOUDFLARE_API_KEY', 'CLOUDFLARE_ACCOUNT_ID', 'NVIDIA_NIM_API_KEY', 'ENABLE_NVIDIA']
+  ['GROQ_KEY', 'GEMINI_KEY_1', 'GEMINI_KEY_2', 'GEMINI_KEY_3', 'GEMINI_KEY_4', 'CLOUDFLARE_API_KEY', 'CLOUDFLARE_ACCOUNT_ID', 'NVIDIA_NIM_API_KEY', 'ENABLE_NVIDIA']
     .map((key) => [key, process.env[key]]),
 );
 
@@ -73,6 +73,7 @@ test('rate-limited providers are skipped on subsequent generation requests', asy
   process.env.GEMINI_KEY_1 = 'test-gemini-1';
   process.env.GEMINI_KEY_2 = 'test-gemini-2';
   process.env.GEMINI_KEY_3 = 'test-gemini-3';
+  process.env.GEMINI_KEY_4 = 'test-gemini-4';
   delete process.env.CLOUDFLARE_API_KEY;
   delete process.env.CLOUDFLARE_ACCOUNT_ID;
   delete process.env.NVIDIA_NIM_API_KEY;
@@ -95,8 +96,11 @@ test('rate-limited providers are skipped on subsequent generation requests', asy
     lean: async () => [...persistedCooldowns.values()],
   });
   const requests = [];
-  globalThis.fetch = async (url) => {
-    requests.push(String(url));
+  globalThis.fetch = async (url, options = {}) => {
+    requests.push({
+      url: String(url),
+      apiKey: options.headers?.['X-goog-api-key'],
+    });
     if (String(url).includes('groq.com')) {
       return new Response('rate limited', { status: 429, headers: { 'retry-after': '60' } });
     }
@@ -107,20 +111,26 @@ test('rate-limited providers are skipped on subsequent generation requests', asy
     executeAiJsonWithFailover({ prompt: 'generate one question' }),
     (error) => error.retryAfterMs >= 59_000,
   );
-  assert.equal(requests.length, 4);
-  assert.match(requests[0], /key=test-gemini-1/);
-  assert.match(requests[1], /key=test-gemini-2/);
-  assert.match(requests[2], /key=test-gemini-3/);
-  assert.match(requests[3], /groq\.com/);
+  assert.equal(requests.length, 5);
+  const geminiRequests = requests.filter((request) => request.url.includes('generativelanguage.googleapis.com'));
+  assert.deepEqual(geminiRequests.map((request) => request.apiKey), [
+    'test-gemini-1',
+    'test-gemini-2',
+    'test-gemini-3',
+    'test-gemini-4',
+  ]);
+  assert.ok(geminiRequests.every((request) => !request.url.includes('key=')));
+  assert.match(requests[4].url, /groq\.com/);
   assert.ok(persistedCooldowns.has('gemini_1'));
   assert.ok(persistedCooldowns.has('gemini_2'));
   assert.ok(persistedCooldowns.has('gemini_3'));
+  assert.ok(persistedCooldowns.has('gemini_4'));
   assert.ok(persistedCooldowns.has('groq'));
 
   await assert.rejects(
     executeAiJsonWithFailover({ prompt: 'generate another question' }),
     (error) => error.retryAfterMs > 0,
   );
-  assert.equal(requests.length, 4);
+  assert.equal(requests.length, 5);
 });
 
